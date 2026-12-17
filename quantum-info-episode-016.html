@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="ja"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="開発キットと、クラウドで使える実機"><title>量子コンピュータを使ってみる｜量子情報 #16｜某研究室の研究ノート</title><link rel="stylesheet" href="./_astro/_slug_.Dspqlpcr.css"></head> <body>  <main class="page episode"> <nav class="crumb"><a href="./index.html">某研究室の研究ノート</a> ／ 量子情報</nav> <header class="episode__header"> <p class="episode__no">量子情報 #16</p> <h1 class="episode__title">量子コンピュータを使ってみる</h1> <p class="episode__subtitle">開発キットと、クラウドで使える実機</p> <ul class="tags"><li>量子プログラミング</li><li>開発キット</li><li>クラウド量子コンピュータ</li></ul> <ul class="cast" aria-label="登場"> <li class="cast__item" style="--c-dark:#334155;--c-light:#F8FAFC" tabindex="0" aria-describedby="tip-penguin"> <img src="icons/penguin.webp" alt="" width="40" height="40"> <span>ペンギン</span> <span class="cast__tip" role="tooltip" id="tip-penguin">好奇心いっぱいで、疑問を見つけるのが得意。</span> </li><li class="cast__item" style="--c-dark:#B45309;--c-light:#FFFBEB" tabindex="0" aria-describedby="tip-owl"> <img src="icons/owl.webp" alt="" width="40" height="40"> <span>フクロウ</span> <span class="cast__tip" role="tooltip" id="tip-owl">数学と理論が得意で、面倒見がいい。</span> </li><li class="cast__item" style="--c-dark:#047857;--c-light:#ECFDF5" tabindex="0" aria-describedby="tip-frog"> <img src="icons/frog.webp" alt="" width="40" height="40"> <span>カエル</span> <span class="cast__tip" role="tooltip" id="tip-frog">測定と検証が得意で、だれにでも丁寧。</span> </li><li class="cast__item" style="--c-dark:#0E7490;--c-light:#ECFEFF" tabindex="0" aria-describedby="tip-beaver"> <img src="icons/beaver.webp" alt="" width="40" height="40"> <span>ビーバー</span> <span class="cast__tip" role="tooltip" id="tip-beaver">装置の設計や規模の見積もりが得意。</span> </li> </ul> </header> <article class="flow"> <p class="scene">研究室・お茶のコーナー</p>
+<aside class="box box--recap"><div class="box__label">これまでのおさらい</div><ul>
+<li><strong>量子ビットの物理実装</strong>（<a href="quantum-info-episode-002.html">第2話</a>）：量子ビットを作る物理的な方式。超伝導回路、イオントラップ、中性原子、半導体量子ドット、光（光子）などがあり、それぞれ長所と課題がある。主流はまだ決まっていない。</li>
+<li><strong>量子ゲート</strong>（<a href="quantum-info-episode-005.html">第5話</a>）：量子ビットを操作する基本の部品（X、Z、H など）。測定以外の操作はユニタリ行列で表され、元に戻せる。</li>
+<li><strong>測定</strong>（<a href="quantum-info-episode-001.html">第1話</a>）：量子ビットを読み出す操作。結果は 0 か 1 で、確率は <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>α</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\alpha|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> と <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>β</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\beta|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>。測ると重ね合わせは壊れ、結果の状態に確定する。</li>
+<li><strong>何度も試行する</strong>（<a href="quantum-info-episode-005.html">第5話</a>）：1回の測定では 0 か 1 しか得られないので、同じ計算を何度もくり返し、結果の出方（確率）を調べる。</li>
+<li><strong>NISQ と FTQC</strong>（<a href="quantum-info-episode-003.html">第3話</a>）：NISQ は、誤り訂正のない、ノイズのある中規模の量子コンピュータ（現在）。FTQC は、誤り訂正によって誤りに強くなった量子コンピュータ（目標）。</li>
+</ul></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>開発キットを調べたら、Qiskit、Cirq、CUDA-Q、Microsoft QDK と名前がたくさん出てきて、どれにすればいいのか分からなくなってしまいました！</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>量子コンピュータを使うには、まず何を入れればいいんですか？　実機がないと動かせないんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>いい質問ですね。開発キットは、量子回路を書いて動かすためのソフトウェアのことです。実機がなくても手元のシミュレーターで動かせますし、ここに並べた4つの多くは、試した回路をクラウドの実機に送ることもできます。使える機種は、キットごとに違いますよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">主な開発キット</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>開発キット</th><th>書く言語</th><th>特徴</th></tr></thead><tbody><tr><td>Microsoft QDK</td><td>Q# / Python</td><td>Qiskit・Cirq・OpenQASM にも対応、Resource Estimator を搭載、無料・オープンソース</td></tr><tr><td>IBM Qiskit</td><td>Python</td><td>IBM の実機へのジョブ送信と可視化を統合、学習教材が豊富、日本語コミュニティが活発</td></tr><tr><td>Google Cirq</td><td>Python</td><td>Google Quantum AI のオープンソース、TensorFlow Quantum と連携、量子機械学習の実装にも使える</td></tr><tr><td>NVIDIA CUDA-Q</td><td>Python / C++</td><td>GPU で大規模な量子シミュレーション、古典 HPC との連携、ハイブリッド計算の PoC に有力</td></tr></tbody></table></div></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="開発キットと学習用シミュレーター">開発キットと学習用シミュレーター</h2><p><strong>開発キット</strong>は、量子プログラミングのための道具一式です。多くは次のものをまとめて提供します。</p><ul>
+<li>量子回路を書くためのライブラリ（ゲートを並べ、最後に測定を置く）</li>
+<li>回路を古典コンピュータの上で計算する<strong>シミュレーター</strong></li>
+<li>書いた回路をクラウドの実機に送るしくみ</li>
+</ul><p><strong>シミュレーター</strong>は、量子ビットの状態を古典コンピュータで計算して、測定結果を再現するソフトウェアです。ノイズのない理想的な動作を確かめるのに向いています。状態ベクトルをそのまま計算する方式では、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 量子ビットの状態を表すのに <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> 個の振幅が必要なので、量子ビットが増えるとメモリと計算時間が急激に増えます。GPU で高速化する開発キット（CUDA-Q など）は、この大規模なシミュレーションを助けます。</p><p>始めるときの基本の流れは、<strong>まず手元のシミュレーターで試し、出方を確かめてからクラウドの実機に送る</strong>ことです。</p></div></section>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>質問してもいいですか？　ペンギンさんの回路は、まず手元のシミュレーターで何百回か走らせて、出方がよさそうなら同じコードを実機に送る、という流れでいいんでしょうか？　コードは書き直さなくていいんですか！？</p></div></div>
+<div class="say say--beaver"><img class="say__icon" src="icons/beaver.webp" alt="ビーバー" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ビーバー</div><p>回路の本体は書き直さなくていいです。ただ、実機に送る前に、その機械で使えるゲートと量子ビットのつながり方に合わせて、回路を変換する工程が入ります。あとは順番待ちとノイズがあるので、結果はシミュレーターとずれます。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">シミュレーターから実機へ</span><span class="board__by">ビーバーさんが書いた</span></figcaption><div class="board__body"><pre class="mermaid">flowchart LR
+  A[回路を書く] --> B[手元のシミュレーターで何度も試す]
+  B --> C[実機向けに変換&#x3C;br/>使えるゲート・接続に合わせる]
+  C --> D[クラウドに送信]
+  D --> E[順番待ち]
+  E --> F[実機で何度も測定]
+  F --> G[シミュレーターの結果と比べる]</pre></div></figure>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「同じコードを送れば、実機でもシミュレーターと同じ結果が出る」は誤解</strong></p><p>回路の本体は同じでも、実機ではその機械で使えるゲートと量子ビットの接続に合わせて回路が変換されます。さらに、いまの実機は誤り訂正のない NISQ の段階なので、ゲートや測定のノイズで結果がずれます。シミュレーターは「理想ならこう出る」を確かめる道具で、実機の結果はそれと比べて評価します。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>なるほど〜！　シミュレーターは理想どおりの出方で、実機はノイズのぶんだけずれるので、両方を比べて確かめるということですね。でも、その「クラウドの実機」は、実際にはどこにあるんですか？　わたしたちでも使わせてもらえるんでしょうか？</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>実機は研究所や企業のデータセンターにあって、ぼくらはネット越しに回路を送るんです！　資料では、産総研の ABCI-Q が利用者に公開されていて、GPU スパコンと3つの方式の実機を使えるそうですよ。この表の顔ぶれを見ると、方式どうしで比べてみたくなります！</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">ABCI-Q（産総研）の構成</span><span class="board__by">カエルさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>システム</th><th>構成</th></tr></thead><tbody><tr><td>システム H</td><td>GPU スーパーコンピュータ（中核）</td></tr><tr><td>システム F</td><td>超伝導量子コンピュータ</td></tr><tr><td>システム Q</td><td>中性原子量子コンピュータ</td></tr><tr><td>システム O</td><td>光量子コンピュータ</td></tr></tbody></table></div></div></figure>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ふむ、3つは前に見た量子ビットの作り方の違いです。超伝導は冷やした電子回路、中性原子はレーザーでとらえた原子、光は光子を使います。大事なのは中核が GPU スパコンで、古典と量子を組み合わせて応用を探す場だという点ですね。</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="応用探索が活発にabci-q">応用探索が活発に：ABCI-Q</h2><p><strong>ABCI-Q</strong> は、産業技術総合研究所（産総研）の G-QuAT が運用する計算基盤で、利用者に公開されています。</p><ul>
+<li>中核は <strong>GPU スーパーコンピュータ</strong>（システム H）</li>
+<li>そこに、物理方式の異なる3つの量子コンピュータがつながる
+<ul>
+<li>超伝導（システム F）</li>
+<li>中性原子（システム Q）</li>
+<li>光（システム O）</li>
+</ul>
+</li>
+</ul><p>量子ビットの物理方式はまだ主流が決まっておらず、方式ごとに長所と課題があります。ABCI-Q は、複数の方式の実機と大規模な古典計算を一か所で組み合わせ、量子コンピュータの応用を探るための場です。</p></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>えっ、方式が3つもあるなら、わたしの回路はどれに送ればいいんですか！？　それに、量子の計算をしたいのに、真ん中に GPU スパコンがあるのはどうしてですか？　クラウドで実機を使える場所は、ほかにもあるんでしょうか？</p></div></div>
+<div class="say say--beaver"><img class="say__icon" src="icons/beaver.webp" alt="ビーバー" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ビーバー</div><p>実際の計算で量子が受け持つのは、一部だけです。回路を作ったり実機向けに変換したり、結果を集計して次の回路に直したりするのは古典の仕事なので、GPU スパコンが真ん中にあります。</p></div></div>
+<div class="say say--beaver"><img class="say__icon" src="icons/beaver.webp" alt="ビーバー" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ビーバー</div><p>方式ごとに得意なことが違います。ゲート型の機種どうしなら、同じ回路を送って比べられます。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">古典と量子の役割分担</span><span class="board__by">ビーバーさんが書いた</span></figcaption><div class="board__body"><pre class="mermaid">flowchart LR
+  A[GPUスパコン&#x3C;br/>前処理：問題を回路にする・実機向けに変換] --> B[量子コンピュータ&#x3C;br/>回路を実行して何度も測定]
+  B --> C[GPUスパコン&#x3C;br/>後処理：結果を集計・パラメータを更新]
+  C -->|次の回路| A</pre></div></figure>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「量子コンピュータが古典コンピュータを置き換える」は誤解</strong></p><p>量子コンピュータは、古典コンピュータと組み合わせて使います。問題を回路にする前処理、実機向けの変換、測定結果の集計や次の回路のパラメータの更新は古典の仕事です。ABCI-Q の中核が GPU スーパーコンピュータなのは、この組み合わせ（ハイブリッド計算）を前提にしているからです。</p></aside>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ありますよ。ABCI-Q は、3つの方式の実機を一か所で比べられる場だとまとめられますね。ほかに、Amazon Braket のように、いくつもの会社の実機を一つの窓口から選んで使えるクラウドサービスもあるんです。</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="応用探索が活発にamazon-braket">応用探索が活発に：Amazon Braket</h2><p><strong>Amazon Braket</strong> は、AWS（Amazon Web Services）が提供する量子コンピューティングのクラウドサービスです。</p><ul>
+<li>一つの窓口から、複数の会社の、方式の異なる実機を選んで回路を送れる</li>
+<li>実機の前に、シミュレーターで試すこともできる</li>
+<li>実機の料金は「タスク（送った回路の実行）ごとの料金」と「測定回数（ショット）ごとの料金」の組み合わせで決まり、ショット単価は機種によって異なる。事前予約で時間単位で使う方法もある</li>
+</ul><p>選べる機種は時期によって変わります。2026年10月時点では、イオントラップ、超伝導、中性原子の実機が並んでいます。</p></div></section>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>この表のとおり、一つの窓口から方式の違う5社の実機を選べて、料金は送ったタスクの数と測定回数で決まるそうです！　同じ回路を何回測るか決めてゲート型の機種に送れば、横並びで比べられますね。ABCI-Q との違いは、窓口の広さだけなんでしょうか？</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">Amazon Braket で選べる実機</span><span class="board__by">カエルさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>提供元</th><th>方式</th><th>特徴</th></tr></thead><tbody><tr><td>AQT</td><td>イオントラップ（カルシウムイオン）</td><td>ゲート型</td></tr><tr><td>IonQ</td><td>イオントラップ（イッテルビウムイオン）</td><td>レーザー光でゲートを実装するゲート型</td></tr><tr><td>IQM</td><td>超伝導量子ビット</td><td>ゲート型の超伝導機</td></tr><tr><td>QuEra</td><td>中性原子（ルビジウムのリュードベリ原子）</td><td>レーザーで捕捉・操作。アナログ・ハミルトニアン・シミュレーション</td></tr><tr><td>Rigetti</td><td>調整可能な超伝導量子ビット</td><td>ゲート型</td></tr><tr><td>料金（実機）</td><td>タスクごとの定額料金 ＋ 測定回数（ショット）ごとの料金</td><td>ショット単価は機種で異なる。事前予約で時間単位の利用もある</td></tr></tbody></table></div></div></figure>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>測定回数で料金が決まるなら、シミュレーターで先に確かめておくのは、お金の節約にもなるんですね！　ところで、ABCI-Q と Braket は使い方や使える人も違うんですか？　装置を見ている立場から、違いを教えてほしいです！</p></div></div>
+<div class="say say--beaver"><img class="say__icon" src="icons/beaver.webp" alt="ビーバー" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ビーバー</div><p>一番の違いは、何をするための場かです。ABCI-Q は、GPU スパコンと3つの方式を一か所で組み合わせて、応用を探す研究の場です。Braket は、5社の実機から選んで、送った回数と測った回数のぶんだけ払うクラウドの窓口です。ただ、QuEra の機種はゲート型ではないので、同じ回路は送れません。問題の書き方から変えます。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>わたしのノートの内容をボードに書き出してみました！　まずシミュレーターで出方を確かめて、古典と組み合わせて応用を研究するなら ABCI-Q、いろいろな会社の実機を気軽に比べるなら Braket、という使い分けで合っていますか？</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子コンピュータを使う流れ（わたしの理解）</span><span class="board__by">ペンギンさんが書いた</span></figcaption><div class="board__body"><ol>
+<li>開発キット（Qiskit、Cirq、CUDA-Q、Microsoft QDK など）で回路を書く</li>
+<li>手元のシミュレーターで何度も試し、理想どおりの出方を確かめる</li>
+<li>使う場を選ぶ
+<ul>
+<li>ABCI-Q：GPU スパコンと3つの方式の実機を組み合わせて、応用を探す研究の場</li>
+<li>Amazon Braket：5社の実機から選ぶクラウドの窓口。料金はタスク数とショット数で決まる</li>
+</ul>
+</li>
+<li>実機向けに変換して送り、順番待ちのあと何度も測定する</li>
+<li>実機の結果をシミュレーターの結果と比べる（ずれるのはノイズのせい）</li>
+</ol></div></figure>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>その流れで合っています。ただ、結果がずれるのはノイズのせいだけではありません。測る回数には限りがあるので、その揺らぎも混ざるんですよ。そこを踏まえて、もう一度まとめてもらえますか？</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>そうか、有限回しか測らなければ、シミュレーターでも出方は揺らぎますよね。直しました！　開発キットで回路を書いてシミュレーターで確かめ、ABCI-Q や Braket で実機に送って、ノイズと回数による揺らぎを分けて比べる流れですね！</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子コンピュータを使う流れ（わたしの理解）</span><span class="board__by">ペンギンさんが書いた</span></figcaption><div class="board__body"><ol>
+<li>開発キット（Qiskit、Cirq、CUDA-Q、Microsoft QDK など）で回路を書く</li>
+<li>手元のシミュレーターで何度も試し、理想どおりの出方を確かめる</li>
+<li>使う場を選ぶ
+<ul>
+<li>ABCI-Q：GPU スパコンと3つの方式の実機を組み合わせて、応用を探す研究の場</li>
+<li>Amazon Braket：5社の実機から選ぶクラウドの窓口。料金はタスク数とショット数で決まる</li>
+</ul>
+</li>
+<li>実機向けに変換して送り、順番待ちのあと何度も測定する</li>
+<li>実機の結果をシミュレーターの結果と比べる
+<ul>
+<li>ずれの原因1：実機のノイズ</li>
+<li>ずれの原因2：測定回数が有限なことによる揺らぎ（シミュレーターでも起きる）</li>
+</ul>
+</li>
+</ol></div></figure>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「シミュレーターなら、毎回ぴったり理想の確率が出る」は誤解</strong></p><p>シミュレーターにノイズはありませんが、測定を有限回くり返して数える限り、出た回数の割合は理想の確率のまわりで揺らぎます。たとえば理想の確率が 0.5 の回路を 100 回測っても、ちょうど 50 回になるとは限りません。実機とシミュレーターを比べるときは、この揺らぎとノイズによるずれを区別する必要があります。</p></aside>
+<aside class="box box--advanced"><div class="box__label">発展</div><p><strong>測定回数と揺らぎの大きさ</strong></p><p>ある結果が確率 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> で出る回路を <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> 回測り、出た割合から <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> を推定するとき、推定値の揺らぎ（標準誤差）はおよそ</p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msqrt><mfrac><mrow><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><mi>N</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{\frac{p(1-p)}{N}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.44em;vertical-align:-0.7356em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.7044em;"><span class="svg-align" style="top:-4.4em;"><span class="pstrut" style="height:4.4em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">p</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span><span style="top:-3.6644em;"><span class="pstrut" style="height:4.4em;"></span><span class="hide-tail" style="min-width:1.02em;height:2.48em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="2.48em" viewBox="0 0 400000 2592" preserveAspectRatio="xMinYMin slice"><path d="M424,2478
+c-1.3,-0.7,-38.5,-172,-111.5,-514c-73,-342,-109.8,-513.3,-110.5,-514
+c0,-2,-10.7,14.3,-32,49c-4.7,7.3,-9.8,15.7,-15.5,25c-5.7,9.3,-9.8,16,-12.5,20
+s-5,7,-5,7c-4,-3.3,-8.3,-7.7,-13,-13s-13,-13,-13,-13s76,-122,76,-122s77,-121,77,-121
+s209,968,209,968c0,-2,84.7,-361.7,254,-1079c169.3,-717.3,254.7,-1077.7,256,-1081
+l0 -0c4,-6.7,10,-10,18,-10 H400000
+v40H1014.6
+s-87.3,378.7,-272.6,1166c-185.3,787.3,-279.3,1182.3,-282,1185
+c-2,6,-10,9,-24,9
+c-8,0,-12,-0.7,-12,-2z M1001 80
+h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7356em;"><span></span></span></span></span></span></span></span></span></span><p>です。理論上は、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">p = 0.5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.5</span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">N = 1000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1000</span></span></span></span> なら約 0.016 になります。測定回数を4倍にすると揺らぎはおよそ半分になりますが、Braket のようにショット数で料金が決まるサービスでは、そのぶん費用も増えます。ノイズによるずれと揺らぎを区別するのに必要な回数をどう決めるかは、実験計画の大事な論点です。</p></aside>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>今日は「シミュレーターで確かめてから実機に送り、結果を比べる」流れが分かりましたね！　ただ、ずれのうちどこまでがノイズで、どこからが回数による揺らぎなのかを分けるには何回測ればいいのかは、まだ決めていません。この続きは、また議論しましょう！</p></div></div>
+<aside class="box box--summary"><div class="box__label">まとめ</div><h2 id="まとめ">まとめ</h2><ul>
+<li><strong>開発キット</strong>は、量子回路を書いて動かすためのソフトウェア。主なものに Qiskit（IBM）、Cirq（Google）、CUDA-Q（NVIDIA）、Microsoft QDK がある。どれも手元のシミュレーターで回路を試せて、多くはクラウドの実機にも送れる（使える機種はキットごとに違う）。</li>
+<li><strong>シミュレーター</strong>は、古典コンピュータの上でノイズのない理想の動作を再現する。量子ビットが増えると必要な計算資源が急激に増える。</li>
+<li><strong>クラウドで使える実機</strong>の例：
+<ul>
+<li><strong>ABCI-Q</strong>（産総研）：GPU スパコンを中核に、超伝導・中性原子・光の3方式の実機を組み合わせて応用を探す場</li>
+<li><strong>Amazon Braket</strong>（AWS）：複数の会社の、方式の異なる実機を一つの窓口から選べるサービス。実機の料金はタスク数と測定回数（ショット数）で決まる</li>
+</ul>
+</li>
+<li>使う流れは「<strong>回路を書く → シミュレーターで試す → 実機向けに変換して送る → 何度も測定する → シミュレーターの結果と比べる</strong>」。</li>
+<li>実機の結果がずれる原因には、<strong>実機のノイズ</strong>と、<strong>測定回数が有限なことによる揺らぎ</strong>がある。量子コンピュータは古典コンピュータと組み合わせて使う。</li>
+</ul></aside>
+<aside class="box box--sources"><div class="box__label">出典</div><ul>
+<li><a href="https://unit.aist.go.jp/g-quat/HowToUse/abci_q/">産総研 G-QuAT ABCI-Q の利用方法</a></li>
+<li><a href="https://aws.amazon.com/jp/braket/quantum-computers/">Amazon Braket の量子コンピュータ（AWS）</a></li>
+<li><a href="https://aws.amazon.com/braket/pricing/">Amazon Braket Pricing（AWS）</a></li>
+</ul></aside> </article> <nav class="pager"> <a href="./quantum-info-episode-015.html">← #15 量子で何を送るのか？</a> <span></span> </nav> </main>  <footer class="site-footer"> <p>動物の研究者たちと学ぶ量子情報と科学</p> <p>© 2026 kyamaz。文章・図・スライドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で公開しています。キャラクター（デザイン・画像・設定）は対象外です。</p> </footer> </body></html> <script>
+  // ホワイトボードの図（```mermaid）があるページだけ、Mermaid を読み込んで描く。
+  // HTML ファイルを直接（file://）開いても描けるように、モジュールではなく普通のスクリプトで読み込む
+  (() => {
+    const nodes = document.querySelectorAll('pre.mermaid');
+    if (!nodes.length) return;
+    const s = document.createElement('script');
+    s.src = 'vendor/mermaid.min.js';
+    s.onload = () => {
+      window.mermaid.initialize({ startOnLoad: false, theme: 'neutral', fontFamily: 'inherit', themeVariables: { fontSize: '15px' } }); // 文字はボードの表やカードと同じ 15px
+      window.mermaid.run({ nodes });
+    };
+    document.body.appendChild(s);
+  })();
+</script>

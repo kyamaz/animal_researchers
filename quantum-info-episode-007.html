@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="ja"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="NISQ の量子アルゴリズム"><title>今の量子コンピュータで何ができる？｜量子情報 #7｜某研究室の研究ノート</title><link rel="stylesheet" href="./_astro/_slug_.Dspqlpcr.css"></head> <body>  <main class="page episode"> <nav class="crumb"><a href="./index.html">某研究室の研究ノート</a> ／ 量子情報</nav> <header class="episode__header"> <p class="episode__no">量子情報 #7</p> <h1 class="episode__title">今の量子コンピュータで何ができる？</h1> <p class="episode__subtitle">NISQ の量子アルゴリズム</p> <ul class="tags"><li>NISQ</li><li>変分量子アルゴリズム</li><li>QAOA</li><li>VQE</li><li>QSCI</li><li>量子機械学習</li><li>誤り緩和</li></ul> <ul class="cast" aria-label="登場"> <li class="cast__item" style="--c-dark:#334155;--c-light:#F8FAFC" tabindex="0" aria-describedby="tip-penguin"> <img src="icons/penguin.webp" alt="" width="40" height="40"> <span>ペンギン</span> <span class="cast__tip" role="tooltip" id="tip-penguin">好奇心いっぱいで、疑問を見つけるのが得意。</span> </li><li class="cast__item" style="--c-dark:#B45309;--c-light:#FFFBEB" tabindex="0" aria-describedby="tip-owl"> <img src="icons/owl.webp" alt="" width="40" height="40"> <span>フクロウ</span> <span class="cast__tip" role="tooltip" id="tip-owl">数学と理論が得意で、面倒見がいい。</span> </li><li class="cast__item" style="--c-dark:#047857;--c-light:#ECFDF5" tabindex="0" aria-describedby="tip-frog"> <img src="icons/frog.webp" alt="" width="40" height="40"> <span>カエル</span> <span class="cast__tip" role="tooltip" id="tip-frog">測定と検証が得意で、だれにでも丁寧。</span> </li><li class="cast__item" style="--c-dark:#4338CA;--c-light:#EEF2FF" tabindex="0" aria-describedby="tip-crow"> <img src="icons/crow.webp" alt="" width="40" height="40"> <span>カラス</span> <span class="cast__tip" role="tooltip" id="tip-crow">関西出身。古典計算と前提の確認が得意。</span> </li> </ul> </header> <article class="flow"> <p class="scene">研究室・お茶のコーナー（ゼミのあと）</p>
+<aside class="box box--recap"><div class="box__label">これまでのおさらい</div><ul>
+<li><strong>NISQ と FTQC</strong>（<a href="quantum-info-episode-003.html">第3話</a>）：NISQ は、誤り訂正のない、ノイズのある中規模の量子コンピュータ（現在）。FTQC は、誤り訂正によって誤りに強くなった量子コンピュータ（目標）。</li>
+<li><strong>ハミルトニアン</strong>（<a href="quantum-info-episode-004.html">第4話</a>）：系のエネルギーを表す演算子（行列）。最もエネルギーの低い状態を基底状態という。</li>
+<li><strong>イジングモデル</strong>（<a href="quantum-info-episode-004.html">第4話</a>）：+1 か -1 をとるスピンが並び、スピンどうしの相互作用 J と1つのスピンへの偏り h でエネルギーが決まるモデル。最適化問題をエネルギー最小の問題として書ける。</li>
+<li><strong>量子ゲート</strong>（<a href="quantum-info-episode-005.html">第5話</a>）：量子ビットを操作する基本の部品（X、Z、H など）。測定以外の操作はユニタリ行列で表され、元に戻せる。</li>
+<li><strong>測定</strong>（<a href="quantum-info-episode-001.html">第1話</a>）：量子ビットを読み出す操作。結果は 0 か 1 で、確率は <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>α</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\alpha|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> と <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>β</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\beta|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>。測ると重ね合わせは壊れ、結果の状態に確定する。</li>
+<li><strong>何度も試行する</strong>（<a href="quantum-info-episode-005.html">第5話</a>）：1回の測定では 0 か 1 しか得られないので、同じ計算を何度もくり返し、結果の出方（確率）を調べる。</li>
+<li><strong>量子と古典の組み合わせ</strong>（<a href="quantum-info-episode-006.html">第6話</a>）：量子コンピュータは古典のコンピュータ、HPC、AI と組み合わせて使う。量子が古典を置き換えるのではなく、補い合う。</li>
+</ul></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>この記事に「量子と古典を交互に使うハイブリッド方式が今の主流」と書いてあります。えっ、計算をするのは量子コンピュータではないんですか？　そのあいだ、古典コンピュータは何をしているんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>いい質問ですね。ここで量子コンピュータがするのは、パラメータ θ の付いた浅い回路で状態を作って、測るところまでなんですよ。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>古典コンピュータはその結果からコストを計算して、次はどんな θ で試すかを決めます。このくり返しの図を描きますね。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子と古典のハイブリッドのくり返し</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><pre class="mermaid">flowchart LR
+  A["量子コンピュータ&#x3C;br/>θ付きの浅い回路で&#x3C;br/>状態を作る"] --> B["測定&#x3C;br/>何度もくり返す"]
+  B --> C["古典コンピュータ&#x3C;br/>結果からコストを計算"]
+  C --> D["θを更新"]
+  D -->|新しいθ| A</pre></div></figure>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>質問してもいいですか？　この図の「測定、何度もくり返す」のところは、同じ θ の回路を何百回も流して、0 と 1 の出方を数えるということですか？</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>それから、θ を更新するというのは、回路のどこの数字を変えているんでしょう？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ええ、そのとおりです。同じ θ の回路を何百回、何千回と流して、出方の割合からコストの期待値を見積もります。θ は回路の中の回転ゲートの角度で、古典コンピュータがその数字を少しずつ動かすんですよ。</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="nisq-の主要な量子アルゴリズム量子と古典のハイブリッドのくり返し">NISQ の主要な量子アルゴリズム：量子と古典のハイブリッドのくり返し</h2><p>誤り訂正のない NISQ の量子コンピュータでは、回路を深くするほどノイズがたまる。そのため、<strong>浅い回路で済む方法</strong>が中心になる。</p><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>担当</th><th>すること</th></tr></thead><tbody><tr><td>量子コンピュータ</td><td>パラメータ θ の付いた浅い回路で状態を作り、測定する。同じ回路を何百〜何千回くり返し、結果の出方を集める</td></tr><tr><td>古典コンピュータ</td><td>測定結果の平均からコスト（評価の値）を計算し、次に試す θ を決める</td></tr></tbody></table></div><ul>
+<li>θ は、回転ゲートの回転角などの、回路の中の調整できる数値。</li>
+<li>この「量子で測る → 古典で θ を直す」をくり返して、コストが良くなる θ を探す（問題に応じて、コストを小さく、または大きくする）。</li>
+<li>この形の代表例：QAOA（組合せ最適化）、VQE（分子のエネルギー）、量子機械学習。QSCI のように、量子の役割をさらに絞った方法もある。</li>
+<li>これらを支える工夫として、測定結果のノイズを後から減らす<strong>誤り緩和</strong>がある。</li>
+</ul></div></section>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>……ちょっと待ってください。この図の量子の箱は、古典のシミュレーションで状態を計算しても同じ形で回せますよね。</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>量子でやらなあかん理由は、古典では状態が大きくなりすぎるからやと思いますけど、そこはほんまに古典で追いつけない大きさになってるんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>いい指摘ですね。量子ビットが数十個までなら、古典のシミュレーションでも回せます。ただ、ここに書いたように、状態を書き下すのに必要な数は量子ビット1個ごとに2倍になります。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">状態を書き下すのに必要な数</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">∣</mo><mi>ψ</mi><mo fence="true">⟩</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>x</mi><mo>∈</mo><mo stretchy="false">{</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><msup><mo stretchy="false">}</mo><mi>n</mi></msup></mrow></munder><msub><mi>c</mi><mi>x</mi></msub><mrow><mo fence="true">∣</mo><mi>x</mi><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\ket{\psi} = \sum_{x \in \{0,1\}^n} c_x \ket{x}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.566em;vertical-align:-1.516em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.809em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">∈</span><span class="mopen mtight">{</span><span class="mord mtight">0</span><span class="mpunct mtight">,</span><span class="mord mtight">1</span><span class="mclose mtight"><span class="mclose mtight">}</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5935em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.516em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal">x</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span></span><p class="math-note">複素数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">c_x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> の個数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">= 2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mo>=</mo><mn>10</mn><mo>⇒</mo><msup><mn>2</mn><mn>10</mn></msup><mo>=</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">n = 10 \Rightarrow 2^{10} = 1024</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8641em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1024</span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mo>=</mo><mn>50</mn><mo>⇒</mo><msup><mn>2</mn><mn>50</mn></msup><mo>≈</mo><mn>1.1</mn><mo>×</mo><msup><mn>10</mn><mn>15</mn></msup></mrow><annotation encoding="application/x-tex">n = 50 \Rightarrow 2^{50} \approx 1.1 \times 10^{15}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">50</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8641em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">50</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8641em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">15</span></span></span></span></span></span></span></span></span></span></span></span></span></div></figure>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ですから、規模が大きくなれば量子で扱う意味が出てきます。ただ、資料でも、古典より速いとはっきり示された実用例はまだない、としています。</p></div></div>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「NISQ の量子コンピュータは、もう古典より速く役に立つ」は誤り</strong></p><p>状態の記述に <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> 個の数が必要だからといって、それだけで量子が古典より速く役に立つことにはならない。VQE、QAOA、量子機械学習などで、古典より速い・良いとはっきり示された実用例はまだない（2026年10月時点では）。いまは、誤り緩和と組み合わせた検証が進んでいる段階である。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>わあ、50個で千兆を超えるんですか！？　量子が状態を作って測って、古典が次の θ を決める、そのくり返しなんですね。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>では、配送ルートのような問題も、このくり返しで解くんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ふむ、そういう問題には QAOA という方法を使います。解の良し悪しをコストのハミルトニアンという形に書いて、それに沿ったコストの操作と、解の候補を混ぜる操作を交互にかけるんですよ。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ここに書いたのは、三角形の頂点を2組に分ける簡単な問題の回路です。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">QAOA の回路（MaxCut・3頂点の三角形、1層）</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="circuit-wrap"><svg class="circuit" viewBox="0 0 454 152" width="454" height="152" role="img" aria-label="量子回路"><text class="circuit__label" x="39" y="28" text-anchor="end" dominant-baseline="central">|0⟩</text><line x1="45" y1="28" x2="412" y2="28"></line><line x1="412" y1="26" x2="446" y2="26"></line><line x1="412" y1="30" x2="446" y2="30"></line><text class="circuit__label" x="39" y="76" text-anchor="end" dominant-baseline="central">|0⟩</text><line x1="45" y1="76" x2="412" y2="76"></line><line x1="412" y1="74" x2="446" y2="74"></line><line x1="412" y1="78" x2="446" y2="78"></line><text class="circuit__label" x="39" y="124" text-anchor="end" dominant-baseline="central">|0⟩</text><line x1="45" y1="124" x2="412" y2="124"></line><line x1="412" y1="122" x2="446" y2="122"></line><line x1="412" y1="126" x2="446" y2="126"></line><rect class="circuit__box" x="60" y="13" width="30" height="30" rx="4"></rect><text x="75" y="28" text-anchor="middle" dominant-baseline="central">H</text><rect class="circuit__box" x="60" y="61" width="30" height="30" rx="4"></rect><text x="75" y="76" text-anchor="middle" dominant-baseline="central">H</text><rect class="circuit__box" x="60" y="109" width="30" height="30" rx="4"></rect><text x="75" y="124" text-anchor="middle" dominant-baseline="central">H</text><rect class="circuit__box" x="108" y="13" width="55" height="30" rx="4"></rect><text x="135.5" y="28" text-anchor="middle" dominant-baseline="central">ZZ(γ)</text><rect class="circuit__box" x="108" y="61" width="55" height="30" rx="4"></rect><text x="135.5" y="76" text-anchor="middle" dominant-baseline="central">ZZ(γ)</text><rect class="circuit__box" x="177" y="61" width="55" height="30" rx="4"></rect><text x="204.5" y="76" text-anchor="middle" dominant-baseline="central">ZZ(γ)</text><rect class="circuit__box" x="177" y="109" width="55" height="30" rx="4"></rect><text x="204.5" y="124" text-anchor="middle" dominant-baseline="central">ZZ(γ)</text><rect class="circuit__box" x="246" y="13" width="55" height="30" rx="4"></rect><text x="273.5" y="28" text-anchor="middle" dominant-baseline="central">ZZ(γ)</text><rect class="circuit__box" x="246" y="109" width="55" height="30" rx="4"></rect><text x="273.5" y="124" text-anchor="middle" dominant-baseline="central">ZZ(γ)</text><rect class="circuit__box" x="315" y="13" width="64" height="30" rx="4"></rect><text x="347" y="28" text-anchor="middle" dominant-baseline="central">Rx(2β)</text><rect class="circuit__box" x="315" y="61" width="64" height="30" rx="4"></rect><text x="347" y="76" text-anchor="middle" dominant-baseline="central">Rx(2β)</text><rect class="circuit__box" x="315" y="109" width="64" height="30" rx="4"></rect><text x="347" y="124" text-anchor="middle" dominant-baseline="central">Rx(2β)</text><rect class="circuit__box" x="395" y="13" width="34" height="30" rx="4"></rect><path d="M401 35 A 11 11 0 0 1 423 35" fill="none"></path><line x1="412" y1="35" x2="420" y2="20"></line><rect class="circuit__box" x="395" y="61" width="34" height="30" rx="4"></rect><path d="M401 83 A 11 11 0 0 1 423 83" fill="none"></path><line x1="412" y1="83" x2="420" y2="68"></line><rect class="circuit__box" x="395" y="109" width="34" height="30" rx="4"></rect><path d="M401 131 A 11 11 0 0 1 423 131" fill="none"></path><line x1="412" y1="131" x2="420" y2="116"></line></svg></div></div></figure>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>この回路を実機で流すとしたら、ZZ(γ) と Rx(2β) はそれぞれ何をしているんでしょう？</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>それに、層は何層重ねるのか、測って出たビット列からどうやってコストを見積もるのかも知りたいです！</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>まず、2つの操作からお答えしますね。ZZ(γ) はコストの操作で、辺でつながった2頂点の組ごとにかかり、その辺が切れているかどうかで位相に差をつけます。Rx(2β) は、解の候補どうしを混ぜる操作です。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>つまり、ZZ(γ) は分け方ごとに位相で印をつけて、Rx(2β) はその印を手がかりに候補を混ぜる、ということですか？</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">三角形の分け方と切れる辺の数</span><span class="board__by">ペンギンさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>分け方（頂点1・2・3）</th><th>切れる辺の数</th></tr></thead><tbody><tr><td>000, 111（全部同じ組）</td><td>0</td></tr><tr><td>001, 010, 100</td><td>2</td></tr><tr><td>011, 101, 110</td><td>2</td></tr><tr><td>最大</td><td>2（8通り中6通り）</td></tr></tbody></table></div></div></figure>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>でも、印をつけて混ぜるだけで、どうして2本切れる分け方が出やすくなるんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>位相の印は、そのまま測っても確率には現れないんですよ。Rx(2β) で混ぜると候補どうしが干渉して、γ と β がうまく合えば、表で2本切れる分け方の確率が強め合います。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>γ と β は古典側で更新します。ノイズのない理想の場合には、層を十分多く重ねた極限で最適解に近づけられることが、元の論文で示されています。</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="qaoa組合せ最適化を2種類の操作を交互にかけて解く">QAOA：組合せ最適化を、2種類の操作を交互にかけて解く</h2><p><strong>QAOA</strong>（Quantum Approximate Optimization Algorithm）は、組合せ最適化の良い解を探す方法である。</p><ol>
+<li>問題を、イジングモデルの形の<strong>コストのハミルトニアン</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">H_C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> に書く。
+例：MaxCut（グラフの頂点を2組に分け、組をまたぐ「切れる辺」の数を最大にする問題）では、辺 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(i,j)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span></span></span></span> ごとに
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><msub><mo>∑</mo><mrow><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo><mo>∈</mo><mi>E</mi></mrow></msub><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>Z</mi><mi>i</mi></msub><msub><mi>Z</mi><mi>j</mi></msub></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">C = \sum_{(i,j)\in E} \frac{1 - Z_i Z_j}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.4604em;vertical-align:-0.4747em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2253em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mclose mtight">)</span><span class="mrel mtight">∈</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4747em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9857em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.5073em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mbin mtight">−</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">Z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3281em;"><span style="top:-2.357em;margin-left:-0.0715em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">Z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3281em;"><span style="top:-2.357em;margin-left:-0.0715em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2819em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>
+が切れる辺の数になる。</li>
+<li>すべての量子ビットに H をかけ、全候補が同じ重みで重なった状態から始める。</li>
+<li>次の2つを交互に <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> 層かける。
+<ul>
+<li><strong>コストの操作</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>γ</mi><msub><mi>H</mi><mi>C</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-i\gamma H_C}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8413em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.0556em;">iγ</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3567em;margin-left:-0.0813em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1433em;"><span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span>：候補ごとに、コストに応じた位相をつける（回路では辺ごとの ZZ(γ)）。</li>
+<li><strong>混ぜる操作</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>β</mi><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>X</mi><mi>i</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-i\beta \sum_i X_i}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.888em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight" style="margin-right:0.0528em;">β</span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mop mtight"><span class="mop op-symbol small-op mtight" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1496em;"><span style="top:-2.1786em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3214em;"><span></span></span></span></span></span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3281em;"><span style="top:-2.357em;margin-left:-0.0785em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span>：候補どうしを混ぜて干渉させる（回路では各量子ビットの Rx(2β)）。</li>
+</ul>
+</li>
+<li>測って得たビット列ごとにコストを数え、その平均を古典コンピュータに渡す。古典で <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>γ</mi><mo separator="true">,</mo><mi>β</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\gamma, \beta)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mclose">)</span></span></span></span> を更新してくり返す。</li>
+</ol><ul>
+<li>位相の違いは、そのまま測っても確率には現れない。混ぜる操作で干渉させることで、良い解の確率を強められる。</li>
+<li>必ず最適解が得られるとは限らない。古典の最適化の方法より良いとは、まだ示されていない。</li>
+</ul></div></section>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>干渉で、2本切れる分け方が強め合う仕組みは分かりました。けど、三角形なら古典で一瞬で解けますし、QAOA が古典の最適化の方法より良いとは、まだ示されてへんと思います。</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>それに、この流れは最初のくり返しの図とまったく同じ形ですやん。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>そのとおりですね。QAOA が古典の最適化より良いとは、まだ示されていません。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>形が同じなのも偶然ではありません。θ 付きの浅い回路で状態を作って測り、古典で θ を更新するこの形を、変分量子アルゴリズムと呼ぶんですよ。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>あっ、最初の図の θ のところに、QAOA の γ と β がそのまま入るんですね！　ここに書き足しておきます。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子と古典のハイブリッドのくり返し</span><span class="board__by">ペンギンさんが書いた</span></figcaption><div class="board__body"><pre class="mermaid">flowchart LR
+  A["量子コンピュータ&#x3C;br/>θ付きの浅い回路で&#x3C;br/>状態を作る"] --> B["測定&#x3C;br/>何度もくり返す"]
+  B --> C["古典コンピュータ&#x3C;br/>結果からコストを計算"]
+  C --> D["θを更新"]
+  D -->|新しいθ| A
+  E["QAOA では&#x3C;br/>θ = (γ, β)"] -.- D</pre></div></figure>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>では、この同じ形で、分子のような化学の問題も解けるんですか？</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>ペンギンさんの疑問を、実験の段取りで表に並べてみました！　回路で状態を作って何千回も測り、古典で θ を動かすところは同じで、違うのはコストの中身だけに見えます。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">変分量子アルゴリズムの共通の形：QAOA と分子の場合</span><span class="board__by">カエルさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>段取り</th><th>QAOA（MaxCut）</th><th>分子の場合</th></tr></thead><tbody><tr><td>1. θ付きの浅い回路（アンザッツ）</td><td>コストの操作と混ぜる操作を交互に</td><td>回転ゲート Ry(θ) と CNOT を交互に重ねる、など</td></tr><tr><td>パラメータ θ</td><td>γ, β</td><td>回転ゲートの角度</td></tr><tr><td>2. 何度も測ってコスト C(θ) を見積もる</td><td>切れる辺の数の平均</td><td>分子のエネルギーの期待値</td></tr><tr><td>3. 古典で θ を更新</td><td>同じ（COBYLA・SPSA・勾配法など）</td><td>同じ</td></tr><tr><td>4. くり返す</td><td>切れる辺の数の平均が増えなくなるまで</td><td>コストが下がらなくなるまで</td></tr><tr><td>測ったビット列からコストを出す方法</td><td>ビット列ごとに切れる辺を数える</td><td>？</td></tr></tbody></table></div></div></figure>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>でも、分子のエネルギーは、出たビット列を数えるだけで測れるんでしょうか？</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="変分量子アルゴリズムの共通の形">変分量子アルゴリズムの共通の形</h2><p><strong>変分量子アルゴリズム</strong>は、パラメータ θ の付いた浅い量子回路で状態を作って測り、古典のコンピュータで θ を更新する、をくり返す量子と古典のハイブリッドの方法である。θ 付きの回路を<strong>アンザッツ</strong>という。</p><div class="steps"><ol>
+<li>
+<p><strong>アンザッツで状態を作る</strong></p>
+<p>θ 付きの浅い回路で、状態 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{\psi(\theta)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> を作る。</p>
+</li>
+<li>
+<p><strong>何度も測ってコストを見積もる</strong></p>
+<p>同じ回路を何千回も流し、測定結果の平均からコスト <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C(\theta)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span></span></span></span> を見積もる。</p>
+</li>
+<li>
+<p><strong>古典で θ を更新する</strong></p>
+<p>COBYLA、SPSA、勾配法などの古典の最適化手法で、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C(\theta)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span></span></span></span> が良くなる方向へ θ を動かす（VQE ならエネルギーを小さく、MaxCut なら切れる辺の数を大きくする）。</p>
+</li>
+<li>
+<p><strong>くり返す</strong></p>
+<p>コストが良くならなくなるまで 1〜3 をくり返す。</p>
+</li>
+</ol></div><ul>
+<li>方法ごとに違うのは、主に「アンザッツの形」と「コストの中身」。</li>
+<li>量子が担当するのは状態を作って測るところだけで、最適化そのものは古典が行う。</li>
+</ul></div></section>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>そこが分かれ目ですね。分子のハミルトニアンはいくつかの項に分けて、項ごとに測り方を変えて期待値を出し、それを足し合わせます。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>この方法は VQE と呼ばれます。どんな θ でもエネルギーは基底状態の値を下回らないので、最小化すれば基底状態のエネルギーに近づくんですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">変分量子アルゴリズムの共通の形：QAOA と分子の場合（表）</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>段取り</th><th>QAOA（MaxCut）</th><th>分子の場合（VQE）</th></tr></thead><tbody><tr><td>1. θ付きの浅い回路（アンザッツ）</td><td>コストの操作と混ぜる操作を交互に</td><td>回転ゲート Ry(θ) と CNOT を交互に重ねる、など</td></tr><tr><td>パラメータ θ</td><td>γ, β</td><td>回転ゲートの角度</td></tr><tr><td>2. 何度も測ってコスト C(θ) を見積もる</td><td>切れる辺の数の平均</td><td>分子のエネルギーの期待値</td></tr><tr><td>3. 古典で θ を更新</td><td>同じ（COBYLA・SPSA・勾配法など）</td><td>同じ</td></tr><tr><td>4. くり返す</td><td>切れる辺の数の平均が増えなくなるまで</td><td>コストが下がらなくなるまで</td></tr><tr><td>測ったビット列からコストを出す方法</td><td>ビット列ごとに切れる辺を数える</td><td>ハミルトニアンをパウリ演算子の項の和に分け、項ごとに測った期待値を足す</td></tr><tr><td>最適化すると近づくもの</td><td>切れる辺が最大の分け方（C を最大化する）</td><td>基底状態のエネルギー（どんなθでも基底状態の値以上：変分原理）</td></tr></tbody></table></div></div></figure>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>変分原理で下回らないのは安心ですけど、それで分かるのは上限だけで、どこまで近づくかはアンザッツしだいですよね。</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>それに、資料の例の水素分子なら古典でも厳密に解けます。古典の量子化学の方法と同じ精度で比べた例はあるんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ええ、変分原理が保証するのは上限だけで、どこまで近づけるかはアンザッツしだいです。古典の量子化学の方法と同じ精度で比べて、VQE が勝った例は私の知る限りまだありません。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>しかも回路を深くすると、ノイズに弱くなり、最適化も難しくなるんですよ。</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="vqe分子の一番低いエネルギーを求める">VQE：分子の一番低いエネルギーを求める</h2><p><strong>VQE</strong>（Variational Quantum Eigensolver）は、分子のハミルトニアン <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span> のエネルギーの期待値を変分量子アルゴリズムで最小化し、基底状態のエネルギーを求める方法である。</p><ul>
+<li>コスト：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">⟨</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo fence="true">∣</mo></mrow><mi>H</mi><mrow><mo fence="true">∣</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">E(\theta) = \bra{\psi(\theta)} H \ket{\psi(\theta)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">⟨</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;">∣</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span></li>
+<li>測り方：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span> をパウリ演算子（X, Y, Z とその積）の項の和 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><msub><mo>∑</mo><mi>k</mi></msub><msub><mi>c</mi><mi>k</mi></msub><msub><mi>P</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">H = \sum_k c_k P_k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0497em;vertical-align:-0.2997em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1864em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> に書き、項 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">P_k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> ごとに測り方を変えて期待値を見積もり、係数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">c_k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> をかけて足し合わせる。分子のハミルトニアンを量子ビットの形に書き換える手順は、後の回で扱う。</li>
+<li><strong>変分原理</strong>：どんな θ でも
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>≥</mo><msub><mi>E</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">E(\theta) \ge E_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>
+が成り立つ（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">E_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> は基底状態のエネルギー）。したがって、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">E(\theta)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span></span></span></span> を小さくするほど基底状態のエネルギーに上から近づく。</li>
+</ul><p><strong>限界</strong></p><ul>
+<li>変分原理が保証するのは上限だけ。どこまで近づけるかはアンザッツの表現力しだい。</li>
+<li>変分原理は理想の期待値についての話。測定回数が有限だったりノイズがあったりすると、見積もった値が基底状態の値を下回ることもある。</li>
+<li>回路を深くすると、ノイズがたまり、θ の最適化も難しくなる。</li>
+<li>古典の量子化学の方法と同じ精度で比べて、VQE が上回った実用例はまだない。</li>
+</ul></div></section>
+<aside class="box box--advanced"><div class="box__label">発展</div><p><strong>最適化が難しくなる理由の一つ：不毛な台地</strong></p><p>量子ビットやパラメータの多い回路では、コスト <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C(\theta)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span></span></span></span> の地形がほとんど平らになり、勾配が量子ビット数に対して指数的に小さくなることがある。これを<strong>不毛な台地</strong>（barren plateau）という。勾配を測定の平均から見積もる以上、小さな勾配を見分けるには膨大な測定回数が必要になる。アンザッツの形や初期値の選び方で避ける工夫が研究されている。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>えっ、深くするとノイズに弱くなって、最適化までつらくなるんですか！？　VQE で勝った例がまだないのなら、量子に任せる仕事をもっと減らす使い方はないんでしょうか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ありますよ。QSCI という方法では、量子コンピュータは状態を作って何度も測り、よく出る電子配置を選ぶだけです。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>エネルギーは、選んだ配置だけで作った小さな行列を、古典のコンピュータで対角化して求めるんですよ。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>へぇ〜！　それなら、サンプリングのところでは、くり返しの図の「θを更新」の輪を回さなくてもいいんですね！　元の論文によると、量子はサンプリングだけで、その部分空間で古典が対角化するそうです。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>何千回も測ったビット列から、よく出た配置を何個くらい選ぶものなんでしょう？</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>何個選ぶかは、古典で対角化できる行列の大きさで上限が決まりますよ。それに、ノイズで要らん配置も混じりますやん。</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>大事な配置を選ぶだけなら、古典にも選択型 CI という方法があります。量子で選ぶほうが良いとは、うちの知る限りまだ示されてへんと思います。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>量子は配置を選ぶ係で、エネルギーは古典の対角化で出すという流れを、ここに書いておきますね。古典の選択型 CI より良いかはまだ分からない、とも添えます。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">QSCI の流れ</span><span class="board__by">ペンギンさんが書いた</span></figcaption><div class="board__body"><pre class="mermaid">flowchart LR
+  A["1. 近似状態&#x3C;br/>基底状態に近い状態を&#x3C;br/>回路で作る"] --> B["2. サンプリング&#x3C;br/>何度も測って&#x3C;br/>電子配置を集める"]
+  B --> C["3. 選ぶ&#x3C;br/>よく出た配置を&#x3C;br/>R 個選ぶ"]
+  C --> D["4. 行列を作る&#x3C;br/>選んだ配置だけで&#x3C;br/>小さな行列 H_S"]
+  D --> E["5. 対角化&#x3C;br/>古典コンピュータで&#x3C;br/>エネルギーを求める"]
+  F["量子の担当：1〜2"] -.- B
+  G["古典の担当：3〜5&#x3C;br/>R が増えると重くなる"] -.- E
+  H["古典の選択型CIより&#x3C;br/>良いとはまだ示されていない"] -.- C</pre></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="qsci量子は大事な電子配置を選ぶだけ">QSCI：量子は大事な電子配置を選ぶだけ</h2><p><strong>QSCI</strong>（Quantum-Selected Configuration Interaction）は、量子コンピュータで電子の配置をサンプリングして大事な配置だけを選び、エネルギーは古典のコンピュータで行列を対角化して求める方法である。</p><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>担当</th><th>すること</th></tr></thead><tbody><tr><td>量子</td><td>基底状態に近い状態（入力の状態）を回路で作り、何度も測る。測ったビット列が、電子がどの軌道に入っているかを表す「電子配置」に対応する</td></tr><tr><td>古典</td><td>よく出た配置を <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> 個選び、その配置だけで小さなハミルトニアンの行列 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">H_S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> を作り、対角化して一番低いエネルギーを求める</td></tr></tbody></table></div><ul>
+<li>量子に任せるのはサンプリングだけなので、測定のノイズが期待値に直接乗ることはなく、得られるエネルギーは選んだ配置の範囲での変分的な値（基底状態の値以上）になる。ただし、ノイズで選ぶ配置が悪くなれば、精度は落ちる。</li>
+<li>入力の状態の用意には、VQE などで得た近似状態を使うことがある。</li>
+<li>選ぶ配置の数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> を増やすと精度は上がりうるが、古典の対角化が重くなる。</li>
+<li>化学計算を量子コンピュータが全部行うわけではない。前処理も対角化も古典が担う。</li>
+<li>古典の選択型 CI など、大事な配置を古典で選ぶ方法と比べて、量子で選ぶほうが良いとはまだ示されていない。</li>
+</ul></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>では、量子回路を機械学習のモデルに使う話は、どうなっているんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>量子機械学習には、大きく2つの使い方があります。量子回路学習は、データを入れた θ 付きの回路をモデルにして、くり返しの図と同じように θ を学習します。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>量子カーネル法は、データ同士がどれくらい似ているかを回路で測って、その値を古典の SVM に渡すんですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子機械学習の2つの方法</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 49.5%">量子回路学習（QCL）</th><th style="width: 49.5%">量子カーネル法</th></tr></thead><tbody><tr><td>回路の役割</td><td>データ x を回路に埋め込み、θ 付き回路の出力 ⟨Z⟩ をモデルの出力にする</td><td>データ x を量子状態 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mi>ϕ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{\phi(x)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal">ϕ</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> に写し、状態どうしの重なりを測る</td></tr><tr><td>測った値の使い道</td><td>予測の値（ニューラルネットの代わり）</td><td>似ている度合い（カーネル）として古典の SVM で使う</td></tr><tr><td>学習のしかた</td><td>損失が小さくなるように θ を古典で更新（変分の形）</td><td>分類の学習は古典の SVM が行う</td></tr><tr><td>期待されていること</td><td>回路をモデルとして使う</td><td>古典では計算しにくい特徴空間を使える可能性</td></tr><tr><td>課題</td><td>学習のしにくさ（不毛な台地）、データを埋め込むコスト</td><td>データを埋め込むコスト</td></tr><tr><td>古典より良いと示された実用例</td><td>まだない</td><td>まだない</td></tr></tbody></table></div></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="量子機械学習量子回路学習と量子カーネル">量子機械学習：量子回路学習と量子カーネル</h2><p><strong>量子機械学習</strong>は、量子回路を機械学習のモデルや特徴量（カーネル）に使う方法である。</p><p><strong>量子回路学習（QCL）</strong></p><ul>
+<li>データ <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> を回路に埋め込み、θ 付きの回路を通して測った期待値（例：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>Z</mi><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">\langle Z \rangle</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⟨</span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mclose">⟩</span></span></span></span>）をモデルの出力にする。</li>
+<li>予測と正解のずれ（損失）が小さくなるように、古典で θ を更新する。変分量子アルゴリズムと同じ形をしている。</li>
+</ul><p><strong>量子カーネル法</strong></p><ul>
+<li>データ <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> を量子状態 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mi>ϕ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{\phi(x)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal">ϕ</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> に写し、2つのデータの状態の重なり <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mo stretchy="false">⟨</mo><mi>ϕ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mi>ϕ</mi><mo stretchy="false">(</mo><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\langle \phi(x) | \phi(x') \rangle|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mopen">⟨</span><span class="mord mathnormal">ϕ</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mord">∣</span><span class="mord mathnormal">ϕ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)⟩</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> を「似ている度合い」（カーネル）として使う。</li>
+<li>重なりは、データの組ごとに回路を流し、特定の測定結果（例：全部 0）が出る確率を多数回の測定から見積もる。</li>
+<li>分類の学習そのものは、古典のサポートベクターマシン（SVM）が行う。</li>
+</ul><p><strong>現状</strong></p><ul>
+<li>古典では計算しにくい特徴空間を使える可能性が期待されている。</li>
+<li>一方で、データを回路に埋め込むコスト、学習のしにくさ、測定のノイズなどの課題がある。</li>
+<li>古典の機械学習より良いと示された実用例は、まだない。</li>
+</ul></div></section>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>表の右の列にある「状態どうしの重なり」は、実機ではどうやって測るんですか？　確率として出てくるなら、データの組ごとに何千回も測ることになりそうです。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>そこにノイズが乗って値がずれたら、カーネルの値がまるごと狂ってしまいませんか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>鋭いところですね。重なりは、データの組ごとに回路を流して、全部 0 が出る確率を何千回もの測定から見積もるので、ノイズでずれればカーネルも狂います。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>そこで、測った結果を後から補正してノイズの影響を減らす、誤り緩和という工夫を使うんですよ。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>えっ、後から補正するというのは、どうやってですか？　ノイズがないときの値は、測りようがないですよね？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>いい質問ですね。代表的なのはゼロノイズ外挿です。わざとノイズを増やした回路を何通りか流して、ノイズの強さと測った値の関係から、ノイズがゼロのときの値を推し量ります。資料を映しますね。</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="誤り緩和nisq-を支える工夫">誤り緩和：NISQ を支える工夫</h2><p><strong>誤り緩和</strong>は、誤り訂正をせずに、測定結果を後から補正してノイズの影響を減らす方法である。</p><p><strong>ゼロノイズ外挿（ZNE）</strong></p><div class="steps"><ol>
+<li>
+<p><strong>ノイズをわざと増やす</strong></p>
+<p>ゲートを引き延ばす、打ち消し合うゲートの組を挿入するなどして、計算の中身は同じままノイズの強さだけを 1 倍、2 倍、3 倍……にした回路を作る。</p>
+</li>
+<li>
+<p><strong>それぞれ何度も測る</strong></p>
+<p>ノイズの強さごとに期待値を見積もる。</p>
+</li>
+<li>
+<p><strong>ゼロへ外挿する</strong></p>
+<p>ノイズの強さと期待値の関係に直線や曲線を当てはめ、ノイズがゼロのときの値を推定する。</p>
+</li>
+</ol></div><ul>
+<li>このほか、読み出しの誤りの出方を事前に調べて補正する方法（読み出し誤りの緩和）などがある。</li>
+</ul><p><strong>限界</strong></p><ul>
+<li>補正のために回路を何通りも、何度も流すので、<strong>測定回数が大きく増える</strong>。回路が大きく、ノイズが多いほど増え方は激しくなる。</li>
+<li>補正できるのは期待値のような「多数回の平均の値」で、計算の途中で起きた誤りそのものを直すわけではない。</li>
+<li>そのため、長い計算を正しく行うための<strong>誤り訂正の代わりにはならない</strong>。</li>
+</ul></div></section>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>……ちょっと待ってください。ノイズの強さを何段階も変えて測るなら、そのぶん測定回数が増えますよね。それに、補正で済むなら、誤り訂正はいらんということですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>いい指摘ですね。測定回数は大きく増え、回路が大きくなるほど増え方も激しくなります。補正できるのは平均の値だけで、途中の誤りを直すわけではないので、誤り訂正の代わりにはなりません。誤り訂正のしくみは、また今度詳しく話しましょう。</p></div></div>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「誤り緩和があれば、誤り訂正はいらない」は誤り</strong></p><p>誤り緩和は、測定結果を後から補正してノイズの影響を減らす工夫で、その代わりに測定回数が大きく増える。計算の途中で起きた誤りを直すわけではないので、長い計算を正しく行うには誤り訂正が必要になる。誤り緩和は、誤り訂正が実現するまでの NISQ を支える工夫と位置づけられる。</p></aside>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>今日分かったのは、どの方法も量子で測って古典で直す同じ輪を回していて、まだ古典より速い実用例はない、ということですね！</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">今日のまとめ：NISQ の量子アルゴリズム</span><span class="board__by">カエルさんが書いた</span></figcaption><div class="board__body"><ul>
+<li>多くは変分量子アルゴリズム：θ付きの浅い回路で状態を作り、何度も測り、古典で θ を更新する、をくり返す</li>
+<li>QAOA：コストの操作と混ぜる操作を交互にかけ、組合せ最適化の良い解を探す</li>
+<li>VQE：分子のエネルギーの期待値を最小化する（どんな θ でも基底状態の値以上）</li>
+<li>QSCI：量子は電子配置をサンプリングして選ぶだけ、エネルギーは古典で対角化</li>
+<li>量子機械学習：量子回路学習（QCL）と量子カーネル法</li>
+<li>誤り緩和：測定結果を後から補正（ゼロノイズ外挿など）。測定回数が増え、誤り訂正の代わりにはならない</li>
+<li>どれも、古典より良いとはっきり示された実用例はまだない</li>
+<li>次に確かめたいこと：誤り緩和で測定回数が実際にどれだけ増えるか、量子カーネルの重なりをどこまで戻せるか</li>
+</ul></div></figure>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>誤り緩和で測定回数が実際にどれくらい増えるのか、量子カーネルの重なりをどこまで戻せるのかは、実機で確かめてみたいです。この続きは、また議論しましょう！</p></div></div>
+<aside class="box box--summary"><div class="box__label">まとめ</div><h2 id="まとめ今の量子コンピュータで何ができる">まとめ：今の量子コンピュータで何ができる？</h2><ul>
+<li><strong>NISQ のアルゴリズムの多くは、量子と古典のハイブリッド</strong>。量子は θ 付きの浅い回路で状態を作って何度も測り、古典はその結果からコストを計算して θ を更新する。このくり返しの形を<strong>変分量子アルゴリズム</strong>、θ 付きの回路を<strong>アンザッツ</strong>という。</li>
+<li><strong>QAOA</strong>：組合せ最適化の問題をコストのハミルトニアンにし、コストの操作と混ぜる操作を交互にかけて、干渉で良い解の確率を強める。</li>
+<li><strong>VQE</strong>：分子のハミルトニアンのエネルギーの期待値を最小化して、基底状態のエネルギーを求める。どんな θ でもエネルギーは基底状態の値以上（変分原理）だが、どこまで近づけるかはアンザッツしだい。</li>
+<li><strong>QSCI</strong>：量子は電子配置をサンプリングして大事な配置を選ぶだけ。エネルギーは、選んだ配置で作った小さな行列を古典で対角化して求める。</li>
+<li><strong>量子機械学習</strong>：量子回路をモデルに使う量子回路学習（QCL）と、データの似ている度合いを回路で測る量子カーネル法がある。</li>
+<li><strong>誤り緩和</strong>：誤り訂正をせずに、測定結果を後から補正してノイズの影響を減らす（ゼロノイズ外挿など）。測定回数が大きく増え、誤り訂正の代わりにはならない。</li>
+<li>どの方法も、<strong>古典より速い・良いとはっきり示された実用例はまだない</strong>（2026年10月時点では）。</li>
+</ul></aside>
+<aside class="box box--sources"><div class="box__label">出典</div><ul>
+<li><a href="https://arxiv.org/abs/1411.4028">Farhi, Goldstone, Gutmann, A Quantum Approximate Optimization Algorithm (arXiv<div></div>.4028)</a></li>
+<li><a href="https://ar5iv.labs.arxiv.org/html/2302.11320">Quantum-Selected Configuration Interaction: classical diagonalization of Hamiltonians in subspaces selected by quantum computers (Kanno et al., arXiv<div></div>.11320)</a></li>
+</ul></aside> </article> <nav class="pager"> <a href="./quantum-info-episode-006.html">← #6 量子コンピュータは何が得意？</a> <a href="./quantum-info-episode-008.html">#8 誤り訂正のある量子コンピュータで何が速くなる？ →</a> </nav> </main>  <footer class="site-footer"> <p>動物の研究者たちと学ぶ量子情報と科学</p> <p>© 2026 kyamaz。文章・図・スライドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で公開しています。キャラクター（デザイン・画像・設定）は対象外です。</p> </footer> </body></html> <script>
+  // ホワイトボードの図（```mermaid）があるページだけ、Mermaid を読み込んで描く。
+  // HTML ファイルを直接（file://）開いても描けるように、モジュールではなく普通のスクリプトで読み込む
+  (() => {
+    const nodes = document.querySelectorAll('pre.mermaid');
+    if (!nodes.length) return;
+    const s = document.createElement('script');
+    s.src = 'vendor/mermaid.min.js';
+    s.onload = () => {
+      window.mermaid.initialize({ startOnLoad: false, theme: 'neutral', fontFamily: 'inherit', themeVariables: { fontSize: '15px' } }); // 文字はボードの表やカードと同じ 15px
+      window.mermaid.run({ nodes });
+    };
+    document.body.appendChild(s);
+  })();
+</script>

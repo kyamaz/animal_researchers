@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="ja"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="定式化、標準問題、解法と難しさ"><title>現実の問題を最適化問題として解く｜量子情報 #14｜某研究室の研究ノート</title><link rel="stylesheet" href="./_astro/_slug_.Dspqlpcr.css"></head> <body>  <main class="page episode"> <nav class="crumb"><a href="./index.html">某研究室の研究ノート</a> ／ 量子情報</nav> <header class="episode__header"> <p class="episode__no">量子情報 #14</p> <h1 class="episode__title">現実の問題を最適化問題として解く</h1> <p class="episode__subtitle">定式化、標準問題、解法と難しさ</p> <ul class="tags"><li>最適化</li><li>定式化</li><li>計算量</li></ul> <ul class="cast" aria-label="登場"> <li class="cast__item" style="--c-dark:#334155;--c-light:#F8FAFC" tabindex="0" aria-describedby="tip-penguin"> <img src="icons/penguin.webp" alt="" width="40" height="40"> <span>ペンギン</span> <span class="cast__tip" role="tooltip" id="tip-penguin">好奇心いっぱいで、疑問を見つけるのが得意。</span> </li><li class="cast__item" style="--c-dark:#B45309;--c-light:#FFFBEB" tabindex="0" aria-describedby="tip-owl"> <img src="icons/owl.webp" alt="" width="40" height="40"> <span>フクロウ</span> <span class="cast__tip" role="tooltip" id="tip-owl">数学と理論が得意で、面倒見がいい。</span> </li><li class="cast__item" style="--c-dark:#047857;--c-light:#ECFDF5" tabindex="0" aria-describedby="tip-frog"> <img src="icons/frog.webp" alt="" width="40" height="40"> <span>カエル</span> <span class="cast__tip" role="tooltip" id="tip-frog">測定と検証が得意で、だれにでも丁寧。</span> </li><li class="cast__item" style="--c-dark:#4338CA;--c-light:#EEF2FF" tabindex="0" aria-describedby="tip-crow"> <img src="icons/crow.webp" alt="" width="40" height="40"> <span>カラス</span> <span class="cast__tip" role="tooltip" id="tip-crow">関西出身。古典計算と前提の確認が得意。</span> </li> </ul> </header> <article class="flow"> <p class="scene">研究室・窓際のお茶のコーナー（ゼミのあと）</p>
+<aside class="box box--recap"><div class="box__label">これまでのおさらい</div><ul>
+<li><strong>組合せ最適化</strong>（<a href="quantum-info-episode-004.html">第4話</a>）：たくさんの選び方の中から、コストが最も小さい（または利益が最も大きい）組合せを探す問題。選び方の数が組合せ的に増えるので、総当たりでは解けなくなる。</li>
+<li><strong>焼きなまし法</strong>（<a href="quantum-info-episode-004.html">第4話</a>）：温度を少しずつ下げながら、ときどき悪い方向への移動も許して、良い解を探す古典の方法。量子アニーリングとは別のもの。</li>
+<li><strong>量子アニーリング</strong>（<a href="quantum-info-episode-004.html">第4話</a>）：横磁場による量子の効果をはじめに強くかけ、ゆっくり弱めて、問題のハミルトニアンの基底状態（最適解の候補）に落ち着かせる方法。必ず最適解が得られるとは限らない。</li>
+<li><strong>QAOA</strong>（<a href="quantum-info-episode-007.html">第7話</a>）：組合せ最適化の問題をコストのハミルトニアンにし、コストの操作と混ぜる操作を交互にかけて、良い解を探す変分量子アルゴリズム。</li>
+</ul></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>うーん……来週の計算の順番を、サーバーの空き時間に合わせて決めたいだけなのに、手が止まってしまいました。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>焼きなまし法も量子アニーリングも習いましたが、そもそもこの困りごとを、どうすれば「解ける形の問題」にできるんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>いい質問ですね。まず、困りごとを「何を決めるか（変数）」「何を良くしたいか（目的関数）」「守るべき条件（制約）」の3つに分けて書きます。これを定式化と呼びます。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ここに書いた流れのとおり、最初の一歩はここなんですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">実問題を解く流れ</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><pre class="mermaid">flowchart LR
+  A[現実の課題&#x3C;br>例：計算の順番決め] --> B[定式化&#x3C;br>変数・目的関数・制約]
+  B --> C[数理モデル&#x3C;br>標準問題に帰着]
+  C --> D[解法を選んで&#x3C;br>最適化計算]
+  D --> E[解を現実に戻して&#x3C;br>実行・検証]
+  E -->|次の課題| A</pre></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="最適化問題実問題を解決するための流れ">最適化問題（実問題）を解決するための流れ</h2><p>現実の課題を最適化で解くときは、次の順に進める。</p><div class="steps"><ol>
+<li>
+<p><strong>現実の課題</strong></p>
+<p>困っていること、決めたいことを言葉で書き出す。</p>
+</li>
+<li>
+<p><strong>定式化</strong></p>
+<p>課題を、変数・目的関数・制約からなる数理モデルに書き直す。</p>
+</li>
+<li>
+<p><strong>標準問題に帰着</strong></p>
+<p>よく研究されている標準問題のどれに近いかを見つけ、その性質と解き方を借りる。</p>
+</li>
+<li>
+<p><strong>解法を選んで計算</strong></p>
+<p>問題の難しさと規模を見て、厳密解法か近似解法を選ぶ。</p>
+</li>
+<li>
+<p><strong>現実に戻して検証</strong></p>
+<p>得られた解を実際に使ってみて、モデルが現実を正しく表していたかを確かめる。合わなければ定式化からやり直す。</p>
+</li>
+</ol></div><p><strong>定式化の3つの要素</strong></p><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>要素</th><th>意味</th><th>例（計算の順番決め）</th></tr></thead><tbody><tr><td>変数</td><td>自分で決められるもの</td><td>どの計算を、いつ、どのサーバーで実行するか</td></tr><tr><td>目的関数</td><td>小さく（または大きく）したい量</td><td>全部の計算が終わる時刻</td></tr><tr><td>制約</td><td>必ず守らなければならない条件</td><td>サーバーの空き時間、締切</td></tr></tbody></table></div><p>一般には、変数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> について次の形に書ける。</p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>x</mi></munder><mtext>  </mtext><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="1em"></mspace><mtext>subject to</mtext><mspace width="1em"></mspace><msub><mi>g</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≤</mo><mn>0</mn><mtext>  </mtext><mtext>  </mtext><mo stretchy="false">(</mo><mi>i</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mi>m</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\min_{x} \; f(x) \quad \text{subject to} \quad g_i(x) \le 0 \;\; (i = 1, \dots, m)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.45em;vertical-align:-0.7em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-2.4em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">min</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord">subject to</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">m</span><span class="mclose">)</span></span></span></span></span><p>制約をすべて満たす <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> を実行可能解、その中で <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span> が最小になるものを最適解と呼ぶ。</p></div></section>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>質問してもいいですか？　ペンギンさんの場合、変数は「どの計算を、何時に、どのサーバーで始めるか」でしょうか！</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>制約は、各計算の実行時間や、サーバーの空き時間、締切あたりですか？</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>そうです、変数と制約はその通りです！　でも、目的関数で迷ってしまいます。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>全部を早く終わらせたいのか、締切に遅れないことが大事なのか、どちらを「良さ」にすればいいんでしょう？</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>……ちょっと待ってください。どっちが正解というより、締切は絶対に守らなあかんものなんですか？</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>絶対なら、締切は目的関数やなくて制約に移して、残りでAを最小にする形にできると思いますよ。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>あっ、締切は絶対です！　つまり、締切は守るべき条件のほうに入れて、良くしたいのは「全部が終わる時刻」だけ、ということですね。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">わたしの計算の順番決め</span><span class="board__by">ペンギンさんが書いた</span></figcaption><div class="board__body"><ul>
+<li>変数：どの計算を、何時に、どのサーバーで始めるか</li>
+<li>制約：各計算の実行時間、サーバーの空き時間</li>
+<li>制約：締切までに全部の計算を終える</li>
+<li>目的関数：全部が終わる時刻をできるだけ早くする（候補A）</li>
+</ul></div></figure>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「良くしたいこと」と「守らなければならないこと」を混ぜない</strong></p><p>締切のように絶対に守る条件を目的関数に入れてしまうと、「少しくらい遅れても、ほかが良ければよい」という解が最適になってしまうことがある。絶対に守る条件は制約に、できるだけ良くしたい量は目的関数に分けて書く。逆に「できれば守りたい」程度の条件なら、違反の量に罰（ペナルティ）を付けて目的関数に入れる書き方もある。どちらにするかは、現実の課題の性質で決める。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>でも、この形はよくある問題のどれかに似ているんでしょうか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ええ、似ている問題があります。仕事をサーバーに割り当てて、全部が終わる時刻を最小にする形は、スケジューリング問題の仲間です。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>資料には、現実の問題を標準問題に当てはめるための一覧があるので、要点をここに書きますね。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">現実の問題から標準問題へ（チートシート）</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>問題の分類</th><th>代表的な標準問題</th></tr></thead><tbody><tr><td>グラフ・ネットワーク問題</td><td>最大カット問題</td></tr><tr><td>経路問題</td><td>巡回セールスマン問題</td></tr><tr><td>集合被覆・分割問題</td><td>集合被覆問題</td></tr><tr><td>スケジューリング問題</td><td>ジョブショップ問題</td></tr><tr><td>切出し・詰込み問題</td><td>ナップサック問題</td></tr><tr><td>配置問題</td><td>施設配置問題</td></tr><tr><td>割当・マッチング問題</td><td>一般化割当問題</td></tr></tbody></table></div></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="実問題解決のためのチートシート現実の問題から標準問題へ">実問題解決のためのチートシート：現実の問題から標準問題へ</h2><p>現実の問題の多くは、よく研究された「標準問題」の形に書き直せる。ある問題を、解き方の分かっている別の問題の形に書き直すことを<strong>帰着</strong>と呼ぶ。標準問題に帰着できれば、その問題について知られている性質（難しさ）や解法をそのまま使える。</p><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>標準問題</th><th>どんな問題か</th><th>現実の例</th></tr></thead><tbody><tr><td>最大カット問題</td><td>グラフの頂点を2組に分け、組をまたぐ辺の重みの合計を最大にする</td><td>回路の分割、グループ分け</td></tr><tr><td>巡回セールスマン問題</td><td>すべての都市を1回ずつ回って戻る、最短の経路を求める</td><td>配送ルート、基板の穴あけ順</td></tr><tr><td>集合被覆問題</td><td>与えられた部分集合の中から、全体を覆う最小コストの組合せを選ぶ</td><td>基地局・拠点の選定、乗務員の割当</td></tr><tr><td>ジョブショップ問題</td><td>決まった順に複数の機械を回る仕事の処理順を決め、全体の終了時刻を最小にする</td><td>工場の生産計画</td></tr><tr><td>ナップサック問題</td><td>容量の上限の中で、価値の合計が最大になる品物の組合せを選ぶ</td><td>予算配分、投資の選択</td></tr><tr><td>施設配置問題</td><td>施設をどこに置き、各需要地をどの施設に割り当てるかを決め、総費用を最小にする</td><td>倉庫・店舗の配置</td></tr><tr><td>一般化割当問題</td><td>容量に上限のある担当者に仕事を割り当て、総費用を最小にする</td><td>人員や計算機への仕事の割当</td></tr></tbody></table></div><p>現実の問題が標準問題と完全に一致することは少ない。近い標準問題を見つけ、違いを確かめたうえで、その知見を借りる。</p></div></section>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>へぇ〜、ジョブショップ問題ですか！　でも、ジョブショップでは一つの仕事が決まった順番で何台もの機械を回るはずですよね。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>ペンギンさんの計算のように、一つのサーバーで最後まで終わるなら、同じ形と言えるんでしょうか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>おや、鋭い指摘ですね。ペンギンさんの計算には工程の順番がないので、ジョブショップよりは「並列機械スケジューリング」に近いんです。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>標準問題は完全に一致させるものではなく、近い仲間を見つけて、その解き方を借りるためのものなんですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">ジョブショップと並列機械スケジューリング</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 49.5%">ジョブショップ問題</th><th style="width: 49.5%">並列機械スケジューリング</th></tr></thead><tbody><tr><td>1つの仕事の工程</td><td>複数（決まった順で別々の機械を回る）</td><td>1つ（どれか1台で最後まで実行）</td></tr><tr><td>決めること</td><td>各機械での仕事の処理順</td><td>各仕事をどの機械に割り当て、どの順で処理するか</td></tr><tr><td>ペンギンさんの計算</td><td>当てはまらない</td><td>近い</td></tr></tbody></table></div></div></figure>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>わあ、近い仲間が見つかると、ほっとしますね！　では、並列機械スケジューリングはどうやって解くんですか？</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>焼きなまし法のように良い解を探すしかないのか、必ず一番良い解を出してくれる方法もあるのか、知りたいです。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>どちらもあるんですよ。分枝限定法や動的計画法のように、最適解を保証する「厳密解法」と、貪欲法や局所探索のように、速く良い解を探す「近似解法」です。ここでは、解の良さの保証がない発見的な方法も、近似解法に含めていますよ。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>前に習った焼きなまし法は、近似解法の側に入ります。</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="最適化問題に対する汎用的な解法厳密手法と近似手法">最適化問題に対する汎用的な解法：厳密手法と近似手法</h2><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 49.5%">厳密解法</th><th style="width: 49.5%">近似解法</th></tr></thead><tbody><tr><td>ねらい</td><td>最適解を求め、それが最適であることを保証する</td><td>限られた時間で、なるべく良い実行可能解を求める</td></tr><tr><td>代表例</td><td>分枝限定法、動的計画法</td><td>貪欲法、局所探索、メタヒューリスティクス（焼きなまし法など）</td></tr><tr><td>長所</td><td>答えが最適だと分かる</td><td>大きな問題でも、比較的短い時間で解が得られる</td></tr><tr><td>短所</td><td>問題が大きくなると、計算時間が急に増えることがある</td><td>得られた解が最適とは限らない</td></tr></tbody></table></div><p><strong>厳密解法の例</strong></p><ul>
+<li><strong>分枝限定法</strong>：問題を場合分け（分枝）して、木の形に探索する。各枝で「これ以上良くならない」という限界（限定）を見積もり、最適解を含みえない枝を探索せずに切り捨てる。</li>
+<li><strong>動的計画法</strong>：問題を小さな部分問題に分け、部分問題の答えを表に記録しながら積み上げて、全体の最適解を求める。</li>
+</ul><p><strong>近似解法の例</strong></p><ul>
+<li><strong>貪欲法</strong>：その場その場で一番良さそうな選択を順に決めていく。</li>
+<li><strong>局所探索</strong>：今の解を少しだけ変えた「近くの解」を調べ、良くなるなら移る。これ以上良くならない解（局所最適解）で止まる。</li>
+<li><strong>メタヒューリスティクス</strong>：局所最適解にとらわれないための工夫を加えた探索の枠組み。焼きなまし法はその代表例。</li>
+</ul><p>近似解法の解の良さは、最適値と比べて測る。最適値が分からないときは、「最適値はこれより良くならない」という限界（下界）を求め、そこからのずれで評価する。</p></div></section>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>……二択に見えますけど、厳密解法は、計算の数が増えても最後まで解き切れるんですか？</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>それと、近似解法の「良い解」は、何と比べて良いと言えるんでしょう？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>そこが大事なところなんですよ。厳密解法は最適だと保証できる代わりに、問題が大きくなると時間が爆発しやすいんです。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>85,900都市の巡回セールスマン問題を解き切った例では、計算機の時間が延べ約136年分かかったそうです。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>えっ、136年分ですか！？　わたしの計算は十数個くらいなので、厳密に解けるのか、近似で十分なのか、どちらなんでしょう？</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>それに、問題によって爆発しやすいものとそうでないものがあるんですか？</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>ありますよ。この表の左の列は大きくなっても速く解ける問題で、右の列は大きくなると厳密に解くのが難しい問題（NP困難）です。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">標準問題と難易度</span><span class="board__by">カラスさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>問題の分類</th><th>速く解ける（P）</th><th>大きくなると厳密に解くのが難しい（NP困難）</th></tr></thead><tbody><tr><td>グラフ・ネットワーク問題</td><td>最短路問題、最大流問題、最小費用流問題、最小全域木問題</td><td>最大カット問題、最大クリーク問題、最小頂点被覆問題</td></tr><tr><td>経路問題</td><td>―</td><td>巡回セールスマン問題、運搬経路問題</td></tr><tr><td>割当・マッチング問題</td><td>最大マッチング問題、最大重みマッチング問題、安定マッチング問題</td><td>一般化割当問題、2次割当問題</td></tr><tr><td>スケジューリング問題</td><td>―</td><td>ジョブショップ問題、勤務スケジューリング問題</td></tr><tr><td>切出し・詰込み問題</td><td>―</td><td>ナップサック問題、ビンパッキング問題</td></tr><tr><td>集合被覆・分割問題</td><td>―</td><td>集合被覆問題、集合分割問題</td></tr><tr><td>配置問題</td><td>―</td><td>施設配置問題</td></tr></tbody></table></div></div></figure>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>今回の形は右側の仲間ですけど、決め手は規模なので、十数個なら厳密解法でも解き切れる見込みは高いと思います。</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="標準問題と難易度p-と-np-困難">標準問題と難易度：P と NP 困難</h2><p>問題の難しさは、入力の大きさ <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> が増えたときに、計算時間がどう増えるかで比べる。</p><ul>
+<li><strong>P（多項式時間で解ける問題）</strong>：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> や <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">n^3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span> のように、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> の多項式で抑えられる時間で解くアルゴリズムが知られている問題。最短路問題、最大流問題、最小全域木問題、最大マッチング問題など。</li>
+<li><strong>NP 困難な問題</strong>：NP と呼ばれる問題のクラス（答えの候補が正しいかどうかを多項式時間で確かめられる問題の集まり）のどの問題も、その問題に帰着できる問題。少なくとも NP のどの問題とも同じくらい難しい。巡回セールスマン問題、ナップサック問題、ジョブショップ問題など。NP 困難な問題には、多項式時間で解くアルゴリズムが知られていない。</li>
+</ul><p><strong>多項式と指数関数の増え方の違い</strong></p><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></th><th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></th><th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></th></tr></thead><tbody><tr><td>10</td><td>100</td><td>1,024</td></tr><tr><td>20</td><td>400</td><td>約 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">1.0 \times 10^{6}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span></span></td></tr><tr><td>40</td><td>1,600</td><td>約 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.1</mn><mo>×</mo><msup><mn>10</mn><mn>12</mn></msup></mrow><annotation encoding="application/x-tex">1.1 \times 10^{12}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">12</span></span></span></span></span></span></span></span></span></span></span></span></td></tr></tbody></table></div><p>たとえば巡回セールスマン問題の経路の数は、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 都市で <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">!</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(n-1)!/2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)!</span><span class="mord">/2</span></span></span></span> 通りある。10都市なら 181,440 通りだが、20都市では約 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.1</mn><mo>×</mo><msup><mn>10</mn><mn>16</mn></msup></mrow><annotation encoding="application/x-tex">6.1 \times 10^{16}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6.1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">16</span></span></span></span></span></span></span></span></span></span></span></span> 通りになり、総当たりでは調べ切れない。</p><p>同じ分類の中にも、条件の違いで P に入る問題と NP 困難な問題がある。表は代表的な標準問題の例である。</p></div></section>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>ということは、NP困難は「小さいうちは解けるけれど、大きくなると急に重くなる」という意味なんですね！</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>それなら、計算の数を少しずつ増やしながら、厳密解法の計算時間を測れば確かめられそうです。どこから急に重くなるのか、一緒に見てみませんか？</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">規模と計算時間の測定計画（案）</span><span class="board__by">カエルさんが書いた</span></figcaption><div class="board__body"><ol>
+<li>ペンギンさんの問題の形（並列機械スケジューリング・終了時刻の最小化）で、計算の数を変えた例題を作る（例：5, 10, 15, 20, … 個）</li>
+<li>同じ例題を、厳密解法（分枝限定法など）と近似解法（貪欲法・焼きなまし法など）の両方で解く</li>
+<li>記録すること：計算時間、得られた終了時刻、最適性が保証されたかどうか</li>
+<li>各規模で例題を複数用意して、ばらつきも見る</li>
+<li>計算の数を横軸、計算時間を縦軸にしてグラフにし、急に増え始める規模を探す</li>
+</ol></div></figure>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ほう、ばらつきを見る項目が入っているのがいいですね。NP困難は「最悪の場合、規模とともに時間が急に増えやすい」という意味で、例題の形しだいでは大きくても解けることが多いんです。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>この表の右の列にも速い解き方がないとは、まだ証明されていませんけれどね。</p></div></div>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「NP 困難＝解けない問題」ではない</strong></p><p>NP 困難というのは、「どんな入力でも多項式時間で解けるアルゴリズムが知られていない」という、最悪の場合についての話である。規模が小さい問題や、形の良い例題なら、厳密解法で解き切れることも多い。逆に P の問題でも、規模が非常に大きければ時間はかかる。実際の判断は、問題の難しさと規模の両方を見て行う。</p></aside>
+<aside class="box box--advanced"><div class="box__label">発展</div><p><strong>P と NP 困難をめぐる、もう少し先の話</strong></p><ul>
+<li>P と NP が等しいかどうか（P≠NP 予想）は未解決の問題である。NP 困難な問題に多項式時間のアルゴリズムが存在しないことは、まだ証明されていない。</li>
+<li>ナップサック問題は NP 困難だが、容量が整数で大きすぎなければ、動的計画法で（品物の数×容量に比例する程度の時間で）厳密に解ける。数値の大きさしだいで難しさが変わる例である。</li>
+<li>量子アニーリングや QAOA も、NP 困難な問題を効率よく厳密に解けると示されているわけではない。古典の近似解法と同じく、良い解を探す方法として、古典の解法と比べて評価する必要がある。</li>
+</ul></aside>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>……さっきうちが聞いた、近似解法の「良い解」は何と比べるのか、というところはどうなりますか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>いい質問ですね。小さい規模なら、厳密解法で出した最適値と比べられます。大きい規模では、「最適値はこれより良くならない」という下界を求めて、そこからのずれで評価するのがふつうです。</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>比べる相手があって、はじめて「良い」と言えるんですね。カエルさんの計画で両方を解くのは、そのためにもなりそうやと思います。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>自分の言葉でまとめてみますね。困りごとを三つに分けて書き、近い標準問題を探し、難しさと規模を見て厳密解法か近似解法かを選ぶ、という流れです。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>わたしの十数個なら、まず厳密に解いてみて、重くなったら近似に切り替えます！</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">今日のまとめ（ペンギンさん）</span><span class="board__by">ペンギンさんが書いた</span></figcaption><div class="board__body"><ol>
+<li>定式化：困りごとを「変数・目的関数・制約」に分ける（絶対に守る条件は制約へ）</li>
+<li>チートシートで近い標準問題を探す（完全一致でなくてよい。例：並列機械スケジューリング）</li>
+<li>難しさを確かめる：速く解ける問題（P）か、大きくなると厳密に解くのが難しい問題（NP困難）か</li>
+<li>NP困難は「最悪の場合に時間が急に増えやすい」という意味。小さい規模や例題の形しだいでは厳密に解けることも多い</li>
+<li>解法を選ぶ：最適解を保証する厳密解法（分枝限定法・動的計画法）か、速く良い解を探す近似解法（貪欲法・局所探索・焼きなまし法）</li>
+<li>わたしの十数個の計算：まず厳密解法を試し、重すぎれば近似解法に切り替える</li>
+</ol></div></figure>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ふふ、花丸を付けていいと思いますよ。三つに分けること、近い仲間を探すこと、規模を見て解き方を選ぶこと、どれも合っています。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>どこから重くなるかはカエルさんの計画で実際に測るとして、量子アニーリングやQAOAが近似の側でどう役に立つのかは、また続きで考えましょう。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>今日は「困りごとを三つに分け、近い仲間を探し、規模で解き方を選ぶ」という流れが分かりました！　ただ、どの規模から重くなるかはまだ測っていませんし、136年の数字も出典を確かめたいです。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>量子アニーリングやQAOAの出番と合わせて、この続きはまた議論しましょう！</p></div></div>
+<aside class="box box--summary"><div class="box__label">まとめ</div><ul>
+<li><strong>定式化</strong>：現実の課題を、変数（決めるもの）・目的関数（良くしたい量）・制約（必ず守る条件）からなる数理モデルにする。絶対に守る条件は制約に入れる。</li>
+<li><strong>標準問題への帰着</strong>：現実の問題の多くは、ナップサック問題、巡回セールスマン問題、スケジューリング問題などの標準問題に帰着できる。完全に一致しなくても、近い仲間を見つけて性質や解き方を借りる。</li>
+<li><strong>解法の2つの系統</strong>：分枝限定法や動的計画法のように最適解を保証する厳密解法と、貪欲法・局所探索・焼きなまし法のように速く良い解を探す近似解法がある。近似解の良さは、最適値や下界と比べて評価する。</li>
+<li><strong>問題の難しさ</strong>：最短路問題や最大流問題のように多項式時間で速く解ける問題（P）と、巡回セールスマン問題やナップサック問題のように、大きくなると厳密に解くのが難しい問題（NP困難）がある。</li>
+<li><strong>NP困難は最悪の場合の話</strong>：小さい規模や形の良い例題なら厳密に解けることも多い。難しさと規模の両方を見て、解法を選ぶ。</li>
+</ul></aside>
+<aside class="box box--sources"><div class="box__label">出典</div><ul>
+<li><a href="https://www.math.uwaterloo.ca/tsp/pla85900/index.html">pla85900: Solution of an 85,900-city TSP (Concorde TSP / University of Waterloo)</a>（フクロウさん：85,900都市の巡回セールスマン問題の計算時間）</li>
+</ul></aside> </article> <nav class="pager"> <a href="./quantum-info-episode-013.html">← #13 なぜ今から備え、何に替える？</a> <a href="./quantum-info-episode-015.html">#15 量子で何を送るのか？ →</a> </nav> </main>  <footer class="site-footer"> <p>動物の研究者たちと学ぶ量子情報と科学</p> <p>© 2026 kyamaz。文章・図・スライドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で公開しています。キャラクター（デザイン・画像・設定）は対象外です。</p> </footer> </body></html> <script>
+  // ホワイトボードの図（```mermaid）があるページだけ、Mermaid を読み込んで描く。
+  // HTML ファイルを直接（file://）開いても描けるように、モジュールではなく普通のスクリプトで読み込む
+  (() => {
+    const nodes = document.querySelectorAll('pre.mermaid');
+    if (!nodes.length) return;
+    const s = document.createElement('script');
+    s.src = 'vendor/mermaid.min.js';
+    s.onload = () => {
+      window.mermaid.initialize({ startOnLoad: false, theme: 'neutral', fontFamily: 'inherit', themeVariables: { fontSize: '15px' } }); // 文字はボードの表やカードと同じ 15px
+      window.mermaid.run({ nodes });
+    };
+    document.body.appendChild(s);
+  })();
+</script>

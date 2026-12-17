@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="ja"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="HNDL と耐量子計算機暗号（PQC）への移行"><title>なぜ今から備え、何に替える？｜量子情報 #13｜某研究室の研究ノート</title><link rel="stylesheet" href="./_astro/_slug_.Dspqlpcr.css"></head> <body>  <main class="page episode"> <nav class="crumb"><a href="./index.html">某研究室の研究ノート</a> ／ 量子情報</nav> <header class="episode__header"> <p class="episode__no">量子情報 #13</p> <h1 class="episode__title">なぜ今から備え、何に替える？</h1> <p class="episode__subtitle">HNDL と耐量子計算機暗号（PQC）への移行</p> <ul class="tags"><li>暗号</li><li>耐量子計算機暗号</li><li>セキュリティ</li></ul> <ul class="cast" aria-label="登場"> <li class="cast__item" style="--c-dark:#334155;--c-light:#F8FAFC" tabindex="0" aria-describedby="tip-penguin"> <img src="icons/penguin.webp" alt="" width="40" height="40"> <span>ペンギン</span> <span class="cast__tip" role="tooltip" id="tip-penguin">好奇心いっぱいで、疑問を見つけるのが得意。</span> </li><li class="cast__item" style="--c-dark:#B45309;--c-light:#FFFBEB" tabindex="0" aria-describedby="tip-owl"> <img src="icons/owl.webp" alt="" width="40" height="40"> <span>フクロウ</span> <span class="cast__tip" role="tooltip" id="tip-owl">数学と理論が得意で、面倒見がいい。</span> </li><li class="cast__item" style="--c-dark:#047857;--c-light:#ECFDF5" tabindex="0" aria-describedby="tip-frog"> <img src="icons/frog.webp" alt="" width="40" height="40"> <span>カエル</span> <span class="cast__tip" role="tooltip" id="tip-frog">測定と検証が得意で、だれにでも丁寧。</span> </li><li class="cast__item" style="--c-dark:#4338CA;--c-light:#EEF2FF" tabindex="0" aria-describedby="tip-crow"> <img src="icons/crow.webp" alt="" width="40" height="40"> <span>カラス</span> <span class="cast__tip" role="tooltip" id="tip-crow">関西出身。古典計算と前提の確認が得意。</span> </li> </ul> </header> <article class="flow"> <p class="scene">研究室・窓際のお茶のコーナー（ゼミ前のひと休み）</p>
+<aside class="box box--recap"><div class="box__label">これまでのおさらい</div><ul>
+<li><strong>公開鍵暗号</strong>（<a href="quantum-info-episode-012.html">第12話</a>）：鍵の受け渡しや署名に使う暗号（RSA、楕円曲線暗号など）。素因数分解や離散対数が古典では難しいことを安全性の根拠にしている。Shor のアルゴリズムで解ける。</li>
+<li><strong>共通鍵暗号とハッシュ</strong>（<a href="quantum-info-episode-012.html">第12話</a>）：AES や SHA など。量子でも Grover の探索で2乗速くなるだけなので、鍵や出力を長くすれば（AES-256 など）安全性を保てる。</li>
+<li><strong>必要な量子ビット数の見積もり</strong>（<a href="quantum-info-episode-012.html">第12話</a>）：RSA-2048 を解くのに必要な物理量子ビット数の見積もり。数億〜約10億（2012年）から100万未満（2025年）へと下がり続けているが、いまの実機との差はまだ大きい。</li>
+</ul></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>このニュース記事に「暗号を破れる量子コンピュータはまだできていないのに、もう今から暗号を替え始めている」と書いてあります。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>まだ破れないなら、慌てて今替えなくてもいいのではないでしょうか？　いつ替えれば間に合うんでしょう？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>いい質問ですね。実は、「今は破れない」から安心とは言えないんです。暗号化された通信を今のうちに盗んで保存しておき、量子コンピュータができてから解読する攻撃があるからです。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>いつまでに替えればいいかは、ここに書いた不等式で考えられますよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">HNDL と Mosca の不等式</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><ul>
+<li>HNDL（Harvest Now, Decrypt Later）：暗号化されたデータを今集めて保存し、量子コンピュータができてから解読する</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>：データを秘密にしておく期間</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span>：暗号の移行にかかる期間</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span>：暗号を破る量子コンピュータが現れるまでの期間</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>></mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x + y > z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> なら手遅れ</li>
+</ul></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="なぜ今から移行するのかhndl-と-mosca-の不等式">なぜ今から移行するのか：HNDL と Mosca の不等式</h2><p><strong>今盗んで、後で解読する（HNDL：Harvest Now, Decrypt Later）</strong></p><ul>
+<li>暗号化された通信やデータを今のうちに傍受・保存しておき、暗号を破れる量子コンピュータが実現したあとで解読する攻撃。</li>
+<li>一度保存された暗号文は、あとから暗号の方式を替えても守り直せない。</li>
+<li>医療記録、金融、国家機密、知的財産など、長く秘密にしておきたい情報ほど影響が大きい。</li>
+</ul><p><strong>Mosca の不等式</strong></p><ul>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>：データを秘密にしておく必要がある期間</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span>：暗号を安全な方式に移行するのにかかる期間</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span>：暗号を破れる量子コンピュータが現れるまでの期間</li>
+</ul><p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>></mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x + y > z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span></p><p>この不等式が成り立つと、移行が終わる前に保存されたデータが、まだ秘密にしておくべき期間のうちに解読されうる。読まれてしまう期間は <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>−</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x + y - z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> にあたる。</p></div></section>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>質問してもいいですか？　10年秘密にしたいデータで、移行に5年かかるなら、量子コンピュータが15年以内に出てきたらアウトということですよね。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>では、その <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> はどうやって見積もるんでしょう？</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>……<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> は誰にも確定できへん値です。必要な量子ビット数の見積もりは下がってますけど、実機との差はまだ大きくて、予測にも幅があります。</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>せやから、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> を待つより、自分たちで縮められる <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> を縮めて、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> の長いデータから備えたほうがええと思います。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">HNDL と Mosca の不等式</span><span class="board__by">カラスさんが書いた</span></figcaption><div class="board__body"><ul>
+<li>HNDL（Harvest Now, Decrypt Later）：暗号化されたデータを今集めて保存し、量子コンピュータができてから解読する</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>：データを秘密にしておく期間</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span>：暗号の移行にかかる期間</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span>：暗号を破る量子コンピュータが現れるまでの期間</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>></mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x + y > z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> なら手遅れ（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>−</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x + y - z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> の期間、データが読まれてしまう）</li>
+<li>例：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">x = 10</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">10</span></span></span></span> 年、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">y = 5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span> 年なら <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">x + y = 15</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">15</span></span></span></span> 年。<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> が15年より短ければ手遅れ</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> は不確か（誰にも確定できず、予測に幅がある）→ 動かせる <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> を縮め、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> の長いデータから備える</li>
+</ul></div></figure>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「暗号を破る量子コンピュータが実用化してから対応すれば間に合う」は誤り</strong></p><p>暗号文をいま保存しておき、後で解読する攻撃（HNDL）があるため、量子コンピュータが現れた時点で、それまでに送ったデータはすでに危険にさらされている。しかも移行には年単位の時間（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span>）がかかる。長く秘密にしたいデータ（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> が大きいデータ）ほど、早く備える必要がある。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>つまり、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> が分からなくても、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> を短くしておけば安全側に寄せられるということですね！</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>……あれ？　でも、もう盗まれてしまったデータは、後から暗号を替えても守り直せないということですか！？　では、HNDL を防ぐには、具体的に何をすればいいんでしょう？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ええ、残念ですが、もう盗まれたデータを後から守り直すことはできません。だからこそ、これから送るデータのうち、長く秘密にしたいものから先に替えていくんです。ここに整理しますね。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">HNDL への対策の考え方</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><ul>
+<li>すでに傍受・保存された暗号文は、後から暗号を替えても守り直せない</li>
+<li>リスクは「今この瞬間」から始まっている</li>
+<li>対策：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>（秘密にしておく期間）が大きいデータから優先して、量子コンピュータでも破れないと考えられる方式に切り替える</li>
+<li>注意：主な脅威は公開鍵暗号（RSA・ECC）。共通鍵暗号（AES など）は同じ形では影響を受けない</li>
+<li>先に狙われるのは公開鍵による鍵交換。署名（なりすまし）は、量子コンピュータができた後の脅威</li>
+</ul></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="harvest-now-decrypt-later-への対策">Harvest Now, Decrypt Later への対策</h2><ul>
+<li><strong>リスクはすでに始まっている</strong>：傍受・保存された暗号文は、後から暗号を替えても守り直せない。</li>
+<li><strong>長く秘密にしたい情報の例</strong>：軍事・外交、特許、医療記録、長期契約、個人情報、研究データ。</li>
+<li><strong>例</strong>：20年後まで秘密にしたい研究データを、今 RSA や楕円曲線暗号（ECC）による鍵交換で守って送ると、傍受されていた場合、暗号を破る量子コンピュータの実現後に読まれうる。</li>
+<li><strong>対策</strong>：秘密にしておく期間 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> が長いデータから優先して、量子コンピュータでも破れないと考えられる方式に切り替える。</li>
+<li><strong>影響を受けるのは主に公開鍵暗号</strong>：AES のような共通鍵暗号そのものは、Grover の探索で2乗速くなるだけなので、AES-256 のように鍵を長くすれば安全性を保てる。ただし、共通鍵を公開鍵暗号の鍵交換で決めている場合は、その鍵交換が弱点になる。</li>
+</ul></div></section>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>なるほど！　HTTPS に当てはめると、中身は AES でも、その AES の鍵は公開鍵暗号の鍵交換で決めていますよね。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>鍵交換のやりとりごと保存されたら、後で鍵が割り出されて中身も読まれる、という理解で合っていますか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ふむ、その理解で合っています。破られるのは AES そのものではなく、Shor のアルゴリズムに弱い鍵交換の部分なんです。では、守るには鍵交換を何に替えればいいと思いますか？</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>うーん……量子コンピュータに対抗するなら、こちらも量子の技術で守るものなのでしょうか？　でも、それでは世界中の通信を量子の装置に作り替えることになりそうです。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>鍵交換は、結局何に替えればいいんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>半分は当たっています。量子の装置で鍵を配る方法も研究されていますが、それはまた今度にしましょう。世界中を作り替えなくても済むように、今の主役になっているのは別の方法なんです。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>替える先は、格子などの「量子コンピュータでも解けないと考えられている数学の問題」にもとづく暗号で、今のコンピュータで動くソフトなんです。鍵交換なら、NIST が2024年に標準化した ML-KEM が中心ですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">NIST が定めた耐量子計算機暗号（PQC）</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>規格</th><th>名前（元の方式）</th><th>用途</th><th>数学の土台</th><th>状況</th></tr></thead><tbody><tr><td>FIPS 203</td><td>ML-KEM（Kyber）</td><td>鍵交換（鍵カプセル化）</td><td>格子</td><td>2024年8月 標準化</td></tr><tr><td>FIPS 204</td><td>ML-DSA（Dilithium）</td><td>デジタル署名（主力）</td><td>格子</td><td>2024年8月 標準化</td></tr><tr><td>FIPS 205</td><td>SLH-DSA（SPHINCS+）</td><td>デジタル署名（予備）</td><td>ハッシュ関数</td><td>2024年8月 標準化</td></tr><tr><td>FIPS 206</td><td>FN-DSA（Falcon）</td><td>デジタル署名（小さい署名）</td><td>格子</td><td>準備中</td></tr><tr><td>（未定）</td><td>HQC</td><td>鍵交換（ML-KEM の予備）</td><td>誤り訂正符号</td><td>2025年3月 選定、最終版は2027年予定</td></tr></tbody></table></div><ul>
+<li>共通点：PQC は量子技術ではなく、いまのコンピュータで動く暗号</li>
+</ul></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="nist-が定めた耐量子計算機暗号pqc">NIST が定めた耐量子計算機暗号（PQC）</h2><ul>
+<li><strong>耐量子計算機暗号（PQC：Post-Quantum Cryptography）</strong>：量子コンピュータを使っても効率よく解く方法が知られていない数学の問題（格子、ハッシュ関数、誤り訂正符号など）にもとづく暗号。</li>
+<li><strong>いまのコンピュータで動く</strong>：PQC はソフトウェア（や通常のハードウェア）で実装する暗号で、量子技術を使うものではない。今あるネットワークや機器の上で、暗号の方式を入れ替えて使える。</li>
+<li><strong>NIST の標準</strong>：2024年8月に、鍵交換の ML-KEM（FIPS 203）、デジタル署名の ML-DSA（FIPS 204）と SLH-DSA（FIPS 205）を標準化した。署名の FN-DSA（FIPS 206）は準備中。2025年3月には、ML-KEM の予備として HQC が選ばれた。</li>
+<li><strong>安全性の根拠</strong>：格子などの問題が量子コンピュータでも難しいことは、数学的に証明されているわけではない。長年の研究で効率のよい解き方が見つかっていないことが根拠になっている。そのため、数学の土台が異なる方式を予備として用意している。</li>
+</ul></div></section>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「耐量子計算機暗号（PQC）は、量子技術を使った暗号」は誤り</strong></p><p>PQC は、量子コンピュータでも解けないと考えられている数学の問題にもとづく、いまのコンピュータで動く暗号。量子の装置で鍵を配り、物理法則で安全性を守る量子鍵配送とは別物である（量子鍵配送は後の回で扱う）。</p></aside>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>ちょっと待ってください。格子の問題が量子でも解けへんというのは、証明されてるわけやないですよね？　数学の土台が違う予備まで用意してあるのは、そのためちゃいます？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>いい指摘ですね。格子の問題が難しいことは証明されていなくて、長年たくさんの人が解こうとして解けなかった実績が根拠なんです。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>だから、もし格子が破られても全滅しないように、土台の違う SLH-DSA や HQC を予備に置いているんですよ。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>よかった、予備まであるなら安心です！　でも、規格ができても、世の中の暗号はいつまでに替えないといけないんでしょう？</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>国ごとに期限が決まっていたら、それが不等式の <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> を決める目安になるのでしょうか？</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>よーし、資料にある期限を表にしますね！　2026年10月時点では、米国も日本も2035年ごろを区切りにしています。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>ただ、これは全体の目安なので、長く秘密にしたいデータは不等式に当てはめて前倒しを考えたほうがよさそうです！</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>その2035年は、政府機関などに向けた目安ですよね？　民間の、長く秘密にしたいデータにそのまま当てはめたら、さっきの不等式からすると遅すぎるんちゃいます？</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>あと、「非推奨」と「使用不可」は何が違うんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>その読みで合っています。2035年は政府機関などに向けた目安なので、長く秘密にしたい民間のデータは、さっきの不等式で前倒しを考えるべきです。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>「非推奨」と「使用不可」の違いは、期限の表に一行足しておきますね。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">PQC への移行の期限：米国と日本（2026年10月時点）</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>時期</th><th>米国（NIST IR 8547 草案）</th><th>日本（2025年11月 中間とりまとめ）</th></tr></thead><tbody><tr><td>2024年8月</td><td>最初の PQC 標準（FIPS 203〜205）を公開</td><td>―</td></tr><tr><td>2026年度</td><td>―</td><td>府省庁で工程表を作る予定</td></tr><tr><td>2030年以降</td><td>112ビット安全性の公開鍵暗号（RSA-2048 など）は非推奨</td><td>―</td></tr><tr><td>2035年以降</td><td>量子に弱い公開鍵暗号（RSA、楕円曲線暗号、DH。P-256 なども含む）は使用不可</td><td>政府機関などは原則2035年までに PQC へ移行</td></tr><tr><td>補足</td><td>AES-256 など共通鍵暗号は対象外</td><td>機微な情報は、より早い移行も検討</td></tr><tr><td>用語</td><td>非推奨：新しく採用するのを避ける段階（今使っている分はしばらく残ることがある）／使用不可：もう使ってはいけない段階</td><td>2035年は政府機関などの目安。長く秘密にしたいデータは <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>></mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x + y > z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> で前倒しを検討</td></tr></tbody></table></div></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="移行の期限米国と日本">移行の期限：米国と日本</h2><p>2026年10月時点の主な目安。</p><ul>
+<li><strong>米国</strong>：NIST は2024年8月に最初の PQC 標準を公開した。NIST IR 8547（草案）では、量子コンピュータに弱い公開鍵暗号について、112ビット安全性のもの（RSA-2048 など）を2030年以降「非推奨」、量子に弱い公開鍵暗号全体を2035年以降「使用不可」とする案を示している。</li>
+<li><strong>日本</strong>：2025年11月の中間とりまとめで、政府機関などは原則2035年までに PQC へ移行する方針を示し、2026年度に府省庁で工程表を作る予定としている。機微な情報については、より早い移行も検討する。</li>
+<li><strong>非推奨と使用不可</strong>：「非推奨」は新しく採用するのを避ける段階で、既存の利用はしばらく残ることがある。「使用不可」は、もう使ってはいけない段階。</li>
+<li><strong>期限は全体の目安</strong>：長く秘密にしたいデータは、Mosca の不等式（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>></mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x + y > z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span>）に当てはめて、期限より前倒しで移行を検討する。</li>
+</ul></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>なるほど〜！　「非推奨」は新しく採用しない段階で、「使用不可」はもう使えない段階なんですね。それに2035年はあくまで目安で、長く秘密にしたいデータはもっと早く替えるんですね。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>でも、何から順番に手を付ければ間に合うんでしょう？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>手順は大きく4段階で、最初は、どこでどの公開鍵暗号を使っているかを洗い出す棚卸しです。そこから、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> が大きいデータを先に替える順番を決めます。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>残りの段階も含めて、流れをホワイトボードに書いていただけますか？</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>書けました！　質問してもいいですか？　三つめのハイブリッドは、従来の暗号と PQC を両方使うので、手間が倍になりそうです。わざわざ組み合わせるのは何のためなんでしょう？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ふむ、手間を払ってでも入れる、移行期の保険なんです。PQC は新しいので、もし弱点が見つかっても X25519 が残っていれば、今より弱くはなりません。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>量子コンピュータが現れたときは ML-KEM が守るので、両方を破らないと鍵は割り出せないんですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">PQC への移行の進め方</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><ol>
+<li>棚卸し：どこで、どの公開鍵暗号を使っているかを洗い出す（暗号部品表）</li>
+<li>優先順位：長く秘密にするデータ、外部との通信、更新しにくい機器から</li>
+<li>ハイブリッド：従来の暗号と PQC を組み合わせて導入（TLS では X25519 + ML-KEM が使われ始めている）</li>
+<li>切り替えやすく：暗号を後から替えられる設計にする（クリプト・アジリティ）</li>
+</ol><ul>
+<li>ハイブリッドの目的：両方を破らないと鍵は割り出せない。PQC に未知の弱点があっても従来の暗号が残り、量子コンピュータが現れても PQC が守る（移行期の保険）</li>
+<li>軸：鍵交換は ML-KEM、署名は ML-DSA。共通鍵は AES-256</li>
+<li>量子コンピュータの完成を待たず、今から棚卸しを始める</li>
+</ul></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="pqc-への移行の進め方">PQC への移行の進め方</h2><div class="steps"><ol>
+<li>
+<p><strong>棚卸し</strong></p>
+<p>どのシステム・通信・保管データで、どの公開鍵暗号を使っているかを洗い出し、一覧（暗号インベントリ）にする。</p>
+</li>
+<li>
+<p><strong>優先順位づけ</strong></p>
+<p>長く秘密にするデータ、外部との通信、更新しにくい機器から順に替える。</p>
+</li>
+<li>
+<p><strong>ハイブリッド</strong></p>
+<p>従来の暗号と PQC を組み合わせて導入する。例：TLS の鍵交換で X25519 と ML-KEM を併用する方式が使われ始めている。</p>
+</li>
+<li>
+<p><strong>クリプト・アジリティ</strong></p>
+<p>暗号の方式を後から差し替えられる設計にしておき、将来の変更に備える。</p>
+</li>
+</ol></div><ul>
+<li><strong>ハイブリッドの考え方</strong>：2つの方式で得た秘密を組み合わせて鍵を作るため、攻撃者は両方を破らないと鍵を得られない。PQC に未知の弱点が見つかっても従来の暗号の強さは残り、量子コンピュータが現れても PQC が守る。</li>
+<li><strong>移行の軸</strong>：鍵交換は ML-KEM、署名は ML-DSA。共通鍵暗号は AES-256 などの長い鍵を使う。</li>
+</ul></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>つまり、鍵を開けるには錠を二つとも壊す必要があって、どちらか一つ壊されても大丈夫ということですね！</p></div></div>
+<aside class="box box--example"><div class="box__label">たとえ・補足</div><p><strong>たとえ：ハイブリッドは「錠を二つ付けた扉」</strong></p><p>扉に種類の違う錠を二つ付けておけば、片方の錠の弱点が見つかっても、もう片方が残っているかぎり扉は開かない。ハイブリッドの「両方を破らないと鍵を得られない」性質を表している。</p><p><strong>このたとえが外れるところ</strong>：実際のハイブリッドは、錠を順番に開ける仕組みではない。2つの方式でそれぞれ得た秘密を、鍵導出関数などで1つの共通鍵にまとめている。また、組み合わせ方を誤ると「両方を破らないと解けない」性質が保てないため、標準化された組み合わせ方を使う必要がある。さらに、錠を増やしても手間は小さいが、ハイブリッドでは鍵や暗号文が大きくなり、通信量や処理の負担が増える。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>それで、最初の棚卸しは具体的に何をするんですか？　ちょうどわたしもバックアップを整理していますが、どこで暗号が使われているかは全然見えないんです。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>ソフトのテストで依存関係を洗い出すのと同じ要領です！　ソースコード、ライブラリ、証明書、通信の設定、機器を調べて、どこでどの暗号を何に使っているかを一覧にします。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>この中で、見落としやすい場所はどこだと思いますか？</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>うちが一番怪しいと思うのは、買ってきた製品の中に埋め込まれた暗号です。CISA たちの手引きにも、検出ツールでは見つけにくいから、メーカーに一覧を出してもらうようにと書いてありましたよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">暗号インベントリ（暗号部品表）の作り方</span><span class="board__by">カラスさんが書いた</span></figcaption><div class="board__body"><ul>
+<li>目的：どのシステム・通信・保管データで、どの暗号（RSA・ECC・AES など）を何に使っているかを洗い出す（NIST・CISA も最初の段階として推奨）</li>
+<li>調べる場所：ソースコード、暗号ライブラリ、証明書、通信の設定（TLS など）、機器、保管データ（バックアップを含む）</li>
+<li>見落としやすい場所：買った製品に埋め込まれた暗号（検出ツールで見つけにくい → メーカーに一覧を出してもらう）、クラウドなど外部サービス（提供者に移行計画を確認）、古い鍵で暗号化したまま保管されているバックアップ</li>
+<li>一覧に書く項目：場所／暗号の種類と鍵の長さ／用途（鍵交換・署名・暗号化）／守るデータの <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>（秘密にしておく期間）</li>
+<li>一覧から決まること：何を、いつ移行し、古いシステム（レガシー）をどう扱うか</li>
+<li>補足：PQC に対応済みのクラウドサービスを使えば、ゼロから実装しなくてよい（対応範囲と設定は要確認）</li>
+</ul></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="pqc-移行の第一歩暗号インベントリ">PQC 移行の第一歩：暗号インベントリ</h2><ul>
+<li><strong>暗号インベントリ（暗号部品表）</strong>：組織のどのシステム・通信・保管データで、どの暗号を、どの鍵の長さで、何の用途に使っているかをまとめた一覧。NIST・CISA・NSA の手引きも、移行の最初の段階として作成を勧めている。</li>
+<li><strong>調べる場所</strong>：ソースコード、暗号ライブラリ、証明書、通信の設定（TLS など）、機器、保管データ（バックアップを含む）。</li>
+<li><strong>見落としやすい場所</strong>：購入した製品に組み込まれた暗号は、検出ツールでは見つけにくいため、提供元に情報を求める。クラウドなどの外部サービスは、提供者の移行計画を確認する。</li>
+<li><strong>一覧に書く項目の例</strong>：場所、暗号の種類と鍵の長さ、用途（鍵交換・署名・暗号化）、守るデータを秘密にしておく期間 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>。</li>
+<li><strong>一覧の使い道</strong>：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> の大きいものから優先順位をつけ、何をいつ移行し、更新しにくい古いシステムをどう扱うかを決める。</li>
+</ul></div></section>
+<aside class="box box--example"><div class="box__label">たとえ・補足</div><p><strong>たとえ：暗号インベントリは「ソフトウェアの依存関係の洗い出し」</strong></p><p>ソフトウェアのテストや脆弱性対応で、どのライブラリのどの版に依存しているかを一覧にするのと同じように、どこでどの暗号を使っているかを一覧にする。</p><p><strong>このたとえが外れるところ</strong>：ソフトウェアの依存関係はビルドの設定やパッケージ管理から機械的に洗い出しやすいが、暗号は製品の内部や通信相手の設定、古い鍵で暗号化したまま保管されたデータなど、コードの外にも散らばっている。また、暗号インベントリでは「どの暗号か」だけでなく、「守るデータを何年秘密にしたいか（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>）」という、コードからは分からない情報も一緒に記録する。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>えっ！　わたしが整理している昔の実験ログのバックアップも、どの鍵で暗号化したのか誰も覚えていないかもしれません。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>一覧に <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> を書く欄があるのは、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> が大きい行から先に替える、という順番を決めるためですか？</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>そのとおりです！　<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> が大きい行から先に替えるための欄です。その実験ログのバックアップも「古い鍵のまま保管されているデータ」として、一覧に一行載せる価値がありますよ。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>一覧ができれば、何をいつ移行するかを順に決められます！</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>よし、わたしのバックアップも一覧の一行目に書いておきます！　ここまでで、公開鍵暗号と共通鍵暗号では影響が違うことと、量子コンピュータがまだなくても備える理由が出てきました。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>全体をひとつにまとめると、どうなりますか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>まとめると、ポイントは3つですね。危ないのは公開鍵暗号で、通信はもう今から盗まれうること。そして、替える先は量子の装置ではなく今のコンピュータで動く PQC で、棚卸しから始めることです。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子コンピュータのセキュリティへの影響（まとめ）</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><ul>
+<li>リスク：大規模な誤り耐性量子コンピュータで Shor のアルゴリズムを実行すると、公開鍵暗号（RSA・楕円曲線暗号）は解読されうる</li>
+<li>共通鍵暗号（AES など）とハッシュ：Grover で2乗速くなるだけ → 鍵や出力を長く（AES-256 など）すれば安全性を保てる</li>
+<li>攻撃モデル（HNDL）：今の通信を保存しておき、量子コンピュータの実現後に解読する。長く秘密にしたいデータほど狙われる</li>
+<li>いつ替えるか（Mosca の不等式）：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>></mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x + y > z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> なら手遅れ。<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> は不確かなので、動かせる <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> を縮め、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> の長いデータから備える</li>
+<li>解決策（PQC）：格子などの数学の問題にもとづく、今のコンピュータで動く暗号（量子技術ではない）。NIST が2024年8月に ML-KEM・ML-DSA などを標準化</li>
+<li>期限：米国・日本とも2035年ごろが政府機関などの目安。長く秘密にしたいデータは前倒しを検討</li>
+<li>進め方：棚卸し（暗号インベントリ）→ 優先順位 → ハイブリッド → クリプト・アジリティ</li>
+<li>注意：「量子コンピュータが実用化してから対応」では、すでに送ったデータには手遅れ</li>
+</ul></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="量子コンピュータのセキュリティへの影響まとめ">量子コンピュータのセキュリティへの影響（まとめ）</h2><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>暗号の種類</th><th>例</th><th>量子コンピュータの影響</th><th>対応</th></tr></thead><tbody><tr><td>公開鍵暗号</td><td>RSA、楕円曲線暗号、DH</td><td>Shor のアルゴリズムで解読されうる</td><td>PQC（ML-KEM、ML-DSA など）へ移行</td></tr><tr><td>共通鍵暗号</td><td>AES</td><td>Grover の探索で2乗速くなる程度</td><td>鍵を長くする（AES-256 など）</td></tr><tr><td>ハッシュ関数</td><td>SHA-2、SHA-3</td><td>Grover の探索で2乗速くなる程度</td><td>出力の長いものを使う</td></tr></tbody></table></div><ul>
+<li><strong>今から備える理由</strong>：HNDL により、今送っている通信が将来解読されうる。Mosca の不等式 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>></mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x + y > z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> で、移行が間に合うかを考える。</li>
+<li><strong>替える先</strong>：PQC は、いまのコンピュータで動く暗号で、量子技術ではない。</li>
+<li><strong>期限と手順</strong>：米国・日本とも2035年ごろが政府機関などの目安（2026年10月時点）。暗号インベントリ → 優先順位づけ → ハイブリッド → クリプト・アジリティの順に進める。</li>
+</ul></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>わかりました！　今の通信も保存されて後で読まれうるので、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x + y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> が <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> を超えそうなデータは、量子の装置ではなく今のコンピュータで動く PQC に今から替えるんですね。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>まずはわたしの実験ログのバックアップも含めて棚卸しから、で合っていますか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ええ、その理解で合っていますよ。一つだけ足すと、棚卸しのあとは、秘密にする期間の長いデータから先に替えていくことです。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>AES のような共通鍵暗号は、AES-256 にしておけば足りますから、そこは慌てなくて大丈夫ですよ。</p></div></div>
+<aside class="box box--advanced"><div class="box__label">発展</div><p><strong>ハイブリッドで大きくなるもの</strong></p><p>ML-KEM は「鍵カプセル化（KEM）」という方式で、受け手の公開鍵を使って共通鍵を包んで（カプセル化して）送る。規格（FIPS 203）で定められた大きさは、たとえば ML-KEM-768 で公開鍵が 1184 バイト、暗号文が 1088 バイト。従来の X25519 の公開鍵は 32 バイトなので、ハイブリッドにすると鍵交換でやりとりするデータ量はおよそ1キロバイトずつ増える。これが実際の接続時間や通信量にどれだけ影響するかは、ネットワークの条件や実装によって変わるため、測定して確かめる必要がある。</p></aside>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>今日わかったのは、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> を待たずに今から棚卸しを始める、ということですね！　ただ、ML-KEM は鍵や暗号文が大きくなるので、ハイブリッドにすると通信がどれだけ遅くなるかは、まだ確かめていません。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>どう測るかの計画も含めて、この続きはまた議論しましょう！</p></div></div>
+<aside class="box box--summary"><div class="box__label">まとめ</div><ul>
+<li><strong>HNDL（今盗んで、後で解読する）</strong>：暗号化された通信を今保存しておき、量子コンピュータができてから解読する攻撃。保存された暗号文は後から守り直せないので、暗号を破る量子コンピュータがまだなくても、今から備える必要がある。</li>
+<li><strong>Mosca の不等式</strong>：秘密にしておく期間 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> と移行にかかる期間 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> の和が、暗号を破る量子コンピュータが現れるまでの期間 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> より長ければ（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>></mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x + y > z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span>）手遅れ。<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> は不確かなので、動かせる <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> を縮め、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> の長いデータから備える。</li>
+<li><strong>影響を受けるのは主に公開鍵暗号</strong>：RSA や楕円曲線暗号は Shor のアルゴリズムで解読されうる。AES などの共通鍵暗号は、AES-256 のように鍵を長くすれば安全性を保てる。</li>
+<li><strong>耐量子計算機暗号（PQC）</strong>：格子などの、量子コンピュータでも解けないと考えられている数学の問題にもとづく、いまのコンピュータで動く暗号（量子技術ではない）。NIST が2024年8月に ML-KEM（鍵交換）、ML-DSA・SLH-DSA（署名）を標準化した。</li>
+<li><strong>期限</strong>：2026年10月時点で、米国・日本とも2035年ごろが政府機関などの目安。長く秘密にしたいデータは前倒しを検討する。</li>
+<li><strong>進め方</strong>：暗号インベントリ（棚卸し）→ 優先順位づけ → ハイブリッド（従来の暗号と PQC の併用）→ クリプト・アジリティ（後から替えられる設計）。</li>
+</ul></aside>
+<aside class="box box--sources"><div class="box__label">出典</div><ul>
+<li><a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST Releases First 3 Finalized Post-Quantum Encryption Standards (2024年8月)</a></li>
+<li><a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption">NIST Selects HQC as Fifth Algorithm for Post-Quantum Encryption (2025)</a></li>
+<li><a href="https://csrc.nist.gov/pubs/ir/8547/ipd">NIST IR 8547 (Initial Public Draft) Transition to Post-Quantum Cryptography Standards</a></li>
+<li><a href="https://www.nccoe.nist.gov/sites/default/files/2023-08/quantum-readiness-fact-sheet.pdf">Quantum-Readiness: Migration to Post-Quantum Cryptography（CISA・NSA・NIST, 2023）</a></li>
+<li><a href="https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography">CISA: Quantum-Readiness: Migration to Post-Quantum Cryptography</a></li>
+</ul></aside> </article> <nav class="pager"> <a href="./quantum-info-episode-012.html">← #12 量子コンピュータで暗号は破れる？</a> <a href="./quantum-info-episode-014.html">#14 現実の問題を最適化問題として解く →</a> </nav> </main>  <footer class="site-footer"> <p>動物の研究者たちと学ぶ量子情報と科学</p> <p>© 2026 kyamaz。文章・図・スライドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で公開しています。キャラクター（デザイン・画像・設定）は対象外です。</p> </footer> </body></html> <script>
+  // ホワイトボードの図（```mermaid）があるページだけ、Mermaid を読み込んで描く。
+  // HTML ファイルを直接（file://）開いても描けるように、モジュールではなく普通のスクリプトで読み込む
+  (() => {
+    const nodes = document.querySelectorAll('pre.mermaid');
+    if (!nodes.length) return;
+    const s = document.createElement('script');
+    s.src = 'vendor/mermaid.min.js';
+    s.onload = () => {
+      window.mermaid.initialize({ startOnLoad: false, theme: 'neutral', fontFamily: 'inherit', themeVariables: { fontSize: '15px' } }); // 文字はボードの表やカードと同じ 15px
+      window.mermaid.run({ nodes });
+    };
+    document.body.appendChild(s);
+  })();
+</script>

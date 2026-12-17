@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="ja"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="量子コンピュータという新しい発想"><title>量子コンピュータって何？｜量子情報 #1｜某研究室の研究ノート</title><link rel="stylesheet" href="./_astro/_slug_.Dspqlpcr.css"></head> <body>  <main class="page episode"> <nav class="crumb"><a href="./index.html">某研究室の研究ノート</a> ／ 量子情報</nav> <header class="episode__header"> <p class="episode__no">量子情報 #1</p> <h1 class="episode__title">量子コンピュータって何？</h1> <p class="episode__subtitle">量子コンピュータという新しい発想</p> <ul class="tags"><li>量子情報の基礎</li><li>量子コンピュータ</li></ul> <ul class="cast" aria-label="登場"> <li class="cast__item" style="--c-dark:#334155;--c-light:#F8FAFC" tabindex="0" aria-describedby="tip-penguin"> <img src="icons/penguin.webp" alt="" width="40" height="40"> <span>ペンギン</span> <span class="cast__tip" role="tooltip" id="tip-penguin">好奇心いっぱいで、疑問を見つけるのが得意。</span> </li><li class="cast__item" style="--c-dark:#B45309;--c-light:#FFFBEB" tabindex="0" aria-describedby="tip-owl"> <img src="icons/owl.webp" alt="" width="40" height="40"> <span>フクロウ</span> <span class="cast__tip" role="tooltip" id="tip-owl">数学と理論が得意で、面倒見がいい。</span> </li><li class="cast__item" style="--c-dark:#047857;--c-light:#ECFDF5" tabindex="0" aria-describedby="tip-frog"> <img src="icons/frog.webp" alt="" width="40" height="40"> <span>カエル</span> <span class="cast__tip" role="tooltip" id="tip-frog">測定と検証が得意で、だれにでも丁寧。</span> </li><li class="cast__item" style="--c-dark:#6D28D9;--c-light:#F5F3FF" tabindex="0" aria-describedby="tip-chameleon"> <img src="icons/chameleon.webp" alt="" width="40" height="40"> <span>カメレオン</span> <span class="cast__tip" role="tooltip" id="tip-chameleon">隣の研究室からよく来る。別の見方やたとえが得意。</span> </li> </ul> </header> <article class="flow"> <p class="scene">研究室・窓際のお茶のコーナー</p>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>あの、この記事に「1981年にファインマンが、量子の世界を計算したくて提案した」と書いてあります。量子コンピュータは、ただ速いパソコンを作りたくて考えられたものではないんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>いい質問ですね。出発点は、分子や化学反応のような量子の世界を、計算で調べたいということでした。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ところが古典のコンピュータでは、それを効率よく計算できません。そこでファインマンは「それなら、量子の性質をもつ計算機で計算すればいい」と考えたんです。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子コンピュータのはじまり（1981年 ファインマン）</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><ol>
+<li>量子の世界を計算したい：物質のふるまい（分子・化学反応など）は量子力学で決まる</li>
+<li>しかし古典コンピュータでは、量子の世界を効率よくシミュレートできない</li>
+<li>提案：量子力学を効率よくシミュレートするには、量子力学的な計算機が必要</li>
+</ol><ul>
+<li>目的は「速いパソコン」ではなく「量子の世界の計算」</li>
+</ul></div></figure>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>質問してもいいですか？　古典のコンピュータでも、時間さえかければ量子の計算はできますよね。「効率よくできない」というのは、粒子が増えると計算時間やメモリがどのくらい増える、という意味なんでしょう？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ふむ、そのとおりです。時間さえかければ、古典でも原理的には計算できます。ただ、粒子が1つ増えるごとに書き留める数がおよそ倍になるので、メモリも時間もすぐに足りなくなるんです。</p></div></div>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>見方を変えてみませんか？　2通りの状態をとる粒子なら、この表のように、書き留める数が2、4、8と倍々に増えますの。</p></div></div>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>自然はそれを苦もなくこなしていますわ。ですから、量子のことは量子自身に計算させよう、というのがファインマンさんの発想ですわね。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">粒子が増えると、書き留める数は倍々に（2通りの状態をとる粒子の場合）</span><span class="board__by">カメレオンさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>粒子の数</th><th>書き留める数（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span>）</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr><tr><td>2</td><td>4</td></tr><tr><td>3</td><td>8</td></tr><tr><td>10</td><td>1,024</td></tr><tr><td>30</td><td>約10億</td></tr><tr><td>50</td><td>約1100兆</td></tr></tbody></table></div></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="量子コンピュータのはじめて物語">量子コンピュータのはじめて物語</h2><div class="steps steps--comic"><ol>
+<li>
+<div class="steps__pic"><p><img alt="物理学者が、原子や分子の絵が浮かぶ黒板の前で考え込んでいる" loading="lazy" decoding="async" fetchpriority="auto" width="519" height="498" src="./_astro/feynman-story-1.QQw5a_QK_Z1MU2rP.webp" ></p></div>
+<div class="steps__text"><p><strong>量子の世界を計算したい（1980年前後）</strong></p><p>物質のふるまいは量子力学で決まる。分子や化学反応を、計算で調べたい。</p></div>
+</li>
+<li>
+<div class="steps__pic"><p><img alt="物理学者が、頭を抱えて古いコンピュータの前に座っている。画面の顔は困っている" loading="lazy" decoding="async" fetchpriority="auto" width="487" height="498" src="./_astro/feynman-story-2.Ctc1mJpc_xnCO7.webp" ></p></div>
+<div class="steps__text"><p><strong>古典の計算機では限界がある</strong></p><p>2通りの状態をとる粒子が <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 個ある系の量子状態を書き留めるには、一般に <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> 個の数（複素数）が必要になる。粒子が増えると、記憶量と計算時間が急激に増える。</p></div>
+</li>
+<li>
+<div class="steps__pic"><p><img alt="物理学者が、電球のひらめきとともに指を立てて笑っている" loading="lazy" decoding="async" fetchpriority="auto" width="513" height="498" src="./_astro/feynman-story-3.mAyXebeG_Z2kvUD3.webp" ></p></div>
+<div class="steps__text"><p><strong>それなら、量子で計算すればいい</strong></p><p>1981年、物理学者リチャード・ファインマンは講演「Simulating Physics with Computers」（論文は1982年に出版）で、自然を計算でまねるには、計算機そのものを量子力学に従うものにすればよい、と提案した。</p></div>
+</li>
+</ol></div><ul>
+<li>量子コンピュータは、量子の世界を効率よくシミュレートするための計算機として構想された。</li>
+</ul></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>えっ！　50個で約1100兆ですか！？　つまり量子コンピュータは、量子の世界を計算するための計算機として生まれた、ということですね。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>でも、その計算機は具体的に何を情報として使って計算するんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>それでは、まず定義から考えましょう。量子コンピュータは、粒子の量子状態という物理現象そのものを、計算のための情報として使う計算機です。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>古典のコンピュータが電圧の高い・低いを0と1として使うのと同じように、量子状態を情報として使うんですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子コンピュータとは</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><ul>
+<li>物理的な量子現象（量子状態）を、計算のための情報として扱う計算機</li>
+<li>古典コンピュータ：電圧の高い・低いなどを 0 と 1 として使う</li>
+<li>量子コンピュータ：量子状態そのものを情報として使う</li>
+<li>ファインマンの提案が、実現しつつある</li>
+</ul></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="量子コンピュータとは">量子コンピュータとは</h2><ul>
+<li>量子コンピュータは、物理的な量子現象（量子状態）を、計算のための情報として扱う計算機である。</li>
+<li>古典コンピュータも物理現象を情報として使っている。たとえば、回路の電圧の高い・低いを 1 と 0 に対応させる。</li>
+<li>量子コンピュータでは、量子力学に従う系の状態そのものを情報の担い手にする。そのため、古典の情報にはない性質（重ね合わせなど）を計算に使える。</li>
+</ul></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>うーん……古典なら、電圧が高いか低いかで0か1が決まりますよね。量子状態を情報にするというのは、具体的には何を0と1にするんですか？</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>古典のビットにあたる、いちばん小さな単位から知りたいです！</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>古典の最小単位はビットで、0か1のどちらか一方の値をとり、読んでも値は変わりません。量子の最小単位は量子ビットで、0と1にあたる2つの状態を基準にして、この右の列の形の状態をとるんです。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>αとβが何を意味するかは、これから一緒に見ていきましょう。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>あっ、この表の一番下の右の欄がまだ空いています！　古典ビットは、何度読んでも値は変わりません。量子ビットは読み出すとどうなるんでしょう？　αとβは、そのときに何を決める数なんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>読み出すと、0か1のどちらかが確率的に出ます。0の出る確率はαの絶対値の2乗、1はβの絶対値の2乗です。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>測ったあとは重ね合わせが壊れて、出た結果に確定するんです。0と1の中間の値が出るわけではない点が、落とし穴ですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">情報の最小単位：古典ビットと量子ビット</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 49.5%">古典ビット</th><th style="width: 49.5%">量子ビット</th></tr></thead><tbody><tr><td>とる値・状態</td><td>0 または 1</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo>+</mo><mi>β</mi><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha\ket{0} + \beta\ket{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span></td></tr><tr><td>基準</td><td>0 と 1</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{0}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> と <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span></td></tr><tr><td>特徴</td><td>いつでもどちらか一方に決まっている</td><td>0 と 1 の重ね合わせ（中間の値ではない）</td></tr><tr><td>係数</td><td>なし</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo separator="true">,</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha, \beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span> は複素数、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><mi>α</mi><msup><mo stretchy="false">∣</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">∣</mo><mi>β</mi><msup><mo stretchy="false">∣</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lvert\alpha\rvert^2 + \lvert\beta\rvert^2 = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">∣</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mclose"><span class="mclose">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">∣</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mclose"><span class="mclose">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></td></tr><tr><td>読み出すと</td><td>値は変わらない</td><td>0 が確率 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><mi>α</mi><msup><mo stretchy="false">∣</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lvert\alpha\rvert^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">∣</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mclose"><span class="mclose">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>、1 が確率 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><mi>β</mi><msup><mo stretchy="false">∣</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lvert\beta\rvert^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">∣</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mclose"><span class="mclose">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> で出る。重ね合わせは壊れ、出た結果の状態に確定する</td></tr></tbody></table></div></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="情報の最小単位ビットと量子ビット">情報の最小単位：ビットと量子ビット</h2><p><strong>ビット（古典）</strong></p><ul>
+<li>0 か 1 のどちらか一方の値をとる。読み出しても値は変わらない。</li>
+</ul><p><strong>量子ビット</strong></p><ul>
+<li><span class="q0">|0⟩</span> と <span class="q1">|1⟩</span> の2つの状態を基準にして、次の形の状態をとる。
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo>+</mo><mi>β</mi><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha\ket{0} + \beta\ket{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span></li>
+<li>このように、0 と 1 のそれぞれに係数が付いた状態を<strong>重ね合わせ</strong>という。</li>
+</ul><p><strong>振幅</strong></p><ul>
+<li>係数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo separator="true">,</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha, \beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span> を<strong>振幅</strong>という。振幅は複素数で、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>α</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo>+</mo><mi mathvariant="normal">∣</mi><mi>β</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|\alpha|^2 + |\beta|^2 = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> を満たす。</li>
+<li>振幅はマイナス（や複素数）にもなれる。たとえば <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo>+</mo><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{1}{\sqrt{2}}\ket{0} + \frac{1}{\sqrt{2}}\ket{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.3831em;vertical-align:-0.538em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.551em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord sqrt mtight"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9128em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mtight" style="padding-left:0.833em;"><span class="mord mtight">2</span></span></span><span style="top:-2.8728em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail mtight" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1272em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.538em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.3831em;vertical-align:-0.538em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.551em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord sqrt mtight"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9128em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mtight" style="padding-left:0.833em;"><span class="mord mtight">2</span></span></span><span style="top:-2.8728em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail mtight" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1272em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.538em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> と <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo>−</mo><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{1}{\sqrt{2}}\ket{0} - \frac{1}{\sqrt{2}}\ket{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.3831em;vertical-align:-0.538em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.551em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord sqrt mtight"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9128em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mtight" style="padding-left:0.833em;"><span class="mord mtight">2</span></span></span><span style="top:-2.8728em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail mtight" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1272em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.538em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.3831em;vertical-align:-0.538em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.551em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord sqrt mtight"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9128em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mtight" style="padding-left:0.833em;"><span class="mord mtight">2</span></span></span><span style="top:-2.8728em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail mtight" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1272em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.538em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> は、測ったときの確率はどちらも 0 と 1 が半々だが、別の状態である。</li>
+<li>振幅どうしは、計算の途中で打ち消し合ったり強め合ったりできる。これが量子計算の鍵になる（詳しくは今後の回で扱う）。</li>
+</ul><p><strong>測定</strong></p><ul>
+<li>量子ビットを読み出す操作を<strong>測定</strong>という。結果は 0 か 1 のどちらかで、0 が出る確率は <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>α</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\alpha|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>、1 が出る確率は <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>β</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\beta|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>。</li>
+<li>測定すると重ね合わせは壊れ、量子ビットは出た結果の状態（<span class="q0">|0⟩</span> または <span class="q1">|1⟩</span>）に確定する。</li>
+</ul></div></section>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>重ね合わせは「0 と 1 の中間」ではない</strong></p><p>重ね合わせを、0 と 1 が混ざった灰色のような中間の状態だと考えるのは誤り。測定で 0.5 のような中間の値が出ることはなく、出るのは必ず 0 か 1 のどちらか。重ね合わせとは、0 と 1 のそれぞれに振幅が付いた状態のことで、振幅は打ち消し合うこともできる。この点が、単なる「確率の混ぜ合わせ」とも違う。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>つまり、量子ビットは0.5のような中間の値ではなくて、測るたびに0か1のどちらかが確率で出て、そこで確定するということですね。でも、測ると重ね合わせが壊れるなら、計算にはどうやって使うんですか？</p></div></div>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>描いてみますわね。古典で総当たりにすると、この図の上のように、候補を1つずつ順番に調べますの。量子は下のように、重ね合わせの状態のまま計算を進めますわ。</p></div></div>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>ただ、最後に測ると出るのは1つだけですから、全部の答えをいっぺんに読み出せるわけではありませんのよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">計算の進め方：古典と量子</span><span class="board__by">カメレオンさんが書いた</span></figcaption><div class="board__body"><pre class="mermaid">flowchart LR
+  subgraph 古典[古典コンピュータ]
+    direction TB
+    A1[候補&#x3C;br>0000] --> A2[候補&#x3C;br>0001] --> A3[候補&#x3C;br>0010] --> A4[…&#x3C;br>1つずつ&#x3C;br>順番に調べる]
+  end
+  subgraph 量子[量子コンピュータ]
+    direction TB
+    B1[0000〜1111 の&#x3C;br>重ね合わせ] --> B2[重ね合わせのまま&#x3C;br>計算を進める] --> B3[最後に&#x3C;br>測定する]
+    B3 --> B4[出るのは&#x3C;br>1つの結果だけ&#x3C;br>（確率的）]
+  end
+  古典 ~~~ 量子</pre></div></figure>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>ええと、テストする側から見ると気になります！　16通りを重ね合わせのまま計算しても、測って出てくるのが1つだけなら、1回の実行ではでたらめに1つ選んだのと見分けがつきませんよね。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>何が得なのか、何を何回測れば確かめられるんでしょう？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ふむ、そこが急所です。重ね合わせのまま計算を進め、最後に欲しい答えが高い確率で出るように仕組んでおくんです。それでも1回ごとの結果は確率的なので、何度も実行して、出た割合で確かめます。</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="情報を計算にどう使うか">情報を計算にどう使うか</h2><ul>
+<li><strong>古典コンピュータ</strong>：ビットの値を1つずつ決めながら、候補を順番に調べていく。</li>
+<li><strong>量子コンピュータ</strong>：量子ビットを重ね合わせの状態にし、その状態のまま計算を進める。</li>
+<li>ただし、最後に測定して得られる結果は1つだけで、確率的に出る。</li>
+<li>量子アルゴリズムは、振幅の打ち消し合いと強め合いを使って、欲しい答えが高い確率で出るように設計する。結果は何度も実行して、その統計で確かめる。</li>
+</ul></div></section>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>全部の答えを同時に計算して、一度に読み出せるわけではない</strong></p><p>「量子コンピュータは全通りを同時に計算して、全部の答えを一度に取り出せる」というのは誤り。測定で得られるのは1つの結果だけ。うまく設計しなければ、でたらめに1つ選ぶのと変わらない。量子計算の工夫は「欲しい答えが出る確率をどう高めるか」にある。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>ダーツに似ていますね！　全部の答えを一度に読むのではなく、当たりに集まる投げ方を工夫して、何本も投げて確かめる感じでしょうか。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>でも、測るだけで壊れるなら、重ね合わせの状態はふだんから壊れやすいんですか？</p></div></div>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>まあ、当たりに集まるように投げ方を工夫する、というところはぴったりですわ。ただ、重ね合わせはこの図のように、測った瞬間に0か1のどちらかに決まって、元には戻りませんの。</p></div></div>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>ダーツの矢は的のどこにでも刺さりますけれど、量子ビットを測って出るのは0か1のどちらかだけですのよ。</p></div></div>
+<aside class="box box--example"><div class="box__label">たとえ・補足</div><p><strong>ダーツのたとえ</strong></p><p>量子計算を「当たりに集まるように投げ方を工夫して、何本も投げて確かめるダーツ」にたとえると、「1回ごとの結果は確率的」「何度も試して割合で確かめる」というところがつかめる。</p><p><strong>このたとえが外れるところ</strong>：ダーツの矢は1本ずつ独立に飛ぶ古典的なもので、投げる前から軌道は決まっている。量子計算では、振幅どうしが打ち消し合ったり強め合ったりすることで確率の偏りが生まれる。この「振幅の打ち消し合い」は、ダーツでは表せない。また、ダーツの矢は的のどこにでも刺さりうるが、量子ビットの測定で出るのは決まった選択肢（0 か 1）だけである。</p></aside>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子ビットのイメージ：重ね合わせと観測</span><span class="board__by">カメレオンさんが書いた</span></figcaption><div class="board__body"><pre class="mermaid">flowchart LR
+  A["測る前&#x3C;br>α|0⟩ + β|1⟩&#x3C;br>0と1が重なった繊細な状態&#x3C;br>（測るまで、どちらが出るかは確率でしか分からない）"] --> M[観測（測定）]
+  M --> B0["0 に確定&#x3C;br>確率 |α|²"]
+  M --> B1["1 に確定&#x3C;br>確率 |β|²"]
+  B0 --> X["元の重ね合わせは壊れる&#x3C;br>（中間の値は出ない）"]
+  B1 --> X</pre></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="量子ビットのイメージ重なった繊細な状態">量子ビットのイメージ：重なった繊細な状態</h2><p>0 と 1 が重なった、とても繊細な状態を使って計算する（シャボン玉にたとえたイメージ）。</p><div class="steps"><ol>
+<li>
+<p><strong>0 と 1 が重なっている</strong></p>
+<p>シャボン玉の中に、<span class="q0">0</span> と <span class="q1">1</span> が確率的にあるようなイメージ。どちらが出るかは、振幅から決まる確率でしか予言できない。</p>
+<p><em>見るまではどちらかわからない</em></p>
+<p><img alt="0 と 1 が重なって入っているシャボン玉" loading="lazy" decoding="async" fetchpriority="auto" width="480" height="462" src="./_astro/qubit-bubble-1.C1GJrNal_2nPRJx.webp" ></p>
+</li>
+<li>
+<p><strong>見ると確定する</strong></p>
+<p>観測（測定）すると、<span class="q0">0</span> か <span class="q1">1</span> のどちらかに決まる。</p>
+<p><img alt="0 と 1 が重なったシャボン玉を目で見ると、0 のシャボン玉か 1 のシャボン玉のどちらかになる" loading="lazy" decoding="async" fetchpriority="auto" width="720" height="525" src="./_astro/qubit-bubble-2.BJsvQ5tq_1PG5hG.webp" ></p>
+</li>
+<li>
+<p><strong>確定すると、元の状態は壊れる</strong></p>
+<p>観測すると、重ね合わせの量子状態は壊れ、元には戻らない。周りからのわずかな影響でも壊れてしまう。</p>
+<p><img alt="0 と 1 が重なったシャボン玉が割れて、0 か 1 のシャボン玉になる" loading="lazy" decoding="async" fetchpriority="auto" width="720" height="323" src="./_astro/qubit-bubble-3.B3ObAPje_Z1jnqYG.webp" ></p>
+</li>
+</ol></div><ul>
+<li>ここでいう観測・測定は、量子ビットと測定装置や周りの環境との物理的な相互作用のこと。人が結果を見ることや意識することとは関係ない。</li>
+<li><strong>このたとえが外れるところ</strong>：シャボン玉の中に 0 か 1 のどちらかが隠れていて、見るまで知らないだけ、というわけではない。重ね合わせの振幅は、打ち消し合ったり強め合ったりできる（干渉）。</li>
+</ul></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>なるほど〜！　重ね合わせは、測っただけで0か1かに決まってしまう、とても繊細な状態なんですね。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>でも、そんなに壊れやすいものを使うなら、これは速いパソコンをもっと速くしたもの、とは違うんですか？　スーパーコンピュータとは何が違うんでしょう？</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>性能評価をしてきた立場から見ると、パソコンとスパコンは同じ原理なので、同じ物差しで速さを比べられます。資料で紹介されている藤井先生のたとえでは、この表のように、車とF1は同じ道を走る仲間です。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>量子コンピュータだけは、別の原理で飛ぶロケットなんですよ！</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">スパコンの延長ではない：車・F1・ロケット</span><span class="board__by">カエルさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 33.0%">従来のPC</th><th style="width: 33.0%">スーパーコンピュータ</th><th style="width: 33.0%">量子コンピュータ</th></tr></thead><tbody><tr><td>たとえ</td><td>車</td><td>F1</td><td>ロケット</td></tr><tr><td>処理装置</td><td>CPU</td><td>CPU・GPU</td><td>QPU</td></tr><tr><td>計算の原理</td><td>古典計算</td><td>古典計算（同じ原理）</td><td>量子計算（重ね合わせなど、別の原理）</td></tr><tr><td>特徴</td><td>いろいろな問題を順番に着実に解く</td><td>大規模な並列処理で高速に解く</td><td>従来の計算機では難しい問題に、別の方法でアプローチする</td></tr></tbody></table></div></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="スーパーコンピュータの延長ではない">スーパーコンピュータの延長ではない</h2><div class="steps steps--comic steps--plain"><ol>
+<li>
+<div class="steps__pic"><p><img alt="ペンギンが青い小型車で街の道を走っている" loading="lazy" decoding="async" fetchpriority="auto" width="492" height="590" src="./_astro/car-f1-rocket-1.BiTQ8u1b_Z2o0smY.webp" ></p></div>
+<div class="steps__text"><p><strong>従来のパソコン（CPU）は「車」</strong></p><p>いろいろな問題を、順番に着実に解いていく。</p></div>
+</li>
+<li>
+<div class="steps__pic"><p><img alt="ペンギンが赤い F1 カーでサーキットを走っている" loading="lazy" decoding="async" fetchpriority="auto" width="571" height="590" src="./_astro/car-f1-rocket-2.DbKHcXYD_ZIIGCs.webp" ></p></div>
+<div class="steps__text"><p><strong>スーパーコンピュータ（CPU・GPU）は「F1」</strong></p><p>車の仲間。多数のプロセッサを並列に使って、同じ種類の計算を大規模・高速に行う。原理は同じ古典計算。</p></div>
+</li>
+<li>
+<div class="steps__pic"><p><img alt="ペンギンの乗ったロケットが、地球を背に宇宙へ飛び立っている" loading="lazy" decoding="async" fetchpriority="auto" width="504" height="590" src="./_astro/car-f1-rocket-3.Db4Hlut3_Z1v3JmU.webp" ></p></div>
+<div class="steps__text"><p><strong>量子コンピュータ（QPU）は「ロケット」</strong></p><p>重ね合わせなどの量子の性質を使う、別の原理の計算機。古典コンピュータをもっと速くしたものではない。</p></div>
+</li>
+</ol></div><ul>
+<li>計算する部品は、CPU・GPU に対して QPU（量子処理装置）と呼ばれる。</li>
+</ul></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>えっ、ロケットですか！？　でも、ロケットに乗ってコンビニへは行きませんよね。量子コンピュータも、何でも速くなるわけではないということですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ええ、そのとおりです。メールや動画のようなふだんの用途にはパソコンのほうが向いていて、量子コンピュータは、特定の問題に別の原理で取り組むための道具なんですよ。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>しかも、あの繊細な重ね合わせを保つには、極低温のような特別な環境が必要です。</p></div></div>
+<aside class="box box--example"><div class="box__label">たとえ・補足</div><p><strong>車・F1・ロケットのたとえ</strong></p><p>パソコンを車、スーパーコンピュータを F1 とすると、両者は「同じ道を走る、速さの違う乗り物」。量子コンピュータは、別の原理で飛ぶロケットにあたる。「スパコンの延長線上にはない」ことを表すたとえ。資料では、藤井先生が解説するたとえとして紹介されている。</p><p><strong>このたとえが外れるところ</strong>：ロケットは車より速いのがふつうだが、量子コンピュータはどんな計算でも古典より速いわけではない。速くなることが分かっているのは一部の問題に限られる。また、ロケットは単独で飛ぶが、量子コンピュータは制御や結果の処理に古典コンピュータを必要とし、両方を組み合わせて使う。</p></aside>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>量子コンピュータは、どんな問題でも速いわけではない</strong></p><p>大きな加速が知られているのは、一部の問題に限られる。ふだんの事務作業や動画の再生などは古典コンピュータで十分で、量子コンピュータがパソコンを置き換えるわけでもない。どんな問題が得意なのかは、今後の回で扱う。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>極低温というのは、南極の氷よりずっと冷たい、ということですか！？　そもそも、どうして冷やさないといけないんでしょう？</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>わたしは、量子コンピュータはパソコンのような箱だと思っていたのですが、見た目も全然違うんですか？</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>南極どころか、絶対零度のすぐ上の0.01ケルビンくらいまで冷やすんです！　見た目の大部分は希釈冷凍機という冷却装置で、計算するチップは一番下の冷たいところにあります。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>熱の揺らぎがあると、あの繊細な重ね合わせが乱れてしまうからなんですよ！</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子コンピュータの大部分は希釈冷凍機</span><span class="board__by">カエルさんが書いた</span></figcaption><div class="board__body"><ul>
+<li>外から見える装置の大部分は、極低温をつくる希釈冷凍機</li>
+<li>計算する量子チップ（QPU）は、いちばん冷たい部分に置かれる</li>
+<li>冷却にはヘリウム（ヘリウム3とヘリウム4の混合）を循環させる</li>
+<li>量子ビットを制御する電子回路（エレクトロニクス）も重要な部品</li>
+<li>冷やす理由：熱の揺らぎがあると、繊細な重ね合わせが乱れやすい</li>
+<li>極低温で動く方式の量子コンピュータは、熱との闘いでもある</li>
+</ul></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="量子コンピュータの大部分は希釈冷凍機">量子コンピュータの大部分は希釈冷凍機</h2><ul>
+<li>超伝導方式などの量子コンピュータでは、外から見える装置の大部分が、極低温をつくる希釈冷凍機である。</li>
+<li>希釈冷凍機は、ヘリウム3とヘリウム4の混合液を循環させて冷やし、0.01 K（約 −273.14 ℃）程度の極低温に到達する。絶対零度は 0 K（−273.15 ℃）。</li>
+<li>量子チップは最も冷たい段に置かれ、室温側の制御用エレクトロニクスと配線でつながる。</li>
+<li>冷やす目的は、熱による揺らぎを抑えて、重ね合わせの状態を保ちやすくすること。</li>
+<li>量子ビットの作り方（方式）によって、必要な冷却の度合いは異なる（方式の違いは今後の回で扱う）。</li>
+</ul></div></section>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>たとえですけれど、静かなホールで鳴らすかすかな和音のようなものですわ。熱で周りがざわつくと、和音は崩れてしまいますの。</p></div></div>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>ただ、本物の重ね合わせは、周りに情報が漏れるだけでも壊れますから、そこはこのたとえでは表せませんわね。</p></div></div>
+<aside class="box box--example"><div class="box__label">たとえ・補足</div><p><strong>静かなホールの和音のたとえ</strong></p><p>重ね合わせを、静かなホールで鳴らすかすかな和音にたとえると、「周りの熱のざわつきで崩れてしまう、繊細なもの」というイメージがつかめる。</p><p><strong>このたとえが外れるところ</strong>：和音は雑音にかき消されても、音そのものはまだ鳴っている。量子の重ね合わせは、周りの環境と相互作用して「0 か 1 か」の情報が外に漏れるだけで壊れてしまう。また、和音を聞いても和音は変わらないが、量子ビットは測定すると状態が変わる。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>冷やすのは、熱のざわつきで重ね合わせが崩れないようにするためなんですね。でも、ここまで大がかりな装置が要るのに、どうして今、量子コンピュータを学ぶ人が増えているんですか？</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>そこがワクワクするところなんです！　資料では、日本政府も2030年までに量子技術の利用者を1000万人にする目標を掲げています。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>それに今はクラウドで実機に回路を送れるので、情報工学の人もすぐ手を動かせるんですよ！</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子コンピュータを学ぶモチベーション</span><span class="board__by">カエルさんが書いた</span></figcaption><div class="board__body"><ul>
+<li>世界各国で投資が盛んになり、量子コンピュータの活用が現実的になりつつある</li>
+<li>日本政府の「量子未来社会ビジョン」（内閣府、令和4年4月）が掲げる、2030年に目指す状況：
+<ul>
+<li>国内の量子技術の利用者を1,000万人に</li>
+<li>量子技術による生産額を50兆円規模に</li>
+<li>未来市場を切り拓く量子ユニコーンベンチャー企業を創出</li>
+</ul>
+</li>
+<li>クラウド経由で、量子コンピュータの実機やシミュレータに回路を送って試せる</li>
+</ul></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="量子コンピュータを学ぶモチベーション">量子コンピュータを学ぶモチベーション</h2><ul>
+<li>世界各国で量子技術への投資が進み、量子コンピュータの活用が現実的な検討の対象になりつつある。</li>
+<li>日本では、内閣府の「量子未来社会ビジョン」（令和4年4月）が、2030年に目指す姿として、国内の量子技術の利用者1,000万人、量子技術による生産額50兆円規模、量子ユニコーンベンチャー企業の創出を掲げている。</li>
+<li>クラウド経由で、量子コンピュータの実機やシミュレータを試せる環境が整ってきている（使い方は今後の回で扱う）。</li>
+</ul></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>わあ！　クラウドで送れるなら、わたしも1000万人のうちの1人になれますね。でも、送り先の量子コンピュータは1種類だけなんですか？　いろいろあるなら、どう分けて考えればいいんでしょう？</p></div></div>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>いいえ、何種類もありますのよ。一列に並べるより、この表のように「どう計算するか」「何で量子ビットを作るか」「どこまで育ったか」の3つの軸で眺めると、すっきり整理できますわ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子コンピュータの主な分類：3つの軸</span><span class="board__by">カメレオンさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>軸</th><th>何を分けるか</th><th>主な例</th></tr></thead><tbody><tr><td>1. 計算モデル</td><td>どう計算するか</td><td>ゲート方式（汎用・主流）、アニーリング方式（組合せ最適化に特化）</td></tr><tr><td>2. 物理実装</td><td>何で量子ビットを作るか</td><td>超伝導、イオントラップ、中性原子、光（フォトニック）、NVセンター（ダイヤモンド）</td></tr><tr><td>3. フェーズ</td><td>精度と規模がどこまで育ったか</td><td>NISQ（現行世代：数十〜1,000量子ビット程度、誤り訂正なし）、FTQC（誤り耐性あり。資料の時点では、一部の企業が2029年を目標に掲げている）</td></tr></tbody></table></div></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="主な分類の整理3つの軸">主な分類の整理：3つの軸</h2><ul>
+<li>量子コンピュータは、次の3つの軸を組み合わせて整理できる。
+<ol>
+<li><strong>計算モデル</strong>：どのように計算するか（ゲート方式、アニーリング方式）</li>
+<li><strong>物理実装</strong>：何で量子ビットを作るか（超伝導、イオントラップ、中性原子、光など）</li>
+<li><strong>フェーズ</strong>：精度と規模がどこまで育ったか（NISQ、FTQC）</li>
+</ol>
+</li>
+<li>3つの軸は別々の観点である。たとえば同じ超伝導の量子ビットでも、ゲート方式の計算機にもアニーリング方式の計算機にも使われている。</li>
+<li>物理実装とフェーズの詳しい説明は、今後の回で扱う。この回では計算モデルの違いだけを見る。</li>
+</ul></div></section>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>まず、1つ目の「どう計算するか」の軸から見てみましょう。ゲート方式は、量子ビットに操作を1つずつ順番にかけて、回路を組んで計算する方式です。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>古典の論理回路の量子版のようなもので、いろいろな問題に使える汎用の方式なんですよ。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>あれ、表のもう一つのアニーリング方式は、回路を組まないんですか？　「組合せ最適化に特化」というところが気になります！　材料や育ち具合の軸は、また今度教えてください。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>そうなんです、アニーリング方式は量子ゲートの回路を組みません。解きたい問題を「エネルギーの地形」に置き換えて、いちばん低い谷底にあたる状態を探す方式です。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>中の仕組みはまた今度にして、この表で違いだけ押さえましょう。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">ゲート方式とアニーリング方式</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 49.5%">ゲート方式</th><th style="width: 49.5%">アニーリング方式</th></tr></thead><tbody><tr><td>計算のしかた</td><td>量子ビットにゲート操作を1つずつ順番に加える（回路を組む）</td><td>問題をエネルギーの地形に置き換え、最も低い谷（エネルギー最小の状態）に落ち着かせる</td></tr><tr><td>目指すもの</td><td>どんな計算もできる汎用の計算機</td><td>最適な答えを探すことに特化</td></tr><tr><td>想定される用途</td><td>幅広い問題（化学計算、暗号解読（将来の大規模な誤り訂正付きで）など）</td><td>組合せ最適化（物流、スケジュール作成など）</td></tr><tr><td>代表的な企業（資料の時点）</td><td>Google、IBM、IonQ、Rigetti</td><td>D-Wave</td></tr></tbody></table></div></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="ゲート方式とアニーリング方式">ゲート方式とアニーリング方式</h2><ul>
+<li><strong>ゲート方式</strong>：量子ビットに操作（量子ゲート）を順番に加えていく「回路」で計算する。古典の論理回路に対応する考え方で、原理的にはどんな量子計算も表せる汎用の方式。</li>
+<li><strong>アニーリング方式</strong>：組合せ最適化問題に特化した方式。解きたい問題を、エネルギーが低い状態ほど良い答えになるように置き換え、エネルギーが最も低い状態を探す。回路は組まない。</li>
+<li>どちらも量子の性質を使うが、計算のしかたと得意な問題が異なる。アニーリング方式の仕組みと、それが必ず最適な答えを出すわけではないことは、今後の回で扱う。</li>
+</ul></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>つまり、ゲート方式は回路を組んで一歩ずつ操作する何でも屋さんで、アニーリング方式は問題を地形にして、いちばん低い谷を探す専門家ということですね！　どうやって谷に落ち着くのかは、また今度教えてください。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ほう……その2行で、2つの方式の違いはきちんと押さえられていますね。今日は、ファインマンの動機から、測ると0か1に確定する量子ビット、スパコンの延長ではないことまで来ました。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>量子コンピュータとは何か、自分の言葉でまとめてみてもらえますか？</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>はい、ノートにまとめてみました！　量子コンピュータは、量子の世界を計算したいという発想から生まれた、量子状態を情報として使う計算機です。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>速いパソコンの延長ではなく別の原理で計算する、というところも含めて、ここに書きました。合っていますか？</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">わたしのまとめ：量子コンピュータとは</span><span class="board__by">ペンギンさんが書いた</span></figcaption><div class="board__body"><ul>
+<li>出発点：量子の世界（分子・化学反応など）を計算したい（1981年 ファインマンの提案）</li>
+<li>古典で計算すると、粒子が増えるごとに書き留める数が倍々に増える</li>
+<li>量子コンピュータ：量子状態そのものを計算の情報として使う計算機</li>
+<li>量子ビット：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo>+</mo><mi>β</mi><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha\ket{0} + \beta\ket{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> の重ね合わせ（0と1の中間の値ではない）</li>
+<li>測ると 0 が確率 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>α</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\alpha|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>、1 が確率 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>β</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\beta|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> で出て、その結果に確定する（重ね合わせは壊れる）</li>
+<li>全部の答えを一度に読み出せるわけではない。欲しい答えが高い確率で出るように仕組み、何度も実行して確かめる</li>
+<li>速いパソコン（スパコン）の延長ではなく、別の原理で計算する（車・F1 に対するロケット）</li>
+<li>繊細な重ね合わせを保つため、極低温などの特別な環境が必要</li>
+<li>ゲート方式：回路を組んで操作を順番にかける、汎用の方式</li>
+<li>アニーリング方式：問題をエネルギーの地形にして、いちばん低い谷を探す、組合せ最適化に特化した方式</li>
+</ul></div></figure>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>合っています！　ただ、振幅がマイナスにもなれることと、欲しい答えが高い確率で出るように「どう仕組むか」は、まだ飛ばしたままです。シミュレータで1000回測る計画も立てて、この続きはまた議論しましょう！</p></div></div>
+<aside class="box box--summary"><div class="box__label">まとめ</div><h2 id="この回のまとめ">この回のまとめ</h2><ul>
+<li><strong>量子コンピュータ</strong>は、物理的な量子現象（量子状態）を、計算のための情報として扱う計算機。1981年にファインマンが、量子の世界を効率よくシミュレートするための計算機として提案した。</li>
+<li><strong>ビット</strong>は古典の情報の最小単位で、0 か 1 のどちらか一方の値をとり、読んでも値は変わらない。</li>
+<li><strong>量子ビット</strong>は量子の情報の最小単位で、<span class="q0">|0⟩</span> と <span class="q1">|1⟩</span> を基準にした状態 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo>+</mo><mi>β</mi><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha\ket{0} + \beta\ket{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> をとる。これが<strong>重ね合わせ</strong>で、0 と 1 の「中間」ではない。</li>
+<li><strong>振幅</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo separator="true">,</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha, \beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span> は複素数で、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>α</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo>+</mo><mi mathvariant="normal">∣</mi><mi>β</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|\alpha|^2 + |\beta|^2 = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>。マイナスにもなれ、打ち消し合ったり強め合ったりできる。</li>
+<li><strong>測定</strong>すると、0 が確率 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>α</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\alpha|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>、1 が確率 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>β</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\beta|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> で出る。重ね合わせは壊れ、出た結果の状態に確定する。全部の答えを一度に読み出せるわけではない。</li>
+<li>量子コンピュータは<strong>速いパソコンの延長ではない</strong>。パソコンを車、スパコンを F1 とすると、別の原理で動くロケットにあたる。ただし、どんな問題でも速いわけではない。</li>
+<li>計算モデルには、回路で計算する汎用の<strong>ゲート方式</strong>と、組合せ最適化に特化してエネルギーが最も低い状態を探す<strong>アニーリング方式</strong>がある。</li>
+</ul></aside>
+<aside class="box box--sources"><div class="box__label">出典</div><ul>
+<li><a href="https://doi.org/10.1007/BF02650179">R. P. Feynman, Simulating Physics with Computers, Int. J. Theor. Phys. 21, 467 (1982)</a></li>
+<li><a href="https://news.fnal.gov/2022/12/its-colossal-creating-the-worlds-largest-dilution-refrigerator/">Fermilab feature: It’s colossal: creating the world’s largest dilution refrigerator</a></li>
+<li><a href="https://www8.cao.go.jp/cstp/ryoshigijutsu/ryoshi_gaiyo_print.pdf">内閣府 科学技術・イノベーション推進事務局「量子未来社会ビジョン」概要（令和4年4月22日）</a></li>
+</ul></aside> </article> <nav class="pager"> <span></span> <a href="./quantum-info-episode-002.html">#2 量子とはなにか？ →</a> </nav> </main>  <footer class="site-footer"> <p>動物の研究者たちと学ぶ量子情報と科学</p> <p>© 2026 kyamaz。文章・図・スライドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で公開しています。キャラクター（デザイン・画像・設定）は対象外です。</p> </footer> </body></html> <script>
+  // ホワイトボードの図（```mermaid）があるページだけ、Mermaid を読み込んで描く。
+  // HTML ファイルを直接（file://）開いても描けるように、モジュールではなく普通のスクリプトで読み込む
+  (() => {
+    const nodes = document.querySelectorAll('pre.mermaid');
+    if (!nodes.length) return;
+    const s = document.createElement('script');
+    s.src = 'vendor/mermaid.min.js';
+    s.onload = () => {
+      window.mermaid.initialize({ startOnLoad: false, theme: 'neutral', fontFamily: 'inherit', themeVariables: { fontSize: '15px' } }); // 文字はボードの表やカードと同じ 15px
+      window.mermaid.run({ nodes });
+    };
+    document.body.appendChild(s);
+  })();
+</script>

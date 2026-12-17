@@ -1,0 +1,758 @@
+<!DOCTYPE html><html lang="ja"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="量子通信・量子暗号・量子テレポーテーション・量子インターネット"><title>量子で何を送るのか？｜量子情報 #15｜某研究室の研究ノート</title><link rel="stylesheet" href="./_astro/_slug_.Dspqlpcr.css"></head> <body>  <main class="page episode"> <nav class="crumb"><a href="./index.html">某研究室の研究ノート</a> ／ 量子情報</nav> <header class="episode__header"> <p class="episode__no">量子情報 #15</p> <h1 class="episode__title">量子で何を送るのか？</h1> <p class="episode__subtitle">量子通信・量子暗号・量子テレポーテーション・量子インターネット</p> <ul class="tags"><li>量子通信</li><li>量子暗号</li><li>量子テレポーテーション</li><li>量子インターネット</li></ul> <ul class="cast" aria-label="登場"> <li class="cast__item" style="--c-dark:#334155;--c-light:#F8FAFC" tabindex="0" aria-describedby="tip-penguin"> <img src="icons/penguin.webp" alt="" width="40" height="40"> <span>ペンギン</span> <span class="cast__tip" role="tooltip" id="tip-penguin">好奇心いっぱいで、疑問を見つけるのが得意。</span> </li><li class="cast__item" style="--c-dark:#B45309;--c-light:#FFFBEB" tabindex="0" aria-describedby="tip-owl"> <img src="icons/owl.webp" alt="" width="40" height="40"> <span>フクロウ</span> <span class="cast__tip" role="tooltip" id="tip-owl">数学と理論が得意で、面倒見がいい。</span> </li><li class="cast__item" style="--c-dark:#047857;--c-light:#ECFDF5" tabindex="0" aria-describedby="tip-frog"> <img src="icons/frog.webp" alt="" width="40" height="40"> <span>カエル</span> <span class="cast__tip" role="tooltip" id="tip-frog">測定と検証が得意で、だれにでも丁寧。</span> </li><li class="cast__item" style="--c-dark:#6D28D9;--c-light:#F5F3FF" tabindex="0" aria-describedby="tip-chameleon"> <img src="icons/chameleon.webp" alt="" width="40" height="40"> <span>カメレオン</span> <span class="cast__tip" role="tooltip" id="tip-chameleon">隣の研究室からよく来る。別の見方やたとえが得意。</span> </li> </ul> </header> <article class="flow"> <p class="scene">研究室・窓際のお茶のコーナー（ゼミの後の休憩時間）</p>
+<aside class="box box--recap"><div class="box__label">これまでのおさらい</div><ul>
+<li><strong>量子複製不可能定理</strong>（<a href="quantum-info-episode-009.html">第9話</a>）：未知の任意の量子状態を完全にコピーする装置は作れない。古典の多数決のような「コピーして比べる」誤り訂正は使えない。</li>
+<li><strong>測定</strong>（<a href="quantum-info-episode-001.html">第1話</a>）：量子ビットを読み出す操作。結果は 0 か 1 で、確率は <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>α</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\alpha|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> と <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>β</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\beta|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>。測ると重ね合わせは壊れ、結果の状態に確定する。</li>
+<li><strong>量子もつれ</strong>（<a href="quantum-info-episode-006.html">第6話</a>）：複数の量子ビットの状態が、1つずつの状態の組（積）に分けて書けないこと。測定結果に強い相関が出る。</li>
+<li><strong>ベル状態</strong>（<a href="quantum-info-episode-006.html">第6話</a>）：2量子ビットの代表的なもつれ状態。例：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mrow><mo fence="true">∣</mo><mn>00</mn><mo fence="true">⟩</mo></mrow><mo>+</mo><mrow><mo fence="true">∣</mo><mn>11</mn><mo fence="true">⟩</mo></mrow><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">(\ket{00}+\ket{11})/\sqrt{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">00</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1572em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">11</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mclose">)</span><span class="mord">/</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span>。</li>
+<li><strong>基底</strong>（<a href="quantum-info-episode-005.html">第5話</a>）：状態を表す基準の組。<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">{</mo><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo separator="true">,</mo><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{\ket{0},\ket{1}\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mclose">}</span></span></span></span>（Z 基底）や <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">{</mo><mrow><mo fence="true">∣</mo><mo>+</mo><mo fence="true">⟩</mo></mrow><mo separator="true">,</mo><mrow><mo fence="true">∣</mo><mo>−</mo><mo fence="true">⟩</mo></mrow><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{\ket{+},\ket{-}\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">+</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">−</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mclose">}</span></span></span></span>（X 基底）など。どの基底で測るかで結果が変わる。</li>
+<li><strong>重ね合わせ</strong>（<a href="quantum-info-episode-001.html">第1話</a>）：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo>+</mo><mi>β</mi><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha\ket{0}+\beta\ket{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> のように、0 と 1 のそれぞれに振幅が付いた状態。0 と 1 の「中間」ではない。</li>
+<li><strong>耐量子計算機暗号（PQC）</strong>（<a href="quantum-info-episode-013.html">第13話</a>）：量子コンピュータでも解けないと考えられている数学の問題（格子など）にもとづく、いまのコンピュータで動く暗号。量子技術ではない。NIST が ML-KEM などを標準化した。</li>
+</ul></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>あの、ニュースの記事を2つ続けて読んだら、分からなくなってしまいました！　「量子暗号で通信を守る」と「耐量子計算機暗号が標準化」は、どちらにも「量子」と「暗号」が付いていますけど、同じものなんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>いい質問ですね。名前は似ていますが、別のものなんですよ。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>量子暗号は、光子などの量子状態を実際に送って、物理の性質で鍵を守ります。耐量子計算機暗号は、いまのコンピュータで動く数学の暗号で、量子技術は使っていないんです。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子暗号（QKD）と耐量子計算機暗号（PQC）</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 49.5%">量子暗号（QKD）</th><th style="width: 49.5%">耐量子計算機暗号（PQC）</th></tr></thead><tbody><tr><td>何を使うか</td><td>量子状態（主に光子）を送る</td><td>数学の問題（格子など）</td></tr><tr><td>安全性の根拠</td><td>物理（量子力学）</td><td>量子コンピュータでも解きにくいと考えられている問題</td></tr><tr><td>動く場所</td><td>専用の量子通信装置</td><td>いまのコンピュータ</td></tr><tr><td>量子技術か</td><td>はい（量子通信の一部）</td><td>いいえ</td></tr></tbody></table></div></div></figure>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>質問してもいいですか？　この2つは、暗号を守るという目的は同じで、守り方が違うということですね！　では、量子暗号と、よく聞く量子テレポーテーションや量子インターネットは、どういう関係なんでしょう？</p></div></div>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>見方を変えてみませんか？　「何を送るか」で分けますと、量子暗号は鍵、テレポーテーションは量子状態、量子インターネットはもつれを運びますの。どれも量子通信の仲間ですが、耐量子計算機暗号だけはこの外側ですわ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子通信の中で「何を送るか」</span><span class="board__by">カメレオンさんが書いた</span></figcaption><div class="board__body"><pre class="mermaid">flowchart TB
+  Q["量子通信&#x3C;br/>量子状態（主に光子）で送る技術の全体"]
+  Q --> K["量子暗号（QKD）&#x3C;br/>送るもの：暗号の鍵&#x3C;br/>実用化・商用化が進む"]
+  Q --> T["量子テレポーテーション&#x3C;br/>送るもの：量子状態&#x3C;br/>量子中継・分散計算の部品"]
+  Q --> I["量子インターネット&#x3C;br/>つなぐもの：もつれ&#x3C;br/>研究段階"]
+  P["耐量子計算機暗号（PQC）&#x3C;br/>いまのコンピュータで動く数学の暗号&#x3C;br/>量子技術ではない"]</pre></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="量子通信量子暗号量子テレポーテーション量子インターネットの関係">量子通信・量子暗号・量子テレポーテーション・量子インターネットの関係</h2><ul>
+<li><strong>量子通信</strong>：量子状態（主に光子）を使って情報を送る技術の全体。下の3つを含む。
+<ul>
+<li><strong>量子暗号（量子鍵配送、QKD）</strong>：量子状態を使って、暗号の「鍵」を離れた2者で共有する。メッセージ本体は、その鍵で暗号化して古典の通信路で送る。</li>
+<li><strong>量子テレポーテーション</strong>：もつれと古典通信を使って、量子「状態」を別の場所の量子ビットに移す。</li>
+<li><strong>量子インターネット</strong>：離れた量子コンピュータや量子センサーを、もつれでつなぐネットワーク。</li>
+</ul>
+</li>
+<li><strong>耐量子計算機暗号（PQC）</strong> は量子通信ではない。いまのコンピュータで動く、数学の問題にもとづく暗号である。</li>
+</ul></div></section>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「量子」と付く暗号は、どれも量子技術？</strong>
+耐量子計算機暗号（PQC）は「量子コンピュータに耐える」という意味で、量子技術は使いません。物理法則で鍵を守る量子鍵配送（QKD）とは別物です。また、量子鍵配送で量子を使って配るのは「鍵」だけで、メッセージそのものではありません。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>なるほど〜！　何を運ぶかで鍵、状態、もつれの3つに分かれていて、耐量子計算機暗号だけは枠の外なんですね。でも、光子を送るだけで鍵が守れたり状態が運べたりするのは、量子に何か共通の性質があるからですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ふむ、そのとおりです。共通の性質は3つあって、どれも前に学んだものなんですよ。表の「通信での役割」の行が、通信の中でそれぞれが果たす役割です。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子通信を支える3つの性質</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>項目</th><th>1. 複製できない</th><th>2. 測ると変わる</th><th>3. もつれる</th></tr></thead><tbody><tr><td>もとになる性質</td><td>量子複製不可能定理</td><td>測定による状態の変化</td><td>量子もつれ</td></tr><tr><td>中身</td><td>未知の量子状態は、完全にはコピーできない</td><td>測ると重ね合わせが壊れ、測った基底のどちらかの結果に決まる</td><td>離れた2つの量子ビットが、切り離せない相関を持つ</td></tr><tr><td>通信での役割</td><td>盗聴者は光子をこっそりコピーできない</td><td>盗み見ると痕跡（誤り）が残る</td><td>テレポーテーション・量子中継の資源</td></tr><tr><td>注意</td><td>―</td><td>―</td><td>もつれだけでは情報を光より速く送れない（結果の照合に古典通信が必要）</td></tr></tbody></table></div></div></figure>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>表の真ん中の列が気になります！　盗み見ると痕跡が残るのは、何を測れば分かるんでしょう？　送った光子と受け取った結果を何百回か突き合わせて、誤りが増えたかを数えればいいんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>考え方はそのとおりです。盗聴者は、送り手がどの基底を選んだかを知らずに測るので、基底が外れると状態が変わり、受け手の結果に誤りが混ざるんです。具体的な手順は、あとで BB84 を扱うときに見ましょう。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>表の左の列からすると、盗聴者は光子をコピーして手元に残し、本物だけを先へ流すこともできないわけですね。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>それと右の注意書きですが、片方を測った瞬間にもう片方も決まるのに、光より速く送れないのはなぜですか？</p></div></div>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>描いてみますわね。自分の手元だけを見ると、0と1が半々で出るだけで、どちらが出るかは選べませんの。結果がそろっていると分かるのは、この表のいちばん下の行のように、二人の結果を電話などで突き合わせたときだけですわ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">ベル状態 (|00⟩+|11⟩)/√2 を Z 基底で測ると、誰に何が見えるか</span><span class="board__by">カメレオンさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>見る人</th><th>見えるもの</th></tr></thead><tbody><tr><td>送り手だけ</td><td>0 と 1 がそれぞれ確率 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{1}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> でランダムに出る（どちらが出るかは選べない）</td></tr><tr><td>受け手だけ</td><td>同じく確率 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{1}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> ずつ。送り手が測ったかどうかでも、この確率は変わらない</td></tr><tr><td>2人の結果を古典通信で照合</td><td>毎回そろっている（相関がある）と、ここで初めて分かる</td></tr></tbody></table></div></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="信号を送れないことno-signaling">信号を送れないこと（no-signaling）</h2><ul>
+<li>もつれた2つの量子ビットを離れた場所で測ると、結果には強い相関が出る。</li>
+<li>しかし、片方の側で「何を測るか」「測るかどうか」を選んでも、もう片方の側だけで見える結果の確率は変わらない。</li>
+<li>そのため、もつれだけでは情報を送れない。相関を確かめるにも、もつれを使って情報を届けるにも、古典通信が必要になる。</li>
+<li>古典通信は光より速くは届かないので、量子通信全体としても光より速く通信することはできない。</li>
+</ul></div></section>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「もつれを使えば、光より速く通信できる」は誤り</strong>
+片方を測ると相関した結果が出ますが、それぞれの手元ではいつも半々のランダムに見えます。どちらの結果を出すかを送り手が選べないので、メッセージは乗せられません。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>手元だけ見るといつも半々のランダムで、そろっていると分かるのは突き合わせたときだけだから、光より速くは送れないんですね！　では、テレポーテーションはこの相関を使って、どうやって状態を運ぶんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>手順は、ここに書いた4つの段階です。1993年にベネットさんたちが提案した方法です。送り手の測定結果の2ビットが届くまでは、受け手の量子ビットは半々のランダムにしか見えないんですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子テレポーテーションの手順</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><ol>
+<li>事前に、送り手と受け手がもつれた量子ビットの組（ベル状態）を1つずつ持っておく</li>
+<li>送り手は、送りたい未知の状態 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo fence="true">∣</mo><mi>ψ</mi><mo fence="true">⟩</mo></mrow><mo>=</mo><mi>α</mi><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo>+</mo><mi>β</mi><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\ket{\psi}=\alpha\ket{0}+\beta\ket{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> と、自分の側のもつれた量子ビットをまとめてベル測定する → 結果は2ビット</li>
+<li>送り手は、その2ビットを古典通信（電話・ネット）で受け手に送る</li>
+<li>受け手は、2ビットに応じて自分の量子ビットに X・Z で補正する → <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mi>ψ</mi><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{\psi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> が現れる</li>
+</ol><ul>
+<li>飛ぶのは物（光子）ではなく量子「状態」。送り手の元の状態は測定で壊れるので、コピーにはならない</li>
+<li>手順3の古典通信が必要なので、光より速くは送れない</li>
+</ul></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="量子テレポーテーションのしくみ">量子テレポーテーションのしくみ</h2><p>量子テレポーテーションは、<strong>もつれの共有</strong>、<strong>ベル測定</strong>、<strong>2ビットの古典通信</strong>、<strong>受け手での補正</strong> によって、量子状態を別の場所の量子ビットに移す方法である（Bennett ら, 1993）。</p><div class="circuit-wrap"><svg class="circuit" viewBox="0 0 325 152" width="325" height="152" role="img" aria-label="量子回路"><text class="circuit__label" x="39" y="28" text-anchor="end" dominant-baseline="central">|ψ⟩</text><line x1="45" y1="28" x2="179" y2="28"></line><line x1="179" y1="26" x2="317" y2="26"></line><line x1="179" y1="30" x2="317" y2="30"></line><text class="circuit__label" x="39" y="76" text-anchor="end" dominant-baseline="central">A</text><line x1="45" y1="76" x2="179" y2="76"></line><line x1="179" y1="74" x2="317" y2="74"></line><line x1="179" y1="78" x2="317" y2="78"></line><text class="circuit__label" x="39" y="124" text-anchor="end" dominant-baseline="central">B</text><line x1="45" y1="124" x2="317" y2="124"></line><line x1="75" y1="28" x2="75" y2="76"></line><circle class="circuit__dot" cx="75" cy="28" r="5"></circle><circle class="circuit__box" cx="75" cy="76" r="11"></circle><line x1="64" y1="76" x2="86" y2="76"></line><line x1="75" y1="65" x2="75" y2="87"></line><rect class="circuit__box" x="112" y="13" width="30" height="30" rx="4"></rect><text x="127" y="28" text-anchor="middle" dominant-baseline="central">H</text><rect class="circuit__box" x="162" y="13" width="34" height="30" rx="4"></rect><path d="M168 35 A 11 11 0 0 1 190 35" fill="none"></path><line x1="179" y1="35" x2="187" y2="20"></line><rect class="circuit__box" x="162" y="61" width="34" height="30" rx="4"></rect><path d="M168 83 A 11 11 0 0 1 190 83" fill="none"></path><line x1="179" y1="83" x2="187" y2="68"></line><rect class="circuit__box" x="216" y="109" width="30" height="30" rx="4"></rect><text x="231" y="124" text-anchor="middle" dominant-baseline="central">X</text><rect class="circuit__box" x="268" y="109" width="30" height="30" rx="4"></rect><text x="283" y="124" text-anchor="middle" dominant-baseline="central">Z</text></svg></div><ul>
+<li>A と B は、事前に共有したベル状態 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mrow><mo fence="true">∣</mo><mn>00</mn><mo fence="true">⟩</mo></mrow><mo>+</mo><mrow><mo fence="true">∣</mo><mn>11</mn><mo fence="true">⟩</mo></mrow><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">(\ket{00}+\ket{11})/\sqrt{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">00</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1572em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">11</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mclose">)</span><span class="mord">/</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span> の2つの量子ビット。A は送り手、B は受け手の手元にある。</li>
+<li>送り手は CNOT と H のあとに2つを測る（ベル測定）。得られた2ビットを古典通信で受け手に送る。</li>
+<li>受け手は、A の結果が 1 なら X を、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mi>ψ</mi><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{\psi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> 側の結果が 1 なら Z をかける。</li>
+<li>移るのは物ではなく状態で、送り手の手元の元の状態は失われる（複製不可能定理と矛盾しない）。</li>
+</ul></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>えっ、待ってください！　手順2のベル測定で、送りたい状態は壊れてしまうんですよね。壊れたはずの状態が、どうして受け手の側に出てくるんですか？</p></div></div>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>ベル測定で分かるのは2ビットだけで、αとβは読み取られずに、受け手の量子ビットの側へ移っていますの。</p></div></div>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>この表のとおり、受け手の量子ビットは4通りのどれかになっていて、どれなのかは2ビットが届くまで受け手には分かりませんわ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">ベル測定の2ビットと、受け手の量子ビット（共有は (|00⟩+|11⟩)/√2。4通りとも確率 1/4 で、α・β によらない）</span><span class="board__by">カメレオンさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>送り手の2ビット（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mi>ψ</mi><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{\psi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> 側, A 側）</th><th>測定直後の受け手の量子ビット</th><th>受け手の補正</th><th>補正後</th></tr></thead><tbody><tr><td>00</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo>+</mo><mi>β</mi><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha\ket{0}+\beta\ket{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span></td><td>なし</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mi>ψ</mi><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{\psi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span></td></tr><tr><td>01</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow><mo>+</mo><mi>β</mi><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha\ket{1}+\beta\ket{0}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span></td><td>X</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mi>ψ</mi><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{\psi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span></td></tr><tr><td>10</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo>−</mo><mi>β</mi><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha\ket{0}-\beta\ket{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span></td><td>Z</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mi>ψ</mi><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{\psi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span></td></tr><tr><td>11</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow><mo>−</mo><mi>β</mi><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha\ket{1}-\beta\ket{0}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span></td><td>X のあと Z</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mi>ψ</mi><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{\psi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span></td></tr></tbody></table></div></div></figure>
+<aside class="box box--advanced"><div class="box__label">発展</div><p><strong>なぜ4通りに分かれるのか</strong>
+3つの量子ビット全体の状態を、送り手の2つの量子ビットについてベル状態で書き直すと、次のようになります。</p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">∣</mo><mi>ψ</mi><mo fence="true">⟩</mo></mrow><mo>⊗</mo><mfrac><mrow><mrow><mo fence="true">∣</mo><mn>00</mn><mo fence="true">⟩</mo></mrow><mo>+</mo><mrow><mo fence="true">∣</mo><mn>11</mn><mo fence="true">⟩</mo></mrow></mrow><msqrt><mn>2</mn></msqrt></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">[</mo><mrow><mo fence="true">∣</mo><msup><mi mathvariant="normal">Φ</mi><mo>+</mo></msup><mo fence="true">⟩</mo></mrow><mo stretchy="false">(</mo><mi>α</mi><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo>+</mo><mi>β</mi><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow><mo stretchy="false">)</mo><mo>+</mo><mrow><mo fence="true">∣</mo><msup><mi mathvariant="normal">Ψ</mi><mo>+</mo></msup><mo fence="true">⟩</mo></mrow><mo stretchy="false">(</mo><mi>α</mi><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow><mo>+</mo><mi>β</mi><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo stretchy="false">)</mo><mo>+</mo><mrow><mo fence="true">∣</mo><msup><mi mathvariant="normal">Φ</mi><mo>−</mo></msup><mo fence="true">⟩</mo></mrow><mo stretchy="false">(</mo><mi>α</mi><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo>−</mo><mi>β</mi><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow><mo stretchy="false">)</mo><mo>+</mo><mrow><mo fence="true">∣</mo><msup><mi mathvariant="normal">Ψ</mi><mo>−</mo></msup><mo fence="true">⟩</mo></mrow><mo stretchy="false">(</mo><mi>α</mi><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow><mo>−</mo><mi>β</mi><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">]</mo></mrow><annotation encoding="application/x-tex">\ket{\psi}\otimes\frac{\ket{00}+\ket{11}}{\sqrt{2}}
+=\frac{1}{2}\Big[\ket{\Phi^+}(\alpha\ket{0}+\beta\ket{1})+\ket{\Psi^+}(\alpha\ket{1}+\beta\ket{0})+\ket{\Phi^-}(\alpha\ket{0}-\beta\ket{1})+\ket{\Psi^-}(\alpha\ket{1}-\beta\ket{0})\Big]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊗</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.357em;vertical-align:-0.93em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.2028em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">00</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">11</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.93em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord"><span class="delimsizing size2">[</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.85em;"><span style="top:-2.85em;"><span class="pstrut" style="height:3.2em;"></span><span style="width:0.333em;height:1.2em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.333em" height="1.2em" viewBox="0 0 333 1200"><path d="M145 15 v585 v0 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v0 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v0 v585 h43z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.35em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord">Φ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">⟩</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.85em;"><span style="top:-2.85em;"><span class="pstrut" style="height:3.2em;"></span><span style="width:0.333em;height:1.2em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.333em" height="1.2em" viewBox="0 0 333 1200"><path d="M145 15 v585 v0 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v0 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v0 v585 h43z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.35em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord">Ψ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">⟩</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.85em;"><span style="top:-2.85em;"><span class="pstrut" style="height:3.2em;"></span><span style="width:0.333em;height:1.2em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.333em" height="1.2em" viewBox="0 0 333 1200"><path d="M145 15 v585 v0 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v0 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v0 v585 h43z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.35em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord">Φ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">−</span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">⟩</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.85em;"><span style="top:-2.85em;"><span class="pstrut" style="height:3.2em;"></span><span style="width:0.333em;height:1.2em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.333em" height="1.2em" viewBox="0 0 333 1200"><path d="M145 15 v585 v0 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v0 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v0 v585 h43z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.35em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord">Ψ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">−</span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">⟩</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.8em;vertical-align:-0.65em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mclose">)</span><span class="mord"><span class="delimsizing size2">]</span></span></span></span></span></span><p>ここで <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo fence="true">∣</mo><msup><mi mathvariant="normal">Φ</mi><mo>±</mo></msup><mo fence="true">⟩</mo></mrow><mo>=</mo><mo stretchy="false">(</mo><mrow><mo fence="true">∣</mo><mn>00</mn><mo fence="true">⟩</mo></mrow><mo>±</mo><mrow><mo fence="true">∣</mo><mn>11</mn><mo fence="true">⟩</mo></mrow><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">\ket{\Phi^\pm}=(\ket{00}\pm\ket{11})/\sqrt{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0213em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord"><span class="mord">Φ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7713em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">±</span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">00</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1572em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">11</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mclose">)</span><span class="mord">/</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo fence="true">∣</mo><msup><mi mathvariant="normal">Ψ</mi><mo>±</mo></msup><mo fence="true">⟩</mo></mrow><mo>=</mo><mo stretchy="false">(</mo><mrow><mo fence="true">∣</mo><mn>01</mn><mo fence="true">⟩</mo></mrow><mo>±</mo><mrow><mo fence="true">∣</mo><mn>10</mn><mo fence="true">⟩</mo></mrow><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">\ket{\Psi^\pm}=(\ket{01}\pm\ket{10})/\sqrt{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0213em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord"><span class="mord">Ψ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7713em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">±</span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">01</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1572em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">10</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mclose">)</span><span class="mord">/</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span> です。どの項も係数が <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> なので、4通りの結果はそれぞれ確率 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{4}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> で、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span>・<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span> の情報は測定結果に現れません。<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span>・<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span> は受け手の量子ビットの側に残り、2ビットに応じた X・Z の補正で <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mi>ψ</mi><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{\psi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> に戻ります。</p></aside>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>量子テレポーテーションは、物体の瞬間移動ではない</strong>
+運ばれるのは量子状態だけで、光子や物そのものは移動しません。2ビットの古典通信が届くまで受け手は補正できないので、光速も超えません。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>運ばれるのは光子ではなく状態で、2ビットが届くまで受け手には半々のランダムにしか見えなくて、元の状態は壊れるということですね！　では、さっき「あとで」とおっしゃった、誤りで盗聴を見つける鍵の配り方は、どんな手順なんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>8個の光子を使った例で書きますね。送り手も受け手も毎回ランダムに基底を選び、あとで基底だけを公開して、一致した列のビットを鍵として残します。盗聴に気づく仕掛けは、この先の照合にあるんですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子鍵配送 BB84 方式の手順（8個の光子の例）</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>光子の番号</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td>① 送り手のビット（ランダム）</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>① 送り手の基底（ランダム）</td><td>＋</td><td>×</td><td>＋</td><td>＋</td><td>×</td><td>×</td><td>＋</td><td>×</td></tr><tr><td>② 受け手の基底（ランダム）</td><td>＋</td><td>＋</td><td>×</td><td>＋</td><td>×</td><td>＋</td><td>＋</td><td>×</td></tr><tr><td>③ 基底を公開して照合</td><td>一致</td><td>―</td><td>―</td><td>一致</td><td>一致</td><td>―</td><td>一致</td><td>一致</td></tr><tr><td>残る鍵</td><td>0</td><td></td><td></td><td>0</td><td>1</td><td></td><td>0</td><td>1</td></tr></tbody></table></div><ul>
+<li>＋：縦横の偏光、×：斜めの偏光</li>
+<li>③で公開するのは基底だけ（ビットは公開しない）</li>
+<li>④ 残った鍵の一部を公開して突き合わせ、誤り率を確認する</li>
+<li>⑤ 誤り訂正・秘匿性増強で、安全な鍵にする</li>
+</ul></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="量子鍵配送bb84-方式のしくみ">量子鍵配送：BB84 方式のしくみ</h2><p><strong>量子鍵配送</strong> は、量子状態を使って、離れた2者が暗号の鍵を共有する方法である。BB84（Bennett と Brassard, 1984）は最初の方式。</p><div class="steps"><ol>
+<li>
+<p><strong>送る</strong></p>
+<p>送り手は、ランダムなビットを、ランダムに選んだ基底（＋ または ×）の偏光に乗せて、光子を1個ずつ送る。</p>
+</li>
+<li>
+<p><strong>測る</strong></p>
+<p>受け手は、光子ごとにランダムに基底を選んで測る。</p>
+</li>
+<li>
+<p><strong>基底を照合</strong></p>
+<p>古典の通信路で基底だけを公開し、一致した光子のビットを残す（ふるい分け）。</p>
+</li>
+<li>
+<p><strong>誤り率を確認</strong></p>
+<p>残ったビットの一部を公開して比べ、誤り率を調べる。誤り率が大きければ盗聴があったとみなし、鍵を捨てる。</p>
+</li>
+<li>
+<p><strong>仕上げ</strong></p>
+<p>誤り訂正と秘匿性増強で、盗聴者に漏れた可能性のある情報を取り除いた鍵にする。</p>
+</li>
+</ol></div><ul>
+<li>盗聴者は基底を知らないので、測ると一部の光子の状態を変えてしまう。コピーして手元に残すこともできない（複製不可能定理）。そのため、盗聴は誤り率の上昇として現れる。</li>
+</ul></div></section>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>盗聴者が光子を全部途中で測って送り直したら、基底が一致して残った列にも誤りが混ざるはずですよね！　ここに場合分けで見積もってみたら、理論上は誤り率が4分の1になりました。この数え方で合っていますか？</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">盗聴者が全部の光子を測って送り直した場合の誤り率（理論上の見積もり）</span><span class="board__by">カエルさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>盗聴者の基底（ランダム）</th><th>起こる確率</th><th>送り手と受け手の基底が一致した列で、受け手に誤りが出る確率</th></tr></thead><tbody><tr><td>送り手の基底と同じ</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{1}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></td><td>0（状態は変わらない）</td></tr><tr><td>送り手の基底と違う</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{1}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{1}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>（状態が変わり、受け手の結果がランダムになる）</td></tr><tr><td>合計（残った鍵の誤り率）</td><td>―</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>×</mo><mn>0</mn><mo>+</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>×</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{1}{2}\times 0+\dfrac{1}{2}\times\dfrac{1}{2}=\dfrac{1}{4}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></td></tr><tr><td>前提</td><td>―</td><td>盗聴者は全部の光子を測って送り直す。装置や通信路のノイズはないものとする</td></tr></tbody></table></div></div></figure>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ほう……合っています。基底が一致した列だけを数えて、盗聴者の基底が当たる場合と外れる場合に分けるのが正しい数え方です。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ただ、実際の装置ではノイズでも誤りが出るので、誤り率が決めておいたしきい値を超えたら、その鍵は捨てて作り直します。</p></div></div>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「量子暗号は絶対に破られない」とは言えない</strong>
+BB84 の安全性は物理法則にもとづきますが、それは理論の上で、装置が仮定どおりに動く場合の話です。実際の光源や検出器には、その弱点を狙う攻撃がありえます。また、基底や誤り率を照合する古典の通信路で相手を認証しないと、なりすましに気づけません。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>盗聴されると4分の1、ノイズでも少し、とノートに書いておきます！　でも、ファイバーが長くなるほど光子は弱まりますよね。普通の光通信では途中で増幅して遠くまで届けていますが、量子鍵配送の光子も増幅できないんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ええ、そこが距離の壁なんです。普通の光通信では、弱った信号を増幅するか、読み取って作り直して強くしますが、未知の量子状態は測ると変わり、コピーもできません。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>だから光子は減っていく一方で、資料では実用装置は数十〜100 km 程度とされています。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">光を増幅できるか：古典の光通信と量子鍵配送</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 49.5%">古典の光通信</th><th style="width: 49.5%">量子鍵配送（QKD）</th></tr></thead><tbody><tr><td>運ぶもの</td><td>多数の光子でできた強い光信号（0/1）</td><td>1個ずつの光子の量子状態</td></tr><tr><td>途中の増幅・中継</td><td>信号を増幅する、または読み取って作り直す</td><td>できない（未知の状態はコピーできず、測ると変わる）</td></tr><tr><td>ファイバーでの損失</td><td>増幅で補える</td><td>失われた光子はそのまま失われる</td></tr><tr><td>結果</td><td>大陸間でも届く</td><td>距離が延びるほど鍵の生成速度が下がる（資料では実用装置は数十〜100 km 程度）</td></tr></tbody></table></div></div></figure>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>同じ鍵配送でも、何に鍵を乗せるかで方式がいくつにも分かれますのよ。表のいちばん下のツインフィールド方式は、2023年にファイバー約1,000 kmで鍵を作れることを示しましたの。</p></div></div>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>でも、鍵ができる速さは毎秒0.003ビットほどでしたわ。届くことと、実際に使えることは別ですわね。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子鍵配送の主な方式：何に鍵を乗せるか</span><span class="board__by">カメレオンさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>方式</th><th>鍵を乗せるもの・しくみ</th><th>特徴</th></tr></thead><tbody><tr><td>BB84（1984年）</td><td>1個ずつの光子の偏光・位相</td><td>最初の方式。装置が比較的シンプル</td></tr><tr><td>デコイ状態法（BB84の改良）</td><td>強さの違う弱いレーザー光をランダムに混ぜて送る</td><td>本物の単一光子源がなくても、光子が2個以上入ったパルスを狙う盗聴を見抜ける</td></tr><tr><td>E91（1991年）</td><td>2人に配ったもつれた光子対</td><td>もつれの強さ（ベルの不等式）で安全性を確かめる</td></tr><tr><td>連続変数 QKD</td><td>光の振幅・位相（連続的な量）</td><td>いまの光通信の部品と相性がよい</td></tr><tr><td>ツインフィールド QKD</td><td>両端から送った光を中央で干渉させる</td><td>届く距離を大きく延ばせる。2023年にファイバー約1,000 kmの実験（鍵の生成速度は毎秒約0.003ビット）</td></tr></tbody></table></div></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="量子鍵配送の主な方式と距離の壁">量子鍵配送の主な方式と、距離の壁</h2><ul>
+<li>方式は「何に鍵を乗せるか」で分かれる：単一光子の偏光・位相（BB84、デコイ状態法）、もつれた光子対（E91）、光の振幅・位相（連続変数 QKD）、中央での干渉（ツインフィールド QKD）など。</li>
+<li>光ファイバーでは、距離に応じて光子が失われる。古典の光通信は信号を増幅して補うが、量子状態はコピーも、測って作り直すこともできないので、増幅できない。</li>
+<li>そのため、距離が延びるほど鍵の生成速度は急に下がる。実用の装置で届く距離は数十〜100 km 程度が目安である。</li>
+<li>記録的な距離の実験（例：ツインフィールド QKD で約1,000 km）では、鍵の生成速度がきわめて小さい。</li>
+</ul></div></section>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「量子鍵配送は、どこまでも届く」は誤り</strong>
+光子は増幅（コピー）できないので、失われた分はそのまま失われます。遠くへ届けるには、信頼できる中継局を置くか、研究段階の量子中継を使う必要があります。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>毎秒0.003ビットなら、128ビットの鍵1本を作るのに、計算上は半日近くかかりますね！　届くことと使えることは別というのは、そういうことなんですね。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>それなら、鍵を作らずに、メッセージそのものを量子で送る方法はないんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>いい質問ですね。あります。量子直接通信といって、鍵ではなくメッセージそのものを量子状態に乗せて、まとまりごとに送る方法です。先に一部を照合して盗聴がないと確かめてから読むのが要で、まだ研究段階なんですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子直接通信（QSDC）：メッセージそのものを量子で送る</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><ul>
+<li>量子鍵配送：量子の通信路で送るのはランダムな鍵だけ。データ（鍵で暗号化した暗号文）は古典の通信路で送る</li>
+<li>量子直接通信：量子の通信路でメッセージそのものを送る。古典の通信路で送るのは盗聴チェックの照合だけ（データは流れない）</li>
+</ul><ol>
+<li>ブロックで送る：メッセージを量子状態に乗せ、まとまりごとに送る</li>
+<li>先に確かめる：一部を照合して、盗聴がないかを読む前に確認する</li>
+<li>安全なら読む：安全なときだけ読み出す。盗聴があれば中止する</li>
+</ol><ul>
+<li>到達点：研究段階</li>
+</ul></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="データそのものを量子で送る量子直接通信">データそのものを量子で送る：量子直接通信</h2><ul>
+<li><strong>量子直接通信（QSDC）</strong> は、鍵ではなく、メッセージそのものを量子の通信路で送る方法である。</li>
+<li>量子状態をまとまり（ブロック）ごとに送り、その一部を使って先に盗聴がないかを確かめる。安全と判断できたときだけ、メッセージを読み出す。盗聴が見つかれば、読み出す前に通信を中止する。</li>
+<li>鍵を共有して暗号化する手順がいらない一方、届く距離と通信速度はまだ限られている。現在は研究・実証の段階である。</li>
+</ul></div></section>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>へぇ〜！　この箇条書きの上の2行を見ると、量子鍵配送とは、データが量子の側を流れるか古典の側を流れるかが逆なんですね！　そこで質問してもいいですか？　「先に確かめてから読む」という手順は、実験でもきちんと確かめられているんでしょうか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>確かめた実験は報告されています。2022年の論文では、約100 kmの低損失ファイバーで、速さは毎秒約0.54ビットでした。原理は示せても、距離と速さはまだ限られていて、研究段階なんですよ。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>わたしのノートの比較を、ホワイトボードに表にしてみました！　量子直接通信は、この表の暗号化と鍵の管理の行が「不要」なのがすごく魅力的です。それでも、いま実際に使えるのは量子鍵配送のほうなんですか？</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子鍵配送と量子直接通信の比べ方</span><span class="board__by">ペンギンさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 49.5%">量子鍵配送（QKD）</th><th style="width: 49.5%">量子直接通信（QSDC）</th></tr></thead><tbody><tr><td>量子の通信路で送るもの</td><td>鍵になるランダムなビット</td><td>メッセージ（データ）そのもの</td></tr><tr><td>データが流れる通信路</td><td>古典の通信路（鍵で暗号化して送る）</td><td>量子の通信路</td></tr><tr><td>暗号化・鍵の管理</td><td>必要（ワンタイムパッドや AES など）</td><td>不要（事前の鍵も暗号文もない）</td></tr><tr><td>盗聴が見つかったら</td><td>その鍵を捨てて作り直す</td><td>読み出す前に中止する</td></tr></tbody></table></div></div></figure>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>いま製品があるのは量子鍵配送で、量子直接通信は約100 kmで毎秒約0.54ビットの研究段階なんですね。でも、表で鍵の管理が「不要」になっていても、相手が本物かどうかの確認は別に必要なんでしょうか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>鋭いところですね。相手の認証は別に必要です。照合に使う古典の通信路で相手を確かめないと、なりすました相手と照合してしまいます。量子鍵配送も量子直接通信も同じで、事前に共有した短い鍵などで認証するんです。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子鍵配送と量子直接通信の比べ方</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 49.5%">量子鍵配送（QKD）</th><th style="width: 49.5%">量子直接通信（QSDC）</th></tr></thead><tbody><tr><td>量子の通信路で送るもの</td><td>鍵になるランダムなビット</td><td>メッセージ（データ）そのもの</td></tr><tr><td>データが流れる通信路</td><td>古典の通信路（鍵で暗号化して送る）</td><td>量子の通信路</td></tr><tr><td>暗号化・鍵の管理</td><td>必要（ワンタイムパッドや AES など）</td><td>不要（データを暗号化する鍵も暗号文もない）</td></tr><tr><td>盗聴が見つかったら</td><td>その鍵を捨てて作り直す</td><td>読み出す前に中止する</td></tr><tr><td>相手の認証（古典の通信路）</td><td>必要（事前に共有した短い鍵などで認証）</td><td>必要（同じく。認証がないと、なりすましと照合してしまう）</td></tr></tbody></table></div></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="量子鍵配送と量子直接通信の比較">量子鍵配送と量子直接通信の比較</h2><ul>
+<li><strong>量子鍵配送</strong>：量子で配るのは鍵だけ。データは鍵で暗号化して古典の通信路で送る。盗聴が見つかれば、その鍵を捨てる。製品化され、ネットワークとしての運用も進んでいる。</li>
+<li><strong>量子直接通信</strong>：データそのものを量子で送る。データを暗号化する鍵はいらないが、読む前の盗聴チェックが欠かせない。研究・実証の段階。</li>
+<li>どちらも、照合に使う古典の通信路で相手を認証する必要がある。どちらも、光子の損失による距離の壁を受ける。</li>
+</ul></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>あれ？　量子鍵配送も量子直接通信も、距離は100 km前後で止まってしまうんですね。テレポーテーションなら状態を遠くへ移せそうですが、最初にもつれを共有するにも光子を送るので、結局は同じ壁にぶつかるのではないですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ええ、そこが大事な点です。もつれを配るにも光子を送るので、同じ損失の壁に当たるんです。そこで短い区間ごとにもつれを作り、中継点のベル測定でつなぐのが、この図の量子中継なんですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子中継：短い区間のもつれを、もつれ交換でつなぐ</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><pre class="mermaid">flowchart LR
+  subgraph S1["① 短い区間ごとにもつれを作る"]
+    A1["A"] ---|もつれ| R1["中継1"]
+    R1b["中継1"] ---|もつれ| R2["中継2"]
+    R2b["中継2"] ---|もつれ| B1["B"]
+  end
+  S1 --> S2["② 中継点でベル測定&#x3C;br/>（もつれ交換）"]
+  S2 --> S3["③ A と B が直接もつれる"]</pre></div></figure>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>見方を変えてみませんか？　もつれ交換は、Aさんともつれている中継点の量子ビットを、Bさんの側へテレポートしているとも見られますの。</p></div></div>
+<div class="say say--chameleon"><img class="say__icon" src="icons/chameleon.webp" alt="カメレオン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カメレオン</div><p>運ばれるのが「Aさんとのもつれ」ごとなので、AさんとBさんは一度も光子をやりとりせずにもつれますわ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">もつれ交換は「もつれのテレポーテーション」</span><span class="board__by">カメレオンさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 49.5%">量子テレポーテーション</th><th style="width: 49.5%">もつれ交換（中継点1つの場合）</th></tr></thead><tbody><tr><td>最初にあるもの</td><td>送りたい状態 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mi>ψ</mi><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{\psi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> の量子ビット ＋ 送り手と受け手のベル状態</td><td>A と中継点のベル状態 ＋ 中継点と B のベル状態</td></tr><tr><td>送られる量子ビット</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mi>ψ</mi><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{\psi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> を持つ量子ビット</td><td>A ともつれている、中継点の量子ビット</td></tr><tr><td>中継点（送り手）の操作</td><td>ベル測定 → 2ビット</td><td>中継点の2つの量子ビットをベル測定 → 2ビット</td></tr><tr><td>測定直後</td><td>受け手の量子ビットは4通りのどれか</td><td>A と B は4通りのベル状態のどれか</td></tr><tr><td>2ビットを古典通信で送ったあと</td><td>受け手が X・Z で補正 → <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mi>ψ</mi><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{\psi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span></td><td>B（または A）が X・Z で補正 → A と B が決まったベル状態になる</td></tr><tr><td>注意</td><td>元の状態は壊れる</td><td>中継点の量子ビットは、もつれを失う。古典通信が必要なので、光より速くはならない</td></tr></tbody></table></div></div></figure>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>えっ、AさんとBさんは一度も光子をやりとりしないのに、もつれるんですか！？　その代わり、中継点のもつれは使い切りになって、2ビットの古典通信も要るんですね。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>こういう量子中継器は、いまの量子鍵配送のネットワークでもう使われているんですか？</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>ケロッ、そこはまだなんです！　いまの量子鍵配送のネットワークは、この表の左の列の「信頼できる中継局」で、中継局が鍵をいったん読み取ってから次へ渡しています。もつれ交換でつなぐ量子中継のほうは、2021年に3つのノードで実証された段階です！</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">信頼できる中継局と量子中継器</span><span class="board__by">カエルさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 49.5%">信頼できる中継局（いまの QKD ネットワーク）</th><th style="width: 49.5%">量子中継器（もつれ交換）</th></tr></thead><tbody><tr><td>中継点でしていること</td><td>区間ごとに QKD で鍵を作り、鍵をいったん読み取って次の区間へ渡す</td><td>区間ごとのもつれをベル測定でつなぐ（量子状態のまま）</td></tr><tr><td>中継点の中身</td><td>鍵が平文で存在する</td><td>鍵やデータを読まない</td></tr><tr><td>安全性の前提</td><td>すべての中継局を信頼する必要がある</td><td>中継点を信頼しなくてよい（端どうしが直接もつれる）</td></tr><tr><td>必要な技術</td><td>いまの QKD 装置</td><td>量子メモリ、もつれの純粋化、光と物質の変換</td></tr><tr><td>到達点</td><td>実用（例：中国の、衛星と地上のファイバーを合わせて約4,600 kmの網、2021年報告）</td><td>研究段階（例：ダイヤモンド中の量子ビット3ノードでのもつれ交換、2021年報告）</td></tr></tbody></table></div></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="量子中継と量子インターネット">量子中継と量子インターネット</h2><ul>
+<li><strong>量子中継</strong>：遠く離れた2点の間を短い区間に分け、区間ごとにもつれを作る。中継点で2つの量子ビットをベル測定し（<strong>もつれ交換</strong>）、結果の2ビットを古典通信で伝えて補正すると、両端の2点が直接もつれる。</li>
+<li>中継点は量子状態を読まないので、増幅やコピーをせずに距離を延ばせる。実現には、もつれを待つ間に保持する量子メモリ、乱れたもつれから質の高いもつれを取り出す純粋化などが必要になる。</li>
+<li><strong>量子インターネット</strong>：量子中継で遠くまでもつれを配り、量子コンピュータや量子センサーどうしをつなぐネットワーク。量子中継はその基本の部品である。</li>
+<li>現在の量子鍵配送の長距離ネットワークは、中継局で鍵を読み取って渡す「信頼できる中継局」を使っている。もつれ交換による量子中継は、少数のノードでの実証が行われている研究段階である。</li>
+</ul></div></section>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「量子インターネットは、もうできている」は誤り</strong>
+実用化している長距離の量子通信は、信頼できる中継局を使った量子鍵配送のネットワークです。もつれでつなぐ量子インターネットに必要な量子中継器や量子メモリは、まだ研究段階です。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>なるほど〜！　中継局は鍵を一度読むので全部の局を信じる必要があって、量子中継器は読まない代わりにまだ実験の段階なんですね。ここまでの4つの中で、いま実際に使えるものと研究段階のものは、どう分かれるんでしょう？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>まとめると、この表のように分かれます。いま実際に使えるのは量子鍵配送だけで、テレポーテーションは原理を実証した段階、量子直接通信と量子中継・量子インターネットは研究段階です。耐量子計算機暗号は量子技術ではないので、参考として最後に置きました。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">量子通信のまとめ：何を送るか・どこまで来たか</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 33.0%">何をするか</th><th style="width: 33.0%">使う性質</th><th style="width: 33.0%">到達点</th></tr></thead><tbody><tr><td>量子テレポーテーション</td><td>もつれと2ビットの古典通信で、量子「状態」を移す</td><td>もつれる（元の状態は壊れる）</td><td>原理は実証済み。量子中継・量子インターネットの基本部品として研究中</td></tr><tr><td>量子鍵配送（QKD）</td><td>盗聴すると痕跡が残る性質で、安全な鍵を共有する</td><td>測ると変わる・複製できない</td><td>実用化・商用化が進む（信頼できる中継局のネットワーク）。距離と費用が課題</td></tr><tr><td>量子直接通信（QSDC）</td><td>データそのものを量子の通信路で送り、先に盗聴を確かめてから読む</td><td>測ると変わる・複製できない</td><td>研究・実証の段階</td></tr><tr><td>量子中継・量子インターネット</td><td>もつれ交換でもつれを遠くへ配り、量子コンピュータどうしをつなぐ</td><td>もつれる・複製できない（増幅できないから中継が要る）</td><td>研究段階</td></tr><tr><td>（参考）耐量子計算機暗号（PQC）</td><td>いまのコンピュータで動く数学の暗号</td><td>量子の性質は使わない</td><td>量子通信ではない</td></tr></tbody></table></div></div></figure>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>ノートで線を結んでみました！　コピーできない性質と測ると変わる性質で鍵やデータを守るのが鍵配送と直接通信、もつれで状態を運ぶのがテレポーテーションと中継です。いま使えるのは鍵配送だけなので、花丸をつけてもいいですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ふふ、花丸で大丈夫ですよ。ただ、量子中継が必要なのは光子をコピーも増幅もできないからなので、中継から「複製できない」にも線を1本足しましょう。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>鍵配送の花丸には、中継局を信頼する前提と、距離と費用の課題を注として添えておいてください。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>中継から「複製できない」へ線を足して、鍵配送には「中継局を信頼・距離と費用」と注を書きました！　鍵と状態ともつれを3つの性質で運んでいて、いま使えるのは鍵配送だけです。耐量子計算機暗号は量子を使わず数学で守るので、別物ですね！</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ほう……どれも合っていますよ。中継局を信頼するという前提まで書けているのが、とてもいいですね。量子中継器を作って量子コンピュータどうしをつなぐところが、これからの宿題です。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>今日は、量子で送るものは鍵・状態・もつれの3つで、いま使えるのは鍵配送だけだと確かめられましたね！　でも、ぼくの「4分の1」は全部を測り直す盗聴だけの見積もりで、しきい値の値や装置の弱点を狙う攻撃はまだ見ていません。この続きは、また議論しましょう！</p></div></div>
+<aside class="box box--summary"><div class="box__label">まとめ</div><h2 id="量子通信のまとめ">量子通信のまとめ</h2><ul>
+<li><strong>量子通信</strong> は、量子状態（主に光子）で情報を送る技術の全体。量子鍵配送は「鍵」、量子テレポーテーションは「状態」、量子インターネットは「もつれ」を運ぶ。耐量子計算機暗号（PQC）は、いまのコンピュータで動く数学の暗号で、量子通信ではない。</li>
+<li>量子通信を支える3つの性質：<strong>複製できない</strong>（盗聴者はコピーできない）、<strong>測ると変わる</strong>（盗み見ると誤りが残る）、<strong>もつれる</strong>（テレポーテーションと中継の資源）。</li>
+<li>もつれだけでは情報を送れない（no-signaling）。結果を照合するには古典通信が必要なので、光より速くは通信できない。</li>
+<li><strong>量子テレポーテーション</strong>：もつれの共有 → ベル測定 → 2ビットの古典通信 → X・Z の補正で、状態を移す。物ではなく状態が移り、元の状態は失われる。</li>
+<li><strong>量子鍵配送（BB84）</strong>：ランダムな基底で送って測り、基底が一致したビットを鍵にする。全部の光子を測り直す盗聴では、理論上、誤り率が 1/4 になる。誤り率がしきい値を超えたら鍵を捨てる。相手の認証は別に必要。</li>
+<li>光子は増幅（コピー）できないので、量子鍵配送が実用で届くのは数十〜100 km 程度。</li>
+<li><strong>量子直接通信</strong>：メッセージそのものを量子で送り、先に盗聴がないことを確かめてから読む。研究段階。</li>
+<li><strong>量子中継</strong>：短い区間ごとにもつれを作り、もつれ交換でつないで遠くの2点をもつれさせる。量子インターネットの基本の部品で、研究段階。</li>
+<li>到達点：実用化が進んでいるのは量子鍵配送（信頼できる中継局のネットワーク）。テレポーテーションは原理の実証、量子直接通信と量子中継・量子インターネットは研究段階。</li>
+</ul></aside>
+<aside class="box box--sources"><div class="box__label">出典</div><ul>
+<li><a href="https://doi.org/10.1103/PhysRevLett.70.1895">C. H. Bennett et al., Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels, Phys. Rev. Lett. 70, 1895 (1993)</a></li>
+<li><a href="https://arxiv.org/abs/2303.15795v1">Liu et al., Experimental Twin-Field Quantum Key Distribution Over 1000 km Fiber Distance (Phys. Rev. Lett. 130, 210801, 2023; arXiv<div></div>.15795)</a></li>
+<li><a href="https://www.optica-opn.org/home/newsroom/2023/june/qkd_experiment_breaks_distance_record">Optica OPN: QKD Experiment Breaks Distance Record (2023)</a></li>
+<li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8986866/">Realization of quantum secure direct communication over 100 km fiber with time-bin and phase quantum states (Light: Science &#x26; Applications, 2022)</a></li>
+<li><a href="https://ideas.repec.org/a/nat/nature/v589y2021i7841d10.1038_s41586-020-03093-8.html">Chen et al., An integrated space-to-ground quantum communication network over 4,600 kilometres (Nature 589, 214, 2021)</a></li>
+<li><a href="https://arxiv.org/pdf/2102.04471">Pompili et al., Realization of a multinode quantum network of remote solid-state qubits (Science 372, 259, 2021)</a></li>
+</ul></aside> </article> <nav class="pager"> <a href="./quantum-info-episode-014.html">← #14 現実の問題を最適化問題として解く</a> <a href="./quantum-info-episode-016.html">#16 量子コンピュータを使ってみる →</a> </nav> </main>  <footer class="site-footer"> <p>動物の研究者たちと学ぶ量子情報と科学</p> <p>© 2026 kyamaz。文章・図・スライドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で公開しています。キャラクター（デザイン・画像・設定）は対象外です。</p> </footer> </body></html> <script>
+  // ホワイトボードの図（```mermaid）があるページだけ、Mermaid を読み込んで描く。
+  // HTML ファイルを直接（file://）開いても描けるように、モジュールではなく普通のスクリプトで読み込む
+  (() => {
+    const nodes = document.querySelectorAll('pre.mermaid');
+    if (!nodes.length) return;
+    const s = document.createElement('script');
+    s.src = 'vendor/mermaid.min.js';
+    s.onload = () => {
+      window.mermaid.initialize({ startOnLoad: false, theme: 'neutral', fontFamily: 'inherit', themeVariables: { fontSize: '15px' } }); // 文字はボードの表やカードと同じ 15px
+      window.mermaid.run({ nodes });
+    };
+    document.body.appendChild(s);
+  })();
+</script>

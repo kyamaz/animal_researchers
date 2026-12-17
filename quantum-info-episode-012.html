@@ -1,0 +1,549 @@
+<!DOCTYPE html><html lang="ja"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Shor のアルゴリズムと暗号解読のリスク"><title>量子コンピュータで暗号は破れる？｜量子情報 #12｜某研究室の研究ノート</title><link rel="stylesheet" href="./_astro/_slug_.Dspqlpcr.css"></head> <body>  <main class="page episode"> <nav class="crumb"><a href="./index.html">某研究室の研究ノート</a> ／ 量子情報</nav> <header class="episode__header"> <p class="episode__no">量子情報 #12</p> <h1 class="episode__title">量子コンピュータで暗号は破れる？</h1> <p class="episode__subtitle">Shor のアルゴリズムと暗号解読のリスク</p> <ul class="tags"><li>暗号</li><li>Shor のアルゴリズム</li><li>公開鍵暗号</li><li>共通鍵暗号</li><li>量子誤り訂正</li></ul> <ul class="cast" aria-label="登場"> <li class="cast__item" style="--c-dark:#334155;--c-light:#F8FAFC" tabindex="0" aria-describedby="tip-penguin"> <img src="icons/penguin.webp" alt="" width="40" height="40"> <span>ペンギン</span> <span class="cast__tip" role="tooltip" id="tip-penguin">好奇心いっぱいで、疑問を見つけるのが得意。</span> </li><li class="cast__item" style="--c-dark:#B45309;--c-light:#FFFBEB" tabindex="0" aria-describedby="tip-owl"> <img src="icons/owl.webp" alt="" width="40" height="40"> <span>フクロウ</span> <span class="cast__tip" role="tooltip" id="tip-owl">数学と理論が得意で、面倒見がいい。</span> </li><li class="cast__item" style="--c-dark:#047857;--c-light:#ECFDF5" tabindex="0" aria-describedby="tip-frog"> <img src="icons/frog.webp" alt="" width="40" height="40"> <span>カエル</span> <span class="cast__tip" role="tooltip" id="tip-frog">測定と検証が得意で、だれにでも丁寧。</span> </li><li class="cast__item" style="--c-dark:#4338CA;--c-light:#EEF2FF" tabindex="0" aria-describedby="tip-crow"> <img src="icons/crow.webp" alt="" width="40" height="40"> <span>カラス</span> <span class="cast__tip" role="tooltip" id="tip-crow">関西出身。古典計算と前提の確認が得意。</span> </li> </ul> </header> <article class="flow"> <p class="scene">研究室・お茶のコーナー（ゼミのあと）</p>
+<aside class="box box--recap"><div class="box__label">これまでのおさらい</div><ul>
+<li><strong>Shor のアルゴリズム</strong>（<a href="quantum-info-episode-008.html">第8話</a>）：素因数分解を、関数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>x</mi></msup><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mi>N</mi></mrow><annotation encoding="application/x-tex">a^x \bmod N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> の周期を探す問題に置き換え、その周期を量子位相推定で求める方法。古典の最良の方法より指数的に速いと考えられている。</li>
+<li><strong>振幅増幅</strong>（<a href="quantum-info-episode-008.html">第8話</a>）：当たりの確率 p を、約 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mi>p</mi></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt{p}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0869em;vertical-align:-0.3369em;"></span><span class="mord">1/</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7031em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal">p</span></span></span><span style="top:-2.6631em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3369em;"><span></span></span></span></span></span></span></span></span> 回のくり返しで 1 近くまで高める方法（古典では約 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">1/p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal">p</span></span></span></span> 回）。Grover の探索を一般化したもの。速くなるのは2乗の分。</li>
+<li><strong>物理量子ビットと論理量子ビット</strong>（<a href="quantum-info-episode-003.html">第3話</a>）：物理量子ビットは装置の上の1つ1つの量子ビット。論理量子ビットは、たくさんの物理量子ビットで誤りを訂正して作る、計算に使う1つの量子ビット。</li>
+<li><strong>量子誤り訂正</strong>（<a href="quantum-info-episode-009.html">第9話</a>）：たくさんの物理量子ビットで1つの論理量子ビットを守る仕組み。誤りを探す測定では、守りたい情報そのものは読まない。</li>
+<li><strong>表面符号</strong>（<a href="quantum-info-episode-010.html">第10話</a>）：量子ビットを格子に並べ、隣どうしの4つの関係だけを測る符号。誤り率がしきい値（約1%）より低ければ、符号を大きくする（コード距離 d を上げる）ほど論理誤り率が下がる。いま実機で使われている主役。</li>
+<li><strong>T ゲートと魔法状態</strong>（<a href="quantum-info-episode-010.html">第10話</a>）：誤り訂正の上では、クリフォードゲート（H、S、CNOT）だけでは古典でまねできる計算しかできず、T ゲートが要る。T ゲートは魔法状態を消費してかける。</li>
+</ul></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>さっきネットバンキングにログインしたとき、ブラウザの鍵マークを見て、ふと気になったんです。素因数分解が速く解けるなら、この鍵マークの裏の暗号は何を頼りに安全なんですか？　量子コンピュータができたら、全部解かれてしまうんでしょうか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>いい質問ですね。鍵マークの裏では、公開鍵暗号が鍵の受け渡しを担っていて、ここに書いた「古典では解くのが難しい問題」を安全の頼りにしています。ただ、量子コンピュータで全部の暗号が解かれるわけではないんですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">公開鍵暗号が頼りにしている難しさ</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>暗号</th><th>安全性の根拠（古典では解くのが難しい問題）</th><th>主な使われ方</th></tr></thead><tbody><tr><td>RSA 暗号</td><td>大きな数の素因数分解</td><td>HTTPS の証明書の署名など（鍵の受け渡しには、いまは主に楕円曲線暗号を使う）</td></tr><tr><td>楕円曲線暗号（ECC）</td><td>楕円曲線上の離散対数問題</td><td>HTTPS の鍵の受け渡し、仮想通貨の署名</td></tr></tbody></table></div></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="量子コンピュータができると暗号が解かれるいまの暗号が支えているもの">量子コンピュータができると暗号が解かれる？（いまの暗号が支えているもの）</h2><p>暗号は、Web の通信（HTTPS、ブラウザの鍵マーク）、ネットバンキング、クレジットカードの決済、ソフトウェアの更新、仮想通貨など、日常のデジタルなやりとりの多くを支えている。</p><h3 id="公開鍵暗号">公開鍵暗号</h3><ul>
+<li>鍵を <strong>2つ1組</strong> で使う。<strong>公開鍵</strong> は誰に見せてもよく、<strong>秘密鍵</strong> は本人だけが持つ。</li>
+<li>主な用途は2つ。
+<ul>
+<li><strong>鍵の受け渡し</strong>：会ったことのない相手とも、盗聴されている通信路の上で、安全に共通の鍵を決められる。</li>
+<li><strong>デジタル署名</strong>：秘密鍵を持つ本人しか作れない「署名」を付け、本人が作ったこと・改ざんされていないことを示す。</li>
+</ul>
+</li>
+<li>代表例は RSA 暗号と楕円曲線暗号（ECC）。</li>
+</ul><h3 id="安全性の根拠">安全性の根拠</h3><ul>
+<li>公開鍵から秘密鍵を求めるには、RSA では <strong>大きな数の素因数分解</strong>、楕円曲線暗号では <strong>離散対数問題</strong> を解く必要がある。</li>
+<li>これらは古典計算では「難しい」と考えられている。ここでの「難しい」は、知られている最良の古典の方法を使っても、実用の鍵の大きさ（RSA-2048 なら617桁の数）では現実的な時間で解き終わらない、という意味。</li>
+<li>古典で効率よく解けないことは、数学的に証明されているわけではない。</li>
+</ul></div></section>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>質問してもいいですか？　15なら、2で割って、3で割って、たった2回で3×5と分かりますよね！　この表の「難しい」は、桁が増えると試す回数が爆発的に増える、という意味でしょうか？</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>……ちょっと待ってください、試し割りだけで考えたらあかんですよ。ここの「難しい」は、一番うまい古典の方法を使っても、600桁ほどの数は現実的な時間では割れへん、という意味なんです。ただ、それは証明はされてへんのですけどね。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>なるほど〜！　割れないと証明されたわけではないけれど、一番うまい古典の方法でも時間がかかりすぎるから、それを頼りにしている、ということですね。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>では、量子コンピュータができたら、この「時間がかかりすぎる」という部分は、どこでどう崩れるんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>崩れるのは、前回のこの図にある「周期を探す」ところです。古典では周期探しに時間がかかりすぎますが、量子位相推定なら効率よく周期を求められますし、離散対数も同じ仕組みで解けます。そうなると何が起きるか、流れを書いてみますね。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">暗号が解かれるまで</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><pre class="mermaid">flowchart LR
+  A[RSA・ECCで守られた通信やデータ] --> B[Shorのアルゴリズムで素因数分解・離散対数を解く]
+  B --> C[秘密鍵が分かる＝鍵が開く]
+  C --> D[Web通信の盗聴・改ざん]
+  C --> E[カード情報の漏えい]
+  C --> F[仮想通貨の盗難]</pre></div></figure>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>一つの「鍵が開く」から、矢印が3本も出ていますね！　通信の盗聴は中身を読まれる話で、仮想通貨の盗難は他人になりすまして署名される話に見えます。同じ秘密鍵でも、守っているものが違うんでしょうか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ええ、守っているものは別なんです。鍵の受け渡しは「中身を読まれないこと」を、署名は「本人しか作れないこと」を守っています。ただ、どちらも「公開鍵から秘密鍵を求められないこと」に頼っています。Shor のアルゴリズムは、どちらの種類の秘密鍵も求められるので、盗聴もなりすましも可能になるんですよ。</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="図解暗号が解かれるまで">図解：暗号が解かれるまで</h2><div class="steps"><ol>
+<li>
+<p><strong>公開鍵を手に入れる</strong></p>
+<p>公開鍵は、もともと誰でも見られるように公開されている。</p>
+</li>
+<li>
+<p><strong>Shor のアルゴリズムで解く</strong></p>
+<p>公開鍵をもとに、素因数分解（RSA）や離散対数（楕円曲線暗号）を解く。</p>
+</li>
+<li>
+<p><strong>秘密鍵が分かる</strong></p>
+<p>本人しか持たないはずの秘密鍵を計算で求められてしまう。</p>
+</li>
+<li>
+<p><strong>鍵の受け渡しと署名の両方が破られる</strong></p>
+<p>鍵の受け渡しが破られると、通信の中身を読まれる（盗聴）。署名が破られると、本人になりすました署名や改ざんができる。</p>
+</li>
+</ol></div><ul>
+<li>鍵の受け渡しは「秘密を守る」役割、署名は「本人であることを示す」役割で、守っているものは違う。しかし、どちらも秘密鍵が知られないことに頼っている。</li>
+<li>このシナリオには、Shor のアルゴリズムを大きな数に対して正しく動かせる、誤り訂正付きの大規模な量子コンピュータが必要になる。</li>
+</ul></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>つまり、鍵の受け渡しの秘密鍵も、署名の秘密鍵も、公開鍵から求められてしまうので、盗聴もなりすましもできてしまう、ということですね。</p></div></div>
+<aside class="box box--example"><div class="box__label">たとえ・補足</div><p><strong>たとえ：公開鍵は「誰でも閉められる南京錠」、秘密鍵は「それを開けられるただ1本の鍵」</strong></p><p>南京錠（公開鍵）は誰に配ってもかまわない。相手はそれで箱を閉めて送ってくれるが、開けられるのは鍵（秘密鍵）を持つ本人だけ。その鍵が1本でも複製されれば、すべての箱が開けられてしまう。</p><p><strong>このたとえが外れるところ</strong></p><ul>
+<li>実物の南京錠を眺めても、鍵の形は分からない。公開鍵暗号では、公開鍵と秘密鍵が数学的に結びついていて、時間さえかければ公開鍵から秘密鍵を計算できる。安全性は「その計算に時間がかかりすぎる」ことに頼っている。</li>
+<li>署名は「本人しか閉められない錠」のような逆向きの使い方で、南京錠のたとえではうまく表せない。</li>
+</ul></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>でも、さっき「全部の暗号が解かれるわけではない」とおっしゃっていました。たとえば AES やハッシュのような、公開鍵ではない暗号はどうなるんですか？</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="shor-のアルゴリズムが脅かす暗号と脅かさない暗号">Shor のアルゴリズムが脅かす暗号と、脅かさない暗号</h2><h3 id="共通鍵暗号とハッシュ関数">共通鍵暗号とハッシュ関数</h3><ul>
+<li><strong>共通鍵暗号</strong>：暗号化と復号に <strong>同じ鍵</strong> を使う暗号。代表例は AES。処理が速いので、通信やデータの中身そのものの暗号化に使う。HTTPS では、公開鍵暗号で共通鍵を受け渡し、通信の中身は AES などの共通鍵暗号で暗号化する。</li>
+<li><strong>ハッシュ関数</strong>：どんな長さのデータからも、決まった長さの値（ハッシュ値）を作る関数。代表例は SHA-256。ハッシュ値から元のデータを求めることは難しい。改ざんの検出や、署名の一部に使う。</li>
+</ul><h3 id="量子コンピュータの影響の違い">量子コンピュータの影響の違い</h3><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>暗号の種類</th><th>例</th><th>使われる量子の方法</th><th>速くなる度合い</th><th>対策</th></tr></thead><tbody><tr><td>公開鍵暗号</td><td>RSA、楕円曲線暗号</td><td>Shor のアルゴリズム</td><td>指数的</td><td>鍵を長くしても逃げ切れない。方式そのものを替える</td></tr><tr><td>共通鍵暗号</td><td>AES</td><td>Grover の探索</td><td>2乗の分</td><td>鍵を長くする（AES-256 など）</td></tr><tr><td>ハッシュ関数</td><td>SHA-2、SHA-3</td><td>Grover の探索</td><td>2乗の分</td><td>出力を長くする</td></tr></tbody></table></div><ul>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> ビットの鍵の総当たりは、古典では最大 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> 回。Grover の探索では約 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2^{n/2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.888em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mtight">/2</span></span></span></span></span></span></span></span></span></span></span></span> 回になり、鍵の長さが実質半分になったのと同じ。</li>
+<li>AES-256 なら、量子コンピュータに対しても約128ビット相当の強さが残る。</li>
+<li>公開鍵暗号をどの方式に替えるか（耐量子計算機暗号）は、後の回で扱う。</li>
+</ul></div></section>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>回数で数えてみてもいいですか？　ここに書いた表のとおり、Grover の探索では総当たりの回数が平方根になるだけなので、鍵の長さが半分になったのと同じに見えます！　だから AES-256 にすれば、量子でも2の128乗回くらいは残る、ということでしょうか？</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">共通鍵の総当たりの回数（理論上の目安）</span><span class="board__by">カエルさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>鍵の長さ</th><th>古典の総当たり（最大）</th><th>Grover の探索（約）</th><th>実質の強さ</th></tr></thead><tbody><tr><td>128 ビット</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>128</mn></msup></mrow><annotation encoding="application/x-tex">2^{128}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">128</span></span></span></span></span></span></span></span></span></span></span></span> 回</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>64</mn></msup></mrow><annotation encoding="application/x-tex">2^{64}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">64</span></span></span></span></span></span></span></span></span></span></span></span> 回</td><td>64 ビット相当</td></tr><tr><td>256 ビット</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>256</mn></msup></mrow><annotation encoding="application/x-tex">2^{256}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">256</span></span></span></span></span></span></span></span></span></span></span></span> 回</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>128</mn></msup></mrow><annotation encoding="application/x-tex">2^{128}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">128</span></span></span></span></span></span></span></span></span></span></span></span> 回</td><td>128 ビット相当</td></tr></tbody></table></div></div></figure>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>数え方は合うてますよ。ただ、その2の128乗回は一番うまくいったときの話で、Grover は繰り返しを順番に回さなあかんし、並列にしてもあまり稼げないんです。Shor との違いは、この表の右の2列ですね。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">Shor と Grover：速くなる度合いの違い</span><span class="board__by">カラスさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>量子の方法</th><th>狙われる暗号</th><th>古典の最良の方法</th><th>量子での手間</th><th>鍵を長くすると</th></tr></thead><tbody><tr><td>Shor</td><td>RSA（公開鍵）</td><td>準指数時間（数体ふるい法）</td><td>多項式時間（指数的に速い）</td><td>逃げ切れない（方式を替える必要）</td></tr><tr><td>Shor</td><td>楕円曲線暗号（公開鍵）</td><td>指数時間（ρ法など）</td><td>多項式時間（指数的に速い）</td><td>逃げ切れない（方式を替える必要）</td></tr><tr><td>Grover</td><td>AES・SHA（共通鍵・ハッシュ）</td><td>総当たり 約 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> 回</td><td>約 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2^{n/2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.888em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mtight">/2</span></span></span></span></span></span></span></span></span></span></span></span> 回（2乗の分だけ速い）</td><td>長くすれば保てる（AES-256 など）</td></tr></tbody></table></div></div></figure>
+<aside class="box box--advanced"><div class="box__label">発展</div><p><strong>Grover の探索は、並列にしてもあまり得をしない</strong></p><p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> ビットの鍵の候補 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> 個を、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> 台の量子コンピュータで <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> 等分して探すとする。1台あたりの候補は <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mi mathvariant="normal">/</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">2^n/M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> 個なので、1台のくり返し回数は約 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><msup><mn>2</mn><mi>n</mi></msup><mi mathvariant="normal">/</mi><mi>M</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{2^n/M}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.24em;vertical-align:-0.305em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.935em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5904em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span><span style="top:-2.895em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.305em;"><span></span></span></span></span></span></span></span></span> 回。全体の手間は</p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mo>×</mo><msqrt><mfrac><msup><mn>2</mn><mi>n</mi></msup><mi>M</mi></mfrac></msqrt><mo>=</mo><msqrt><mrow><mi>M</mi><mo>⋅</mo><msup><mn>2</mn><mi>n</mi></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">M \times \sqrt{\frac{2^n}{M}} = \sqrt{M \cdot 2^n}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.44em;vertical-align:-0.7884em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6516em;"><span class="svg-align" style="top:-4.4em;"><span class="pstrut" style="height:4.4em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5904em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span><span style="top:-3.6116em;"><span class="pstrut" style="height:4.4em;"></span><span class="hide-tail" style="min-width:1.02em;height:2.48em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="2.48em" viewBox="0 0 400000 2592" preserveAspectRatio="xMinYMin slice"><path d="M424,2478
+c-1.3,-0.7,-38.5,-172,-111.5,-514c-73,-342,-109.8,-513.3,-110.5,-514
+c0,-2,-10.7,14.3,-32,49c-4.7,7.3,-9.8,15.7,-15.5,25c-5.7,9.3,-9.8,16,-12.5,20
+s-5,7,-5,7c-4,-3.3,-8.3,-7.7,-13,-13s-13,-13,-13,-13s76,-122,76,-122s77,-121,77,-121
+s209,968,209,968c0,-2,84.7,-361.7,254,-1079c169.3,-717.3,254.7,-1077.7,256,-1081
+l0 -0c4,-6.7,10,-10,18,-10 H400000
+v40H1014.6
+s-87.3,378.7,-272.6,1166c-185.3,787.3,-279.3,1182.3,-282,1185
+c-2,6,-10,9,-24,9
+c-8,0,-12,-0.7,-12,-2z M1001 80
+h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7884em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.0645em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9755em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5904em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span><span style="top:-2.9355em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0645em;"><span></span></span></span></span></span></span></span></span></span><p>となり、台数を増やすほど合計の手間はかえって増える。古典の総当たりでは <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> 台で時間がちょうど <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">1/M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> になるのと違い、Grover の探索では <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> 台使っても時間は <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mi>M</mi></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt{M}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1767em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9267em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span><span style="top:-2.8867em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1133em;"><span></span></span></span></span></span></span></span></span> にしかならない。また、Grover のくり返しは前の結果を受けて順番に行う必要があり、1回ずつのくり返しにも誤り訂正付きの長い回路が要る。このため、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>64</mn></msup></mrow><annotation encoding="application/x-tex">2^{64}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">64</span></span></span></span></span></span></span></span></span></span></span></span> 回のような数字も「理論上の最小の目安」として読む必要がある。</p></aside>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「鍵を長くすれば、どんな暗号も量子コンピュータに耐えられる」は誤り</strong></p><ul>
+<li>公開鍵暗号（RSA、楕円曲線暗号）は、Shor のアルゴリズムで多項式時間で解ける（古典では難しいと考えられている）。鍵を長くしても、量子コンピュータの手間は多項式でしか増えないので逃げ切れない。方式そのものを替える必要がある。</li>
+<li>逆に「共通鍵暗号も同じように破られる」も誤り。共通鍵暗号やハッシュは Grover の探索で2乗の分だけ速くなるだけなので、AES-256 などの長い鍵で安全性を保てる。</li>
+</ul></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>わあ、この表の一番右の列が決め手なんですね！　公開鍵暗号は鍵を長くしても逃げ切れないので方式を替えるしかなくて、共通鍵暗号は長くすれば守れる、とノートに書きました。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>では、RSA-2048を本当に解くには、量子ビットがいくつ要るんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>資料に見積もりの推移がまとまっているので、表にしてみますね。この十数年で数億から100万未満まで下がってきました。ただ、どれも誤り率0.1%程度の物理量子ビットを誤り訂正して使う、という前提つきの数字なんですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">RSA-2048 を解くのに必要な物理量子ビット数の見積もり</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>年</th><th>見積もり</th><th>物理量子ビット数</th><th>計算時間</th><th>備考</th></tr></thead><tbody><tr><td>2012</td><td>Fowler ら</td><td>数億〜約10億</td><td>—</td><td>表面符号</td></tr><tr><td>2019</td><td>Gidney・Ekerå</td><td>約2,000万</td><td>約8時間</td><td>表面符号</td></tr><tr><td>2025</td><td>Gidney</td><td>100万未満</td><td>1週間未満</td><td>表面符号</td></tr><tr><td>2026</td><td>Iceberg Quantum</td><td>10万未満</td><td>未公表</td><td>QLDPC 符号の設計、シミュレーションでの検証</td></tr><tr><td>前提</td><td></td><td>誤り率 0.1% 程度の物理量子ビットを誤り訂正して使う</td><td></td><td></td></tr></tbody></table></div></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="rsa-2048-を解くのに必要な量子ビット数の見積もりの推移">RSA-2048 を解くのに必要な量子ビット数の見積もりの推移</h2><h3 id="必要な量子ビット数の見積もりとは">「必要な量子ビット数の見積もり」とは</h3><ul>
+<li>Shor のアルゴリズムで RSA-2048（2048ビット、617桁の数）を素因数分解する回路を、誤り訂正付きの量子コンピュータで動かすと仮定し、必要な <strong>物理量子ビットの数</strong> と <strong>計算時間</strong> を計算したもの。</li>
+<li>まだ作られていない機械についての見積もりなので、物理量子ビットの誤り率、使う誤り訂正の符号、量子ビットのつながり方などの <strong>前提</strong> と合わせて読む。</li>
+</ul><h3 id="推移">推移</h3><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>年</th><th>見積もり</th><th>物理量子ビット数</th><th>計算時間</th></tr></thead><tbody><tr><td>2012</td><td>Fowler ら</td><td>数億〜約10億</td><td>—</td></tr><tr><td>2019</td><td>Gidney・Ekerå</td><td>約2,000万</td><td>約8時間</td></tr><tr><td>2025</td><td>Gidney</td><td>100万未満</td><td>1週間未満</td></tr></tbody></table></div><ul>
+<li>いずれも、誤り率 0.1% 程度の物理量子ビットを、表面符号で誤り訂正して使う前提。</li>
+<li>数が下がってきたのは、Shor の回路そのものの工夫、誤り訂正の工夫、計算時間を長めに取って量子ビット数を減らす工夫などによる。</li>
+<li>2026年には、表面符号とは別の QLDPC 符号を使って10万未満とする設計も発表された（Iceberg Quantum）。査読前の論文（プレプリント）で、シミュレーションで検証した段階である。物理誤り率 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10^{-3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span> や、マイクロ秒単位の速い符号サイクルを前提にしていて、表面符号の見積もりと同じ前提で比べてよいかは、別に確かめる必要がある。</li>
+<li>見積もりが下がっても、それを満たす機械ができたわけではない。</li>
+</ul></div></section>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>ケロッ！？　2012年から2025年までの13年で、必要な数が数百分の1以下になっていますね！　では、誤り率0.1%程度の量子ビットは、いまの実機にいくつ並んでいるんでしょう？　その差が何桁あるのか、数字で比べてみたいです！</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>数だけ並べたら、千を超える実機もありますよ。けど、2026年10月時点では、表面符号で、符号を大きくすると誤りが減ることを示した例は百個ほどの規模で、論理量子ビットは1個なんです。ほかの方式でも、論理量子ビットは数個〜数十個の実証の段階です。その表面符号の例と見積もりを比べたら、この表のとおり4桁ほど足りひんと思います。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">必要な数といまの実機（前提を揃えて比べる）</span><span class="board__by">カラスさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>項目</th><th>物理量子ビット数</th><th>補足</th></tr></thead><tbody><tr><td>RSA-2048 の見積もり（Gidney 2025）</td><td>100万未満</td><td>誤り率 0.1% 程度を前提に表面符号で誤り訂正</td></tr><tr><td>IBM Condor（2023年発表）</td><td>1,121</td><td>数は多いが、主に1枚にどこまで載るかを調べる研究用</td></tr><tr><td>Google Willow（2024年発表）</td><td>105</td><td>距離7の表面符号（101量子ビット）で論理量子ビット1個、符号を大きくすると論理誤り率が下がることを確認</td></tr><tr><td>差（見積もりと Willow）</td><td>約4桁</td><td>物理量子ビット数だけを比べた場合</td></tr><tr><td>論理量子ビットの実証（2025〜26年、方式を問わず）</td><td>―</td><td>数個〜数十個の実証段階</td></tr></tbody></table></div></div></figure>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「量子ビットの数が千を超えたから、暗号が破られる日は近い」は早合点</strong></p><ul>
+<li>必要な数の見積もりは「誤り率 0.1% 程度の物理量子ビットを誤り訂正して使う」という前提つき。量子ビットの数だけを並べて比べても意味がない。</li>
+<li>前提を揃えて比べると、見積もり（100万未満）といまの実機（表面符号で、符号を大きくすると誤りが減ることを示した例で約100個、論理量子ビット1個）の差は、物理量子ビット数だけでも約4桁ある（2026年10月時点）。ほかの方式も含めて、論理量子ビットは数個〜数十個の実証段階にある。</li>
+<li>いまの量子コンピュータで、現行の RSA や楕円曲線暗号を破ることはできない。</li>
+</ul></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>えっ、4桁ということは、まだ1万分の1ほどなんですか！？　Willow は論理量子ビット1個に物理量子ビットを101個使っていますよね。そうすると、RSA-2048を割るには、論理量子ビットがいくつ要る計算になるんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>掛け算に分けると見えてきます。資料では、論理量子ビットが約1,400個で、その1個ずつを数百個の物理量子ビットで守ります。そこに T ゲート用の魔法状態を作る場所も加わるので、100万規模になるんですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">なぜ100万規模になるのか（RSA-2048の内訳）</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>内訳</th><th>数の目安</th><th>中身</th></tr></thead><tbody><tr><td>論理量子ビット（素直に組んだ回路）</td><td>約4,000（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2n+3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2048</mn></mrow><annotation encoding="application/x-tex">n=2048</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2048</span></span></span></span>）</td><td>Shor の回路が必要とする、誤りのない量子ビット</td></tr><tr><td>論理量子ビット（Gidney 2025 の工夫）</td><td>約1,400</td><td>回路の工夫で減らした数</td></tr><tr><td>× 1個あたりの物理量子ビット</td><td>数百</td><td>表面符号で論理量子ビット1個を守る</td></tr><tr><td>＋ 魔法状態を作る領域</td><td>上に加わる</td><td>T ゲートで消費する魔法状態を作る</td></tr><tr><td>＝ 合計の物理量子ビット</td><td>数十万〜数百万</td><td>Gidney 2025 では100万未満</td></tr></tbody></table></div></div></figure>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>掛け算してみると、約1,400個に数百個を掛けて、数十万個になりますね！　この合計のうち、魔法状態を作る場所はどれくらいの割合になるんでしょう？　Willow の1個あたり101個では、まだ足りないということですか？</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>Willow の101個は距離7の場合の数ですよ。RSA-2048 は何十億回も操作するので、論理誤りをずっと少なくせなあかんくて、距離を上げると1個あたりの数は距離の2乗で増えるんです。魔法状態の割合は、うちもまだ論文で確かめてへんです。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">表面符号の距離と1個あたりの物理量子ビット（目安）</span><span class="board__by">カラスさんが書いた</span></figcaption><div class="board__body"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mtext>phys</mtext></msub><mo>≈</mo><mn>2</mn><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">N_{\text{phys}} \approx 2d^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">phys</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8641em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span><p class="math-note"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span>：コード距離</p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mo>=</mo><mn>7</mn><mtext>  </mtext><mo>⇒</mo><mtext>  </mtext><msub><mi>N</mi><mtext>phys</mtext></msub><mo>≈</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">d = 7 \;\Rightarrow\; N_{\text{phys}} \approx 100</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">phys</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">100</span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mo>=</mo><mn>15</mn><mtext>  </mtext><mo>⇒</mo><mtext>  </mtext><msub><mi>N</mi><mtext>phys</mtext></msub><mo>≈</mo><mn>450</mn></mrow><annotation encoding="application/x-tex">d = 15 \;\Rightarrow\; N_{\text{phys}} \approx 450</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">15</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">phys</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">450</span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mo>=</mo><mn>21</mn><mtext>  </mtext><mo>⇒</mo><mtext>  </mtext><msub><mi>N</mi><mtext>phys</mtext></msub><mo>≈</mo><mn>900</mn></mrow><annotation encoding="application/x-tex">d = 21 \;\Rightarrow\; N_{\text{phys}} \approx 900</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">21</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">phys</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">900</span></span></span></span></span></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="なぜ100万もの量子ビットが要るのか">なぜ100万もの量子ビットが要るのか</h2><p>必要な物理量子ビットの数は、おおまかに次の掛け算と足し算で決まる。</p><p class="math-note">合計 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo></mrow><annotation encoding="application/x-tex">\approx</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4831em;"></span><span class="mrel">≈</span></span></span></span>（論理量子ビットの数）<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo></mrow><annotation encoding="application/x-tex">\times</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord">×</span></span></span></span>（1個あたりの物理量子ビット）<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo></mrow><annotation encoding="application/x-tex">+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord">+</span></span></span></span>（魔法状態を作る領域）</p><h3 id="1-論理量子ビットの数">1. 論理量子ビットの数</h3><ul>
+<li>Shor の回路を素直に組むと、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> ビットの数に対して約 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2n+3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> 個の論理量子ビットが要る。<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2048</mn></mrow><annotation encoding="application/x-tex">n = 2048</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2048</span></span></span></span> なら約4,000個。</li>
+<li>Gidney（2025年）は回路の工夫で、これを約1,400個まで減らした。</li>
+</ul><h3 id="2-1個あたりの物理量子ビット">2. 1個あたりの物理量子ビット</h3><ul>
+<li>表面符号では、コード距離 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> の論理量子ビット1個に、約 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2d^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> 個の物理量子ビットを使う（データ用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">d^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> 個と、誤りを探す測定用 約 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">d^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> 個）。</li>
+<li>RSA-2048 の計算では、操作の回数が数十億回に及ぶ。その間に論理誤りがほぼ起きないようにするには、距離 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> を大きくする必要があり、1個あたり数百〜千個の物理量子ビットになる。</li>
+<li>表面符号で距離を上げると論理誤り率が下がるのは、物理量子ビットの誤り率がしきい値より低いときに限られる。</li>
+</ul><h3 id="3-魔法状態を作る領域">3. 魔法状態を作る領域</h3><ul>
+<li>誤り訂正の上で T ゲートをかけるには、魔法状態を作って消費する必要がある。そのための領域が、さらに加わる。</li>
+</ul><h3 id="合計">合計</h3><ul>
+<li>これらを合わせると数十万〜数百万。Gidney（2025年）の見積もりでは100万未満で、計算時間は1週間未満。</li>
+<li>その間、すべての量子ビットを誤りを抑えたまま動かし続けることも前提に含まれる。</li>
+</ul></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>ノートのメモを、ホワイトボードにも書いておきますね。魔法状態の割合は、まだ確かめていないので「？」にしました。でも、こんなにたくさん要るのなら、実際に Shor のアルゴリズムで割れた数はいくつなんですか？</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">なぜ100万規模？（わたしのまとめ）</span><span class="board__by">ペンギンさんが書いた</span></figcaption><div class="board__body"><ul>
+<li>論理量子ビット：約1,400個（Gidney 2025 の工夫のあと）</li>
+<li>× 1個あたりの物理量子ビット：約 2d² 個（距離 d を上げると2乗で増える）</li>
+<li>何十億回も操作するので、距離を大きくして論理誤りを減らす必要がある</li>
+<li>＋ T ゲート用の魔法状態を作る領域（割合は未確認：？）</li>
+<li>＝ 合計で数十万〜数百万（Gidney 2025 では100万未満）</li>
+</ul></div></figure>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>資料では、実機で割れた数は15と21までだそうです！　表に写しておきますね。ただ「答えを使って回路を簡単にした実証」と注意書きがありますが、それでも本当に Shor で割ったと言えるんでしょうか？</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">実際に Shor のアルゴリズムで分解できた数</span><span class="board__by">カエルさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>年</th><th>分解した数</th><th>実験</th><th>補足</th></tr></thead><tbody><tr><td>2001</td><td>15 = 3 × 5</td><td>IBM・核磁気共鳴（NMR）7量子ビット</td><td>答えを使って回路を簡単にした「コンパイル済み」の実証</td></tr><tr><td>2012</td><td>21 = 3 × 7</td><td>光子を使った実験</td><td>同じく小さな数の実証</td></tr><tr><td>目標</td><td>RSA-2048（617桁の数）</td><td>誤り耐性量子コンピュータが必要</td><td>実機での実証との差はまだ非常に大きい</td></tr></tbody></table></div></div></figure>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="実際に-shor-のアルゴリズムで分解できた数">実際に Shor のアルゴリズムで分解できた数</h2><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>年</th><th>分解した数</th><th>実験</th></tr></thead><tbody><tr><td>2001</td><td>15 = 3 × 5</td><td>IBM、核磁気共鳴（NMR）、7量子ビット</td></tr><tr><td>2012</td><td>21 = 3 × 7</td><td>光子を使った実験</td></tr></tbody></table></div><ul>
+<li>どちらも「コンパイル済み」の実証。因数（答え）を先に知っていて、それに合わせて <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>x</mi></msup><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mi>N</mi></mrow><annotation encoding="application/x-tex">a^x \bmod N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> を計算する部分を大きく削った回路を使っている。</li>
+<li>周期を探すという Shor のアルゴリズムの原理を確かめる実験にはなるが、答えを知らない一般の数を割る回路ではない。</li>
+<li>15 や 21 から桁を少しずつ伸ばしていけば RSA-2048 に届く、という道筋ではない。大きな数を割るには、誤り訂正付きの量子コンピュータで回路全体を動かす必要がある。</li>
+<li>暗号への脅威の大きさは、小さな数の実証ではなく、誤り耐性量子コンピュータで Shor のアルゴリズムを動かす場合の見積もりで判断する。</li>
+</ul></div></section>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ふむ、ここは落とし穴ですね。「コンパイル済み」とは、因数を先に知っていて、それに合わせて <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>x</mi></msup><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mi>N</mi></mrow><annotation encoding="application/x-tex">a^x \bmod N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> を計算する部分を大きく削った回路のことです。周期探しの原理の確認にはなりますが、一般の数を割る回路ではないので、暗号への脅威とは別物なんですよ。</p></div></div>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「量子コンピュータで素因数分解に成功」という報道は、Shor のアルゴリズムが実用に近づいた証拠とは限らない</strong></p><ul>
+<li>Shor のアルゴリズムで実際に分解できたのは 15 や 21 のような小さな数で、その多くは答えを使って回路を簡単にした「コンパイル済み」の実証。</li>
+<li>量子アニーリングなど、Shor のアルゴリズムとは別の方法で素因数分解したという報道もある。どの方法で、答えを使わずに解いたのかを区別して読む。</li>
+<li>脅威の判断は、誤り耐性量子コンピュータでの Shor のアルゴリズムの見積もり（必要な物理量子ビット数と計算時間）で行う。</li>
+</ul></aside>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>……それに、15や21から桁を順に伸ばしていけば届く、という話でもないんですよ。一般の数を割る回路を誤り訂正つきで動かした例は、まだないんです。2048ビットだと誤り訂正なしでは途中で誤りだらけになるので、脅威はさっきの見積もりの表で測るしかないと思います。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>そうすると、15と21は原理の確認で、脅威の大きさは見積もりの表で測るんですね。今日分かったことを、ホワイトボードにまとめてみました。魔法状態の割合はまだ「？」のままなので、次はそれを一緒に調べたいです！</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">今日のまとめ：量子コンピュータで暗号は破れる？</span><span class="board__by">ペンギンさんが書いた</span></figcaption><div class="board__body"><ul>
+<li>公開鍵暗号（RSA・楕円曲線暗号）：Shor のアルゴリズムで素因数分解・離散対数が解ける。鍵を長くしても逃げ切れないので、方式を替える必要がある</li>
+<li>共通鍵暗号・ハッシュ（AES・SHA）：Grover の探索で2乗の分だけ速くなるだけ。鍵や出力を長くすれば保てる（AES-256 など）</li>
+<li>RSA-2048 に必要な物理量子ビット数の見積もり：数億〜約10億（2012年）→ 100万未満（Gidney 2025）。誤り率 0.1% 程度を前提に誤り訂正して使う</li>
+<li>いまの実機との差：表面符号の例（Willow は105量子ビット、論理量子ビット1個）と比べると約4桁。ほかの方式も論理量子ビットは数個〜数十個の実証段階</li>
+<li>実機で Shor で割れた数：15（2001年）と21（2012年）。答えを使って回路を簡単にした「コンパイル済み」の実証で、一般の数を割る回路ではない</li>
+<li>脅威の判断は、誤り耐性量子コンピュータでの Shor の見積もりで行う</li>
+<li>残った疑問：合計のうち、魔法状態を作る領域はどれくらいの割合？（未確認）</li>
+</ul></div></figure>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>このまとめで合っていますよ。公開鍵暗号は方式を替える、共通鍵暗号は鍵を長くする、見積もりと実機の間にはまだ約4桁の差がある、そして15と21は原理を確かめた実験です。魔法状態の割合は、次の宿題にして一緒に論文を読みましょう。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>今日分かったのは、危ないのは公開鍵暗号で、共通鍵暗号は鍵を長くすれば守れる、ということですね！　ただ、魔法状態の割合はまだ分かっていません。4桁の差も量子ビットの数だけの比較なので、この続きは、また議論しましょう！</p></div></div>
+<aside class="box box--summary"><div class="box__label">まとめ</div><ul>
+<li><strong>量子コンピュータで危なくなるのは公開鍵暗号</strong>：RSA や楕円曲線暗号は、素因数分解や離散対数が古典では難しいことを安全性の根拠にしている。Shor のアルゴリズムはこれを指数的に速く解くと考えられ、鍵を長くしても逃げ切れないので、方式そのものを替える必要がある。秘密鍵が分かると、鍵の受け渡し（盗聴）と署名（なりすまし）の両方が破られる。</li>
+<li><strong>共通鍵暗号とハッシュは長くすれば保てる</strong>：AES や SHA に対しては、Grover の探索で総当たりが <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> 回から約 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2^{n/2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.888em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mtight">/2</span></span></span></span></span></span></span></span></span></span></span></span> 回になるだけ。AES-256 なら約128ビット相当の強さが残る。</li>
+<li><strong>RSA-2048 に必要な物理量子ビット数の見積もり</strong>：数億〜約10億（2012年）→ 約2,000万（2019年）→ 100万未満（2025年、Gidney）と下がってきた。いずれも誤り率 0.1% 程度の物理量子ビットを誤り訂正して使う前提。</li>
+<li><strong>100万規模になる理由</strong>：論理量子ビット約1,400個 × 1個あたり数百〜千個の物理量子ビット（表面符号、約 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2d^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> 個）＋ 魔法状態を作る領域。</li>
+<li><strong>いまの実機との差</strong>：表面符号で、符号を大きくすると誤りが減ることを示した例は、約100個の物理量子ビットで論理量子ビット1個（Google Willow）。見積もりとの差は、物理量子ビット数だけでも約4桁ある（2026年10月時点）。ほかの方式も含めて、論理量子ビットは数個〜数十個の実証段階。</li>
+<li><strong>Shor のアルゴリズムで実際に分解できた数</strong>は 15 と 21 で、答えを使って回路を簡単にした「コンパイル済み」の実証。脅威の判断は、誤り耐性量子コンピュータでの見積もりで行う。</li>
+</ul></aside>
+<aside class="box box--sources"><div class="box__label">出典</div><ul>
+<li><a href="https://words.filippo.io/128-bits/">Filippo Valsorda: Quantum Computers Are Not a Threat to 128-bit Symmetric Keys</a></li>
+<li><a href="https://arxiv.org/abs/1208.0928">Fowler et al., Surface codes: Towards practical large-scale quantum computation (2012)</a></li>
+<li><a href="https://arxiv.org/abs/1905.09749">Gidney &#x26; Ekerå, How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (2019)</a></li>
+<li><a href="https://arxiv.org/abs/2505.15917">Gidney, How to factor 2048 bit RSA integers with less than a million noisy qubits (2025)</a></li>
+<li><a href="https://www.heise.de/en/news/Google-presents-new-quantum-processor-Willow-10192990.html">Google presents new quantum processor “Willow” (heise)</a></li>
+<li><a href="https://www.scimex.org/newsfeed/googles-new-quantum-chip-hits-error-correction-target">Google’s new quantum chip hits error correction target (Scimex)</a></li>
+<li><a href="https://www.notebookcheck.net/Quantum-computers-IBM-reveals-Condor-and-Heron-quantum-CPUs.779027.0.html">Quantum computers: IBM reveals Condor and Heron quantum CPUs (Notebookcheck)</a></li>
+<li><a href="https://www.nature.com/articles/414883a">Vandersypen et al., Experimental realization of Shor’s quantum factoring algorithm using nuclear magnetic resonance (Nature, 2001)</a></li>
+<li><a href="https://www.nature.com/articles/nature12290">Smolin, Smith, Vargo, Oversimplifying quantum factoring (Nature, 2013)</a></li>
+<li><a href="https://arxiv.org/abs/2602.11457">Iceberg Quantum, The Pinnacle Architecture: Reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes (arXiv<div></div>.11457, 2026)</a></li>
+</ul></aside> </article> <nav class="pager"> <a href="./quantum-info-episode-011.html">← #11 量子コンピュータで化学を計算する</a> <a href="./quantum-info-episode-013.html">#13 なぜ今から備え、何に替える？ →</a> </nav> </main>  <footer class="site-footer"> <p>動物の研究者たちと学ぶ量子情報と科学</p> <p>© 2026 kyamaz。文章・図・スライドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で公開しています。キャラクター（デザイン・画像・設定）は対象外です。</p> </footer> </body></html> <script>
+  // ホワイトボードの図（```mermaid）があるページだけ、Mermaid を読み込んで描く。
+  // HTML ファイルを直接（file://）開いても描けるように、モジュールではなく普通のスクリプトで読み込む
+  (() => {
+    const nodes = document.querySelectorAll('pre.mermaid');
+    if (!nodes.length) return;
+    const s = document.createElement('script');
+    s.src = 'vendor/mermaid.min.js';
+    s.onload = () => {
+      window.mermaid.initialize({ startOnLoad: false, theme: 'neutral', fontFamily: 'inherit', themeVariables: { fontSize: '15px' } }); // 文字はボードの表やカードと同じ 15px
+      window.mermaid.run({ nodes });
+    };
+    document.body.appendChild(s);
+  })();
+</script>

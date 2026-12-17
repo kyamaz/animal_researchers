@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="ja"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="計算モデル × 物理実装 × フェーズで整理する"><title>量子コンピュータは速いの？｜量子情報 #3｜某研究室の研究ノート</title><link rel="stylesheet" href="./_astro/_slug_.Dspqlpcr.css"></head> <body>  <main class="page episode"> <nav class="crumb"><a href="./index.html">某研究室の研究ノート</a> ／ 量子情報</nav> <header class="episode__header"> <p class="episode__no">量子情報 #3</p> <h1 class="episode__title">量子コンピュータは速いの？</h1> <p class="episode__subtitle">計算モデル × 物理実装 × フェーズで整理する</p> <ul class="tags"><li>量子コンピュータ</li><li>計算モデル</li><li>物理実装</li><li>NISQ</li><li>FTQC</li></ul> <ul class="cast" aria-label="登場"> <li class="cast__item" style="--c-dark:#334155;--c-light:#F8FAFC" tabindex="0" aria-describedby="tip-penguin"> <img src="icons/penguin.webp" alt="" width="40" height="40"> <span>ペンギン</span> <span class="cast__tip" role="tooltip" id="tip-penguin">好奇心いっぱいで、疑問を見つけるのが得意。</span> </li><li class="cast__item" style="--c-dark:#B45309;--c-light:#FFFBEB" tabindex="0" aria-describedby="tip-owl"> <img src="icons/owl.webp" alt="" width="40" height="40"> <span>フクロウ</span> <span class="cast__tip" role="tooltip" id="tip-owl">数学と理論が得意で、面倒見がいい。</span> </li><li class="cast__item" style="--c-dark:#4338CA;--c-light:#EEF2FF" tabindex="0" aria-describedby="tip-crow"> <img src="icons/crow.webp" alt="" width="40" height="40"> <span>カラス</span> <span class="cast__tip" role="tooltip" id="tip-crow">関西出身。古典計算と前提の確認が得意。</span> </li><li class="cast__item" style="--c-dark:#047857;--c-light:#ECFDF5" tabindex="0" aria-describedby="tip-frog"> <img src="icons/frog.webp" alt="" width="40" height="40"> <span>カエル</span> <span class="cast__tip" role="tooltip" id="tip-frog">測定と検証が得意で、だれにでも丁寧。</span> </li> </ul> </header> <article class="flow"> <p class="scene">研究室・お茶の時間</p>
+<aside class="box box--recap"><div class="box__label">これまでのおさらい</div><ul>
+<li><strong>ゲート方式とアニーリング方式</strong>（<a href="quantum-info-episode-001.html">第1話</a>）：量子コンピュータの2つの計算モデル。ゲート方式は量子ゲートを並べた回路で計算する汎用の方式。アニーリング方式は組合せ最適化に特化し、エネルギーが最も低い状態を探す。</li>
+<li><strong>量子ビットの物理実装</strong>（<a href="quantum-info-episode-002.html">第2話</a>）：量子ビットを作る物理的な方式。超伝導回路、イオントラップ、中性原子、半導体量子ドット、光（光子）などがあり、それぞれ長所と課題がある。主流はまだ決まっていない。</li>
+<li><strong>量子ビット</strong>（<a href="quantum-info-episode-001.html">第1話</a>）：量子の情報の最小単位。<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{0}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> と <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> を基準にした状態 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo>+</mo><mi>β</mi><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha\ket{0}+\beta\ket{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> をとる。</li>
+<li><strong>測定</strong>（<a href="quantum-info-episode-001.html">第1話</a>）：量子ビットを読み出す操作。結果は 0 か 1 で、確率は <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>α</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\alpha|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> と <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>β</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\beta|^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>。測ると重ね合わせは壊れ、結果の状態に確定する。</li>
+</ul></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>ニュースに「量子コンピュータが組合せ最適化を一瞬で解く」と書いてあったんです。でも、この資料だと、ゲート方式とアニーリング方式は得意なことも作りも違いますよね。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>「量子コンピュータは速い」と言うときは、どちらの方式の話をしているんですか？</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="ゲート方式とアニーリング方式それぞれの事情">ゲート方式とアニーリング方式、それぞれの事情</h2><p><strong>ゲート方式</strong></p><ul>
+<li>量子ゲートを並べた回路で計算する、汎用の計算モデル。</li>
+<li>計算は複素数の行列の演算として表せる。そのため、規模が小さければ古典コンピュータでもシミュレートできる。</li>
+<li>扱う状態の次元は量子ビットの数に対して指数的に大きくなる。ただし次元が大きいだけでは速くならず、干渉を使うアルゴリズムがある問題で、量子の利点が期待されている。</li>
+</ul><p><strong>アニーリング方式</strong></p><ul>
+<li>組合せ最適化に特化した計算モデル。エネルギーが最も低い状態に落ち着かせることで、良い答えを探す。</li>
+<li>最適解が必ず得られるとは限らない。古典の最適化アルゴリズムのほうが速い場合もある。</li>
+<li>最適解でなくても、良い近似解が短い時間で得られれば、実務では役に立つことがある。</li>
+<li>同じ考え方を、量子を使わずに古典の専用ハードウェアなどで実装したものも増えている。</li>
+</ul></div></section>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>いい質問ですね。ここに表を書いたように、ゲート方式はどんな計算にも使える汎用の機械を目指していて、アニーリング方式は良い答えを探すことに特化しています。ですから、「速い」の意味も方式ごとに違うんですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">ゲート方式とアニーリング方式</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 49.5%">ゲート方式</th><th style="width: 49.5%">アニーリング方式</th></tr></thead><tbody><tr><td>目指すもの</td><td>どんな計算もできる汎用の計算機</td><td>最適な答えを探すことに特化</td></tr><tr><td>計算の見方</td><td>複素行列の演算として捉えられる</td><td>エネルギーが最も低い状態（谷底）に落ち着かせる</td></tr><tr><td>古典計算機との関係</td><td>古典でもシミュレートはできる</td><td>古典の最適化アルゴリズムのほうが速いこともある</td></tr><tr><td>期待されていること</td><td>干渉を使うアルゴリズムがある問題で有利（次元が大きいだけでは速くならない）</td><td>最適解でなくても、良い近似解が速く出れば実務で役に立つ</td></tr><tr><td>注意点</td><td>—</td><td>最適解が必ず出るとは限らない。量子を使わない実装も増えている</td></tr></tbody></table></div></div></figure>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>……ちょっと待ってください。その「一瞬で解く」は、何と比べてなんですか？</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>フクロウさんの表の右の列を見ると、古典の最適化アルゴリズムのほうが速いこともあると書いてありますし、出てくる答えが最適解かどうかも分からへんと思います。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>つまり、「一瞬で解く」と書いてあっても、何と比べたのかも、出てきた答えが一番良い答えなのかも分からない、ということですか！？</p></div></div>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「アニーリング方式なら最適化問題を一瞬で最適に解ける」は誤解</strong></p><p>アニーリング方式は、エネルギーが最も低い状態に落ち着くことを狙いますが、最適解が必ず得られるとは限りません。問題によっては、古典の最適化アルゴリズムのほうが速いこともあります。</p><p>「一瞬で解いた」という見出しを見たら、次の2点を確かめましょう。</p><ul>
+<li>何（どの古典の手法）と比べて速いのか</li>
+<li>得られた答えは最適解なのか、近似解なのか</li>
+</ul></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>でも、近似解でも実務で役に立つなら、ゲート方式のほうの「速い」は何が違うんでしょう？</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>質問してもいいですか？　ぼくは性能評価が本業なので、「速い」と聞くと、同じ問題を同じ精度で解いたときの計算時間を比べたくなるんです！</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>ゲート方式の「速い」は、何と何をそろえて比べた話なんでしょう？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ふむ、そろえるのは問題と精度です。そのうえで、問題が大きくなるにつれて計算の手順がどれだけ増えるか、その増え方を比べるんですよ。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>知られている古典の方法より、量子のほうが増え方が緩やかになると理論的に示された計算もありますが、例はまた今度にしましょう。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>なるほど〜！　問題が大きくなったときの手間の増え方が緩やかなら、ゲート方式は「速い」と言えるんですね。アニーリング方式は「良い答えが早く出る」という意味なので、同じ「速い」でも中身が違うんですね。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>では、今ある量子コンピュータは実際に速いんですか？</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>うちは「今のところ、一概には言えません」やと思います。資料のこのページにもそう書いてあります。</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="現時点での見解量子コンピュータは速いのか">現時点での見解：量子コンピュータは速いのか</h2><ul>
+<li><strong>理論</strong>：問題が大きくなったときの計算の手間の増え方（計算量のオーダー）を、知られている古典の方法より改善する量子アルゴリズムがある。速くなると理論的に示された計算の種類はある。</li>
+<li><strong>古典の進歩</strong>：古典のアルゴリズムも進歩を続けている。量子の利点として期待された問題で、のちに速い古典の手法が見つかることもある。</li>
+<li><strong>装置の課題</strong>：今の量子コンピュータは誤りが多く、規模も限られている。理論どおりの速さを出すには、装置の進歩が必要。</li>
+</ul><p><strong>結論</strong>：量子コンピュータが速いとは、一概には言えない。どの方式か、どの問題か、何と比べるかで答えが変わる。</p></div></section>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>知られている古典の方法より、手間の増え方が緩やかになると理論で示された計算はありますけど、古典のアルゴリズムも進歩してますし、今の装置にはまだ課題も多いんです。比べる相手の古典の手法を決めんと、「速い」とは言い切れません。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>なるほど！　ベンチマークと同じで、問題と精度をそろえて、古典側はいちばん強い手法を相手にしないと、公平な比較にならないんですね！</p></div></div>
+<aside class="box box--example"><div class="box__label">たとえ・補足</div><p><strong>たとえ：性能評価のベンチマーク</strong></p><p>新しいコンピュータの速さを測るときは、同じ問題・同じ精度で、比べる相手の最良の構成と比較します。量子と古典を比べるときも同じで、問題と精度をそろえ、古典側は最も強い手法を相手にする必要があります。</p><p><strong>このたとえが外れるところ</strong>：ふつうのベンチマークは、同じ種類の計算を速く回せるかを比べます。量子アルゴリズムは、同じ手順を速く実行するのではなく、手順そのものが古典と違います。そのため、問題によって得意・不得意が大きく分かれ、「全体としてどちらが速い」という1つの数字ではまとめられません。</p></aside>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「量子コンピュータはどんな問題でも速い」は誤解</strong></p><p>大きな加速が理論的に知られているのは、素因数分解や量子系のシミュレーションなど一部の問題です。多くの問題では、量子に優位性があるかどうかはまだ分かっていません。</p></aside>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>ところで、さっき言っていた「装置の課題」とは、具体的にはどんなことなんでしょう？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>一番大きな課題は、量子状態がとても壊れやすいことです。ここに書いたように、量子ビットは周りの環境と触れ合うと重ね合わせを失っていくので、誤り訂正をしない場合は、計算はコヒーレンス時間のうちに終える必要があります。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">装置の課題：量子状態は壊れやすい</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><ul>
+<li>デコヒーレンス：量子ビットが周りの環境（熱、電磁的な雑音など）と相互作用して、重ね合わせの性質を失っていくこと</li>
+<li>コヒーレンス時間：重ね合わせを保っていられる時間</li>
+<li>誤り訂正をしない場合、計算（操作から測定まで）は、コヒーレンス時間のうちに終える必要がある</li>
+<li>保てる時間も操作の速さも、物理実装の方式ごとに違う</li>
+</ul></div></figure>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>この時間の長さは、量子ビットの作り方によってかなり違うんですよ。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>えっ、作り方でそんなに違うんですか！？　資料のこの表だと、イオンや中性原子の方式は「長いコヒーレンス時間を実現しやすい」と書いてありますけど、超伝導は「大規模化しやすい」なんです。</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="物理実装方式の比較とそれぞれの特徴">物理実装方式の比較と、それぞれの特徴</h2><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>方式</th><th>主な特徴</th></tr></thead><tbody><tr><td>超伝導回路</td><td>操作が速い。半導体の製造技術を生かして比較的大規模化しやすい。コヒーレンス時間は比較的短く、極低温に冷やす必要がある</td></tr><tr><td>イオントラップ・中性原子</td><td>制御の精度が高く、長いコヒーレンス時間を実現しやすい。操作は比較的ゆっくり</td></tr><tr><td>光（スクイーズド光など）</td><td>光通信や量子ネットワークと相性が良い</td></tr><tr><td>半導体量子ドット</td><td>既存の半導体技術と相性が良く、集積化が期待されている</td></tr><tr><td>ダイヤモンド NV センター</td><td>コヒーレンス時間が長く、室温でも動作する（数を増やすのは難しい）</td></tr></tbody></table></div><p>どの方式にも長所と課題があり、主流はまだ決まっていない。比べるときは、コヒーレンス時間だけでなく、操作の速さ、1回の操作の誤り率、規模を増やしやすいかを合わせて見る。</p></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>長く保てるほうが有利な気がするのに、どうして超伝導の会社も多いんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>実は、長く保てるかどうかだけでは決まらないんですよ。大事なのは、保てる時間のうちに何回操作できるかです。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">物理実装方式を比べる目安</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><ul>
+<li>保てる時間（コヒーレンス時間）</li>
+<li>1回の操作にかかる時間</li>
+<li>目安：保てる時間のうちに何回操作できるか（コヒーレンス時間 ÷ 1回の操作時間）</li>
+<li>数を増やしやすいか（大規模化）</li>
+<li>→ 主流はまだ決まっていない</li>
+</ul></div></figure>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>超伝導は保てる時間が短めでも操作が速く、半導体の製造技術を生かして数を増やしやすいんです。ですから、主流はまだ決まっていないんですよ。</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>その「何回操作できるか」も、1回ごとの誤りの少なさとセットで見んと比べられへんと思います。用途や規模で有利な方式は変わるので、「どれが一番」とは今は言えません。</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>それで各社は、数だけやなくて、誤り率を下げる競争もしてはるんやと思います。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>あっ、資料のここを見てください！　物理量子ビット数は何万にも増やす計画なのに、論理量子ビット数はずっと少ないんです。この2つの数は何が違うんですか？</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="各社の実績とロードマップ物理量子ビット数と論理量子ビット数">各社の実績とロードマップ：物理量子ビット数と論理量子ビット数</h2><ul>
+<li>資料では、各社が発表した量子ビット数の実績と今後の計画（ロードマップ）を、年ごとに並べている。</li>
+<li>物理量子ビット数：今後、数万規模まで増やす計画が示されている。</li>
+<li>論理量子ビット数：物理量子ビット数よりずっと少ない。</li>
+<li>数値と見通しは2026年10月時点の発表にもとづくもので、今後変わりうる。</li>
+</ul></div></section>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>物理量子ビットは、装置の上に並んだ1つ1つの量子ビットのことです。論理量子ビットは、たくさんの物理量子ビットをまとめて誤りを直し合い、計算に使う1つの量子ビットにしたものなんですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">物理量子ビットと論理量子ビット</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 49.5%">物理量子ビット</th><th style="width: 49.5%">論理量子ビット</th></tr></thead><tbody><tr><td>何か</td><td>装置の上にある1つ1つの量子ビット</td><td>たくさんの物理量子ビットで誤りを訂正して作る、計算に使う1つの量子ビット</td></tr><tr><td>誤り</td><td>ノイズやデコヒーレンスで誤りが起きる</td><td>誤り訂正によって、誤りを抑えられる</td></tr><tr><td>数の関係</td><td>多い</td><td>少ない（論理1個に物理がたくさん必要）</td></tr></tbody></table></div></div></figure>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>誤りの直し方は、また今度にしましょう。</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>ニュースで「何万量子ビット」と見たら、まず物理と論理のどちらの数なのかを確かめたほうがええと思います。物理の数が同じでも、1個ごとの誤り率が違えば、論理1個を作るのに要る物理の数も変わるんです。</p></div></div>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「量子ビットの数が多いほど性能が高い」は誤解</strong></p><p>性能は、量子ビットの数だけでは決まりません。1回の操作の誤り率、コヒーレンス時間、量子ビットどうしのつながり方なども重要です。</p><p>また、ニュースの「量子ビット数」が物理量子ビットの数なのか、論理量子ビットの数なのかを区別しましょう。</p></aside>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>資料の数字は2026年10月時点のものなので、これからも変わっていきますね！　論理1個に物理が何個要るかは、どう測って決めるんでしょう？　1個ごとの誤り率が下がれば、少なくて済むんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>おっしゃるとおりで、1個ごとの誤り率が小さいほど、論理1個に要る物理の数は少なくて済みます。逆に誤り率がある水準より大きいと、いくら束ねても誤りは減りません。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>仕組みはまた今度にして、まず誤りがなぜそんなに起きるのかを考えましょう。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>資料のこのページを見ると、勝手に壊れていくうえに、振動や熱や電磁ノイズでも0と1が乱されると書いてあります。</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="実現の難しさ量子状態はとても繊細">実現の難しさ：量子状態はとても繊細</h2><p>量子ビットの状態は、次のような原因で乱される。</p><ol>
+<li><strong>放っておいても壊れていく</strong>：環境とのわずかな相互作用で、重ね合わせの性質が失われていく（デコヒーレンス）。</li>
+<li><strong>振動</strong>：装置のわずかな揺れが、量子ビットの状態を乱す。</li>
+<li><strong>熱</strong>：熱による揺らぎが、状態を乱す。超伝導方式などでは極低温に冷やす。</li>
+<li><strong>電磁ノイズ</strong>：周りの電磁的な雑音が、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{0}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> と <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow><annotation encoding="application/x-tex">\ket{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span> を乱す。</li>
+</ol><p>そのため、量子ビットを周りの環境から切り離しつつ、計算のための操作や測定だけはできるようにする必要がある。</p></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>でも、古典のビットも同じように雑音は受けていますよね。どうして量子ビットだけ、こんなに壊れやすいんですか？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>古典ビットと比べると違いが見えてきますよ。古典の0と1は電圧が大きく離れているので、少しの雑音なら元に戻せます。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">古典ビットと量子ビット：雑音への強さ</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 49.5%">古典ビット</th><th style="width: 49.5%">量子ビット</th></tr></thead><tbody><tr><td>とりうる状態</td><td>0 か 1 の2つだけ（大きく離れている）</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo fence="true">∣</mo><mn>0</mn><mo fence="true">⟩</mo></mrow><mo>+</mo><mi>β</mi><mrow><mo fence="true">∣</mo><mn>1</mn><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha\ket{0}+\beta\ket{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">0</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span>（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span> が連続的に変わる）</td></tr><tr><td>小さな雑音を受けると</td><td>しきい値で 0 か 1 に戻せる</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span> が少しずれ、そのずれが残る</td></tr><tr><td>途中で測って確かめる</td><td>できる</td><td>測ると重ね合わせが壊れてしまう</td></tr><tr><td>守り方</td><td>読んで、直して、コピーできる</td><td>古典と同じやり方は使えない（専用の誤り訂正が必要）</td></tr></tbody></table></div></div></figure>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>量子ビットは <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span> と <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span> が連続的に変わる重ね合わせなので、環境とのわずかな触れ合いでもずれてしまいます。しかも、測って確かめることもできないんです。</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>……古典やったら、コピーを3つ取って多数決で直しますよね。量子ビットも同じようにバックアップを取ったらあかんのですか？</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>それができへんかったら、今の装置は誤りを抱えたまま計算することになって、「速い」かどうかより前の話になると思います。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ふむ、そこが大きな違いなんです。量子ビットは中身の分からない状態をそのままコピーできないので、バックアップを取って多数決にする方法は使えず、量子専用の誤り訂正が要ります。ただ、大規模な誤り訂正には量子ビットの数も質もまだ足りないので、今の多くの装置は誤りを抱えたまま動いているんですよ。小規模な誤り訂正の実証は始まっています。</p></div></div>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「量子ビットも、コピーして多数決で誤りを直せばよい」は誤解</strong></p><p>未知の量子状態は、完全にはコピーできません（量子複製不可能定理。詳しくは後の回で扱います）。また、途中で測って確かめると重ね合わせが壊れてしまいます。そのため、古典と同じ「コピーして多数決」のやり方はそのままでは使えません。</p><p>ただし、「量子の誤りは直せない」わけでもありません。コピーや直接の測定に頼らない、量子専用の誤り訂正の方法があり、それによって作るのが論理量子ビットです。仕組みは後の回で扱います。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>誤りを抱えたまま動く今の装置と、誤りを直しながら動く将来の装置は、何が違うんでしょう？　資料のここには、今の装置が「NISQ」、目標が「FTQC」と書いてあります。この2つの言葉は、それぞれどういう意味なんですか？</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="nisq-から-ftqc-へ">NISQ から FTQC へ</h2><ul>
+<li><strong>NISQ</strong>（Noisy Intermediate-Scale Quantum）：ノイズのある中規模の量子コンピュータ。誤り訂正をせず、物理量子ビットをそのまま使って計算する。現在の量子コンピュータはこの段階にある。</li>
+<li><strong>FTQC</strong>（Fault-Tolerant Quantum Computer）：誤り耐性のある量子コンピュータ。物理量子ビットを束ねた論理量子ビットで、誤りを訂正しながら計算する。長い計算ができるようになることを目標にしている。</li>
+<li>NISQ から FTQC への移行には、物理量子ビットの数を増やすことと、1個ごとの誤り率を下げることの両方が必要になる。</li>
+</ul></div></section>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>名前の意味から見ていきましょう。この表の左の列の NISQ は、誤りを直さずにノイズを抱えたまま計算する今の装置です。右の列の FTQC は、論理量子ビットで誤りを直しながら長い計算をこなす、目標の装置なんですよ。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">NISQ と FTQC</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="table--compare"><thead><tr><th></th><th style="width: 49.5%">NISQ（現在）</th><th style="width: 49.5%">FTQC（目標）</th></tr></thead><tbody><tr><td>名前の意味</td><td>Noisy Intermediate-Scale Quantum：ノイズのある中規模の量子コンピュータ</td><td>Fault-Tolerant Quantum Computer：誤り耐性のある量子コンピュータ</td></tr><tr><td>計算に使う量子ビット</td><td>物理量子ビットをそのまま使う</td><td>物理量子ビットを束ねた論理量子ビット</td></tr><tr><td>誤り</td><td>訂正しない（ノイズを抱えたまま計算する）</td><td>誤りを訂正しながら計算する</td></tr><tr><td>できる計算</td><td>ノイズがたまるので、短い計算に限られる</td><td>長い計算ができるようになる</td></tr><tr><td>規模（資料の時点の値）</td><td>数十〜1,000 物理量子ビット程度</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">10^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>〜<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">10^3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span> 論理量子ビットが目標</td></tr></tbody></table></div></div></figure>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>性能評価の目線で見積もると、ここに書いた式になると思います！　誤りが独立に起きて、1回あたり0.1%なら、1000回操作したときに誤りなしで終わる確率は、理論上37%くらいです。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">誤りなしで終わる確率の見積もり（誤りが独立に起きると仮定）</span><span class="board__by">カエルさんが書いた</span></figcaption><div class="board__body"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mtext>誤りなし</mtext></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mi>N</mi></msup></mrow><annotation encoding="application/x-tex">P_{\text{誤りなし}} = (1-p)^{N}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">誤りなし</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1413em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span></span></span></span></span></span></span></span></span></span><p class="math-note"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>：1回の操作の誤り率、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span>：操作の回数</p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.001</mn><mo separator="true">,</mo><mtext> </mtext><mi>N</mi><mo>=</mo><mn>100</mn><mo>⇒</mo><mo stretchy="false">(</mo><mn>0.999</mn><msup><mo stretchy="false">)</mo><mn>100</mn></msup><mo>≈</mo><mn>0.90</mn></mrow><annotation encoding="application/x-tex">p = 0.001,\ N = 100 \Rightarrow (0.999)^{100} \approx 0.90</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">0.001</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">100</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.999</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">100</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.90</span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.001</mn><mo separator="true">,</mo><mtext> </mtext><mi>N</mi><mo>=</mo><mn>1000</mn><mo>⇒</mo><mo stretchy="false">(</mo><mn>0.999</mn><msup><mo stretchy="false">)</mo><mn>1000</mn></msup><mo>≈</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>≈</mo><mn>0.37</mn></mrow><annotation encoding="application/x-tex">p = 0.001,\ N = 1000 \Rightarrow (0.999)^{1000} \approx e^{-1} \approx 0.37</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">0.001</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.999</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1000</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.37</span></span></span></span></span></div></figure>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>こんなに短い計算しかできない NISQ で、何ができるんでしょう？</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>その見積もりが、そのまま答えになっていますね。NISQ では、誤りがたまりきる前に終わる短い計算で、役に立つ結果を引き出すことを狙います。</p></div></div>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>長い計算は FTQC を待つしかないので、短い計算で何を試しているのかが次の疑問ですね。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>うーん、ここのページの図では、量子コンピュータと古典コンピュータが矢印でぐるぐる回っているんです。短い計算を何回もくり返して、古典の側と仕事を分けている、ということですか？　量子だけで計算しないのはどうしてでしょう？</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="nisq-の主要な量子アルゴリズム概要">NISQ の主要な量子アルゴリズム（概要）</h2><ul>
+<li>NISQ では、短い（浅い）量子回路で計算し、その結果を古典コンピュータで処理する「量子と古典の組み合わせ」が中心になる。</li>
+<li>代表的なもの：
+<ul>
+<li><strong>VQE</strong>：分子などのエネルギーを求めることを狙う。</li>
+<li><strong>QAOA</strong>：組合せ最適化の良い解を探すことを狙う。</li>
+<li><strong>量子機械学習</strong>：量子回路を機械学習のモデルとして使う。</li>
+</ul>
+</li>
+<li>いずれも、古典より速い・良いとはっきり示された実用例はまだない（2026年10月時点）。</li>
+<li>それぞれの中身は、後の回で扱う。</li>
+</ul></div></section>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ええ、そのとおりです。量子だけで長く計算すると誤りがたまってしまうので、量子側は浅い回路を何度も動かして測るだけにします。</p></div></div>
+<figure class="board"><figcaption class="board__header"><span class="board__label">ホワイトボード</span><span class="board__title">NISQ の量子・古典ハイブリッドのくり返し</span><span class="board__by">フクロウさんが書いた</span></figcaption><div class="board__body"><pre class="mermaid">flowchart LR
+  Q["量子コンピュータ：パラメータθ付きの浅い回路で状態を作って測る"] -->|測定結果| C["古典コンピュータ：結果からコストを計算する"]
+  C -->|新しいθ| Q
+  C --> E["十分に良くなったら終了"]</pre></div></figure>
+<div class="say say--owl"><img class="say__icon" src="icons/owl.webp" alt="フクロウ" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">フクロウ</div><p>ここに描いたように、その結果を見てパラメータを直す作業は、古典の得意な仕事として任せるんですよ。</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>ただ、そのぐるぐる回す短い計算は、古典より速いと証明されたわけではないんです。知られている古典の方法より速いと理論で示された計算は、たぶん FTQC の側にあるんやと思います。</p></div></div>
+<aside class="box box--pitfall"><div class="box__label">落とし穴</div><p><strong>「NISQ の量子コンピュータは、もう古典より速く役に立つ」は誤解</strong></p><p>VQE、QAOA、量子機械学習などで、古典より速い・良いとはっきり示された実用例は、2026年10月時点ではまだありません。古典の最も強い手法と比べる検証が進んでいる段階です。</p></aside>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>資料のこのページの表で、それぞれ何を狙っているのか見てみません？</p></div></div>
+<section class="slide"><div class="slide__header"><span class="slide__label">発表資料</span></div><div class="slide__body"><h2 id="ftqc-の主要な量子アルゴリズム概要">FTQC の主要な量子アルゴリズム（概要）</h2><div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>アルゴリズム</th><th>解く問題</th><th>期待されていること</th></tr></thead><tbody><tr><td>Shor のアルゴリズム</td><td>素因数分解</td><td>知られている古典の方法より大幅に速く解ける</td></tr><tr><td>量子位相推定を使ったアルゴリズム</td><td>量子化学（分子のエネルギーなど）</td><td>古典では難しい規模の分子を精度よく計算する</td></tr><tr><td>HHL アルゴリズム</td><td>連立一次方程式</td><td>条件を満たす問題で、解に関する量を速く求める</td></tr><tr><td>Grover のアルゴリズム（振幅増幅）</td><td>探索</td><td>探索の手間を2乗分ほど減らす</td></tr></tbody></table></div><ul>
+<li>どれも、長い量子回路を誤りなしで最後まで実行することが前提で、誤り訂正のある FTQC で効果を発揮すると考えられている。</li>
+<li>それぞれの中身は、後の回で扱う。</li>
+</ul></div></section>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>わあ、素因数分解に量子化学、連立一次方程式まで並んでいますね！　中身はまた今度にしますけど、ぐるぐる回す短い計算とは違って、こちらは長い回路を誤りなしで最後まで走らせて、はじめて速くなる、ということですか？</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>はい、そういうことやと思います。知られている古典の方法より速いと理論で示された計算は、長い回路を誤りなしで最後まで走らせて、はじめて効いてくるんです。</p></div></div>
+<div class="say say--crow"><img class="say__icon" src="icons/crow.webp" alt="カラス" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カラス</div><p>せやから「量子は速い」は、どの方式か、今の装置か FTQC か、古典の何と比べるかで変わって、一概には言えません。</p></div></div>
+<aside class="box box--advanced"><div class="box__label">発展</div><p><strong>「速さ」の差は、手間の増え方の差</strong></p><p>計算の速さを比べるときは、問題の大きさ <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> に対して手間がどう増えるか（計算量のオーダー）を見ます。</p><ul>
+<li>素因数分解：Shor のアルゴリズムでは手間が <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> の多項式で増えます（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> は数の桁数）。知られている最良の古典アルゴリズムでは、多項式より速く増えます。ただし、古典で多項式時間の方法が存在しないことは証明されていません。</li>
+<li>探索：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> 個の候補から目的のものを探す問題では、古典では手間が <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> に比例して増えますが、Grover のアルゴリズムでは <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>N</mi></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{N}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1133em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9267em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-2.8867em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1133em;"><span></span></span></span></span></span></span></span></span> に比例します（2乗分の加速）。</li>
+</ul><p>オーダーで有利でも、実際の時間には「1回の操作にかかる時間」や「誤り訂正にかかる手間」が掛かります。問題がある程度大きくならないと、量子の利点は実際の時間には現れません。</p></aside>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>わたしの言葉でまとめてみますね。ゲート方式の「速い」は手間の増え方が緩やかなこと、アニーリング方式の「速い」は良い答えが早く出ることで、まず中身が違います。</p></div></div>
+<div class="say say--penguin"><img class="say__icon" src="icons/penguin.webp" alt="ペンギン" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">ペンギン</div><p>それに、量子状態はすぐ壊れるので、今の NISQ は短い計算しかできません。理論で速いと示された計算は、論理量子ビットで誤りを直しながら動く FTQC になって、はじめて効いてくるんですね。だから、「量子は速い」とは一概に言えないんです！</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>そのまとめで合っていると思います！　「速い」と言うときは、方式と、NISQ か FTQC かと、比べる古典の手法をそろえる、ということですね。</p></div></div>
+<div class="say say--frog"><img class="say__icon" src="icons/frog.webp" alt="カエル" width="64" height="64" loading="lazy"><div class="say__bubble"><div class="say__name">カエル</div><p>ただ、ぼくの式は誤りが独立という仮定のままですし、論理1個に物理が何個要るかもまだ数字で見ていません。この続きは、また議論しましょう！</p></div></div>
+<aside class="box box--summary"><div class="box__label">まとめ</div><h2 id="まとめ">まとめ</h2><ul>
+<li><strong>「速い」の意味は方式で違う</strong>：ゲート方式では、問題が大きくなったときの手間の増え方（計算量のオーダー）を比べる。アニーリング方式では、良い近似解がどれだけ早く出るかが問われ、最適解が必ず出るとは限らない。</li>
+<li><strong>量子が速いとは一概に言えない</strong>：知られている古典の方法よりオーダーを改善すると理論的に示された計算はあるが、古典のアルゴリズムも進歩しており、装置にも課題がある。比べるときは、問題と精度をそろえ、古典側は最も強い手法を相手にする。</li>
+<li><strong>デコヒーレンス</strong>：量子ビットは環境と相互作用して重ね合わせの性質を失っていく。重ね合わせを保てる時間をコヒーレンス時間といい、誤り訂正をしない場合、計算はその時間内に終える必要がある。</li>
+<li><strong>物理実装の比較</strong>：保てる時間だけでなく、操作の速さ、1回の操作の誤り率、大規模化のしやすさを合わせて見る。主流はまだ決まっていない。</li>
+<li><strong>物理量子ビットと論理量子ビット</strong>：物理量子ビットは装置の上の1つ1つの量子ビット。論理量子ビットは、たくさんの物理量子ビットで誤りを訂正して作る、計算に使う1つの量子ビット。ニュースの量子ビット数がどちらの数かを確かめる。</li>
+<li><strong>NISQ と FTQC</strong>：NISQ は誤り訂正のない、ノイズのある中規模の量子コンピュータ（現在）で、短い計算に限られる。FTQC は誤り訂正で誤りに強くなった量子コンピュータ（目標）で、理論で速いと示された計算の多くは FTQC を前提にしている。</li>
+</ul></aside> </article> <nav class="pager"> <a href="./quantum-info-episode-002.html">← #2 量子とはなにか？</a> <a href="./quantum-info-episode-004.html">#4 量子アニーリングで最適化を解く →</a> </nav> </main>  <footer class="site-footer"> <p>動物の研究者たちと学ぶ量子情報と科学</p> <p>© 2026 kyamaz。文章・図・スライドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で公開しています。キャラクター（デザイン・画像・設定）は対象外です。</p> </footer> </body></html> <script>
+  // ホワイトボードの図（```mermaid）があるページだけ、Mermaid を読み込んで描く。
+  // HTML ファイルを直接（file://）開いても描けるように、モジュールではなく普通のスクリプトで読み込む
+  (() => {
+    const nodes = document.querySelectorAll('pre.mermaid');
+    if (!nodes.length) return;
+    const s = document.createElement('script');
+    s.src = 'vendor/mermaid.min.js';
+    s.onload = () => {
+      window.mermaid.initialize({ startOnLoad: false, theme: 'neutral', fontFamily: 'inherit', themeVariables: { fontSize: '15px' } }); // 文字はボードの表やカードと同じ 15px
+      window.mermaid.run({ nodes });
+    };
+    document.body.appendChild(s);
+  })();
+</script>
